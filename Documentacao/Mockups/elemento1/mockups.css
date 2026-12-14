@@ -1,0 +1,39 @@
+/* Estilo comum dos mockups do Elemento 1 (mesmas cores da aplicação) */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; font-size: 14px; color: #222; background: #f6f7f9; }
+.topo { background: #1f4e79; color: #fff; height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; }
+.topo .marca { font-weight: 600; font-size: 16px; }
+.topo .quem { font-size: 13px; opacity: .9; }
+.topo .quem a { color: #fff; margin-left: 14px; }
+.app { display: flex; min-height: calc(100vh - 52px); }
+.menu { width: 220px; background: #fff; border-right: 1px solid #dde1e6; padding: 16px 0; }
+.menu .grupo { font-size: 11px; text-transform: uppercase; color: #6b7280; padding: 10px 20px 4px; letter-spacing: .04em; }
+.menu a { display: block; padding: 8px 20px; color: #222; text-decoration: none; }
+.menu a.ativo { background: #e8f0f8; color: #1f4e79; font-weight: 600; border-left: 3px solid #1f4e79; padding-left: 17px; }
+.conteudo { flex: 1; padding: 24px 28px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+.sub { color: #6b7280; margin: 0 0 20px; }
+.barra { display: flex; gap: 10px; align-items: end; margin-bottom: 16px; flex-wrap: wrap; }
+.campo { display: flex; flex-direction: column; gap: 4px; }
+.campo label { font-size: 12px; font-weight: 600; color: #374151; }
+input, select { font: inherit; padding: 7px 10px; border: 1px solid #c9ced6; border-radius: 6px; background: #fff; min-width: 160px; }
+.erro-campo input { border-color: #c0392b; }
+.msg-campo { font-size: 12px; color: #c0392b; }
+.btn { font: inherit; padding: 8px 14px; border-radius: 6px; border: 1px solid #c9ced6; background: #fff; cursor: pointer; }
+.btn.primario { background: #1f4e79; border-color: #1f4e79; color: #fff; }
+.btn.pequeno { padding: 4px 9px; font-size: 12px; }
+.btn.perigo { color: #9b1c1c; border-color: #e6b4b4; }
+table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #dde1e6; border-radius: 8px; overflow: hidden; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #eef0f3; }
+th { background: #f1f3f6; font-size: 12px; text-transform: uppercase; color: #4b5563; letter-spacing: .03em; }
+td.acoes { white-space: nowrap; text-align: right; }
+.etq { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; }
+.etq.ativo { background: #e3f4e8; color: #1d6b35; }
+.etq.inativo { background: #eceef1; color: #6b7280; }
+.cartao { background: #fff; border: 1px solid #dde1e6; border-radius: 8px; padding: 18px 20px; }
+.aviso { padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; }
+.aviso.ok { background: #e3f4e8; color: #1d6b35; }
+.aviso.erro { background: #fbe5e5; color: #9b1c1c; }
+.aviso code { background: #fff; padding: 2px 8px; border-radius: 4px; font-size: 15px; color: #222; }
+.grelha { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.nota-mockup { position: fixed; right: 12px; bottom: 10px; font-size: 11px; color: #9ca3af; }

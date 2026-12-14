@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Mockup 4 – Novo lar</title>
+  <link rel="stylesheet" href="mockups.css">
+  <style>
+    form.cartao { max-width: 640px; }
+    .linha { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .linha.uma { grid-template-columns: 1fr; }
+    .linha input { width: 100%; }
+    .botoes { display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="topo"><span class="marca">Rodas &amp; Bengalas · Gestão de Terapêuticas</span><span class="quem">Administrador geral <a>Sair</a></span></div>
+  <div class="app">
+    <nav class="menu">
+      <a>Início</a>
+      <div class="grupo">Administração geral</div>
+      <a class="ativo">Lares</a>
+      <a>Contas</a>
+      <a>Estatísticas</a>
+      <div class="grupo">A minha conta</div>
+      <a>Mudar palavra-passe</a>
+      <a>Sair</a>
+    </nav>
+    <main class="conteudo">
+      <h1>Novo lar</h1>
+      <p class="sub">Lares › Novo lar</p>
+      <form class="cartao">
+        <div class="linha uma"><div class="campo"><label>Nome *</label><input value="Lar de Viseu"></div></div>
+        <div class="linha uma"><div class="campo"><label>Morada *</label><input value="Rua Direita, 120"></div></div>
+        <div class="linha">
+          <div class="campo erro-campo"><label>Código postal *</label><input value="3500-12"><span class="msg-campo">Use o formato 0000-000.</span></div>
+          <div class="campo"><label>Localidade *</label><input value="Viseu"></div>
+        </div>
+        <div class="linha">
+          <div class="campo"><label>Telefone</label><input value="232 000 000"></div>
+          <div class="campo"><label>Email</label><input value="viseu@rodasebengalas.pt"></div>
+        </div>
+        <div class="botoes"><button class="btn" type="button">Cancelar</button><button class="btn primario" type="button">Guardar lar</button></div>
+      </form>
+    </main>
+  </div>
+  <span class="nota-mockup">Mockup UC1.10 – Criar lar, com erro de validação (3a)</span>
+</body>
+</html>
