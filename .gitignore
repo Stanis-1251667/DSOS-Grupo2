@@ -1,0 +1,22 @@
+# Configuração local (credenciais da BD)
+config/config.php
+
+# Uploads de CSV e ficheiros temporários
+public/uploads/*
+!public/uploads/.gitkeep
+*.log
+*.tmp
+
+# Dependências
+vendor/
+node_modules/
+
+# Editores e sistema
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Entregas
+*.zip

@@ -1,0 +1,31 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #222;
+  background: #f6f7f9;
+}
+
+.container {
+  max-width: 960px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.estado {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+}
+
+.estado.ok {
+  background: #e3f4e8;
+  color: #1d6b35;
+}
+
+.estado.erro {
+  background: #fbe5e5;
+  color: #9b1c1c;
+}
