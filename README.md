@@ -1,60 +1,104 @@
-# DSOS – 2º Trabalho: Gestão de Terapêuticas
+# Gestão de Terapêuticas – Rodas & Bengalas (DSOS 2º trabalho)
 
-Aplicação web para a Rodas & Bengalas, SA: gestão de utentes, terapêuticas e stocks de medicamentos nos lares.
-Tecnologias: PHP, HTML, CSS, JavaScript e MySQL (ISEP, DSOS 2026/2027).
+Aplicação web para gerir os utentes, as terapêuticas e os stocks de medicamentos dos lares da Rodas & Bengalas, SA. Feita no âmbito de Desenvolvimento de Software Orientado a Serviços (ISEP, 2026/2027).
+Tecnologias: PHP 8.2, HTML, CSS, JavaScript e MySQL (XAMPP).
 
-## Estrutura
+## Requisitos
+- [XAMPP](https://www.apachefriends.org/) (traz o PHP 8.2 e o MySQL)
+- [Git](https://git-scm.com/)
+- IntelliJ IDEA Ultimate (licença de estudante), com o plugin **PHP**
+
+## Como correr o projeto
+1. Clona o repositório e abre a pasta no IntelliJ (**File → Open**).
+2. Instala o plugin PHP: **File → Settings → Plugins → Marketplace**, pesquisa **PHP** (da JetBrains), instala e reinicia.
+3. Indica o PHP do XAMPP: **File → Settings → PHP → CLI Interpreter → …**, junta `C:\xampp\php\php.exe` e escolhe **PHP language level 8.2**.
+4. Cria o `.env` (ver a secção seguinte) e a base de dados (ver *Scripts da base de dados*).
+5. Inicia o site com duplo clique no `iniciar-servidor.bat` (ou, no terminal do IntelliJ, `.\iniciar-servidor.bat`).
+6. Abre http://localhost:8000. A página inicial diz se a ligação à base de dados funciona.
+
+## Configurar a base de dados (`.env`)
+O `.env` tem as credenciais e **não** vai para o Git.
+
+1. Na raiz do projeto, copia o `.env.example` para um novo ficheiro chamado `.env`.
+2. Com o XAMPP, os valores do exemplo já servem (utilizador `root`, sem palavra-passe):
 
 ```
-BD/          Script da base de dados (schema.sql) — obrigatório na entrega
-config/      Configuração (config.php é local e não vai para o Git)
-docs/        Análise e design (1ª entrega)
-public/      Raiz do site: páginas PHP, css/, js/
-src/         Código PHP partilhado (ligação à BD, funções, etc.)
+DB_HOST=localhost
+DB_PORT=3306
+DB_DATABASE=dsos_terapeuticas
+DB_USER=root
+DB_PASSWORD=
 ```
 
-## Setup (cada elemento do grupo faz isto uma vez)
+## Scripts da base de dados
+Estão na pasta `BD`, numerados pela ordem em que se correm (`NN_descricao.sql`). Corre-os no phpMyAdmin (http://localhost/phpmyadmin → **Importar**) com o MySQL do XAMPP Control Panel ligado.
 
-1. **Instalar**
-   - [XAMPP](https://www.apachefriends.org/) (traz PHP 8 e MySQL/MariaDB)
-   - [Git](https://git-scm.com/)
-   - [VS Code](https://code.visualstudio.com/) — ao abrir a pasta aceita as extensões recomendadas
+1. `00_criar_base_de_dados.sql`: cria a base de dados e todas as tabelas. Pode correr várias vezes sem erros.
+2. `99_dados_demonstracao.sql` (quando existir): dados para a demonstração.
 
-2. **Clonar o repositório**
-   ```
-   git clone <URL-do-repositório>
-   cd DSOS-Trabalho2
-   ```
+Uma alteração à base de dados vai num script novo com o número seguinte e também entra no `00`, no mesmo commit.
 
-3. **Base de dados**
-   - Abre o XAMPP Control Panel e inicia o **MySQL**.
-   - Em http://localhost/phpmyadmin → *Importar* → escolhe `BD/schema.sql`.
+## Estrutura de pastas
 
-4. **Configuração**
-   - Copia `config/config.example.php` para `config/config.php`.
-   - Ajusta utilizador/password da BD se não usares os valores do XAMPP (`root`, sem password).
+| Pasta | Função |
+|---|---|
+| `public` | Raiz do site: `index.php` (único ponto de entrada), `css`, `js` e `uploads` (CSV) |
+| `src/Model` | Entidades do negócio (`Utente`, `Medicamento`, `Terapeutica`...) |
+| `src/Model/Enums` | Enumerações (`Perfil`, `ViaToma`, `EstadoToma`...) |
+| `src/DAL` | Acesso a dados: a ligação (`ConexaoBD`) e as classes `...DAL` que falam com a base de dados |
+| `src/DAL/Interfaces` | Interfaces da DAL (`I...DAL`) |
+| `src/BLL` | Regras de negócio e validações (classes `...BLL` e `Permissoes`) |
+| `src/Exception` | Exceções da aplicação (`ValidacaoException`, `DataAccessException`) |
+| `src/Controller` | Controladores comuns (`InicioController`, login) |
+| `src/Controller/<Área>` | Controladores de cada área: `AdminGeral`, `Administracao`, `Terapeuticas`, `Stock` |
+| `src/Util` | Classes de apoio (`Env`, `Sessao`, `Vista`) |
+| `src/rotas.php` | Lista das páginas (`?p=rota` → controlador e método) |
+| `views` | Ecrãs: `layout.php`, os ecrãs comuns e uma pasta por área, com os nomes dos controladores |
+| `BD` | Scripts SQL da base de dados (obrigatório na entrega) |
+| `Documentacao` | Análise e design: casos de uso, modelo de domínio, diagramas de classes e de sequência, mockups |
 
-5. **Correr o site**
-   - No VS Code: `Ctrl+Shift+B` (tarefa *Iniciar servidor PHP*), ou no terminal:
-     ```
-     C:\xampp\php\php.exe -S localhost:8000 -t public
-     ```
-   - Abre http://localhost:8000 — a página inicial indica se a ligação à BD está a funcionar.
+### Áreas (perfis do enunciado)
 
-## Regras do grupo (Git)
+| Área | Quem usa | O que tem |
+|---|---|---|
+| `AdminGeral` | Administrador geral | Criar lares, estatísticas (utentes por lar, medicamentos mais usados, utentes com mais SOS) |
+| `Administracao` | Administrador do lar | Utentes, técnicos, medicamentos e importação de medicamentos por CSV |
+| `Terapeuticas` | Técnico | Criar terapêuticas, administrar e validar as tomas (ou marcar como não administradas) |
+| `Stock` | Técnico | Stock de cada utente e stock geral do lar, medicamentos a encomendar |
 
-- Faz sempre `git pull` antes de começar a trabalhar.
-- Cria um branch por funcionalidade: `git checkout -b feature/nome-da-funcionalidade`.
-- Commits pequenos e com mensagens claras (ex.: `Adiciona listagem de utentes`).
-- Faz merge para `main` através de Pull Request no GitHub.
-- Alterações à BD: atualiza **sempre** `BD/schema.sql` no mesmo commit.
-- Nunca faças commit de `config/config.php` (já está no `.gitignore`).
+## Regras de nomes
+Seguir sempre estas regras nas classes e nos ficheiros novos:
+
+| O quê | Nome | Pasta | Exemplo |
+|---|---|---|---|
+| Entidade | `Xxx` | `src/Model` | `Terapeutica` |
+| Enumeração | `Xxx` | `src/Model/Enums` | `ViaToma` |
+| Interface da DAL | `IXxxDAL` | `src/DAL/Interfaces` | `ITerapeuticaDAL` |
+| Acesso a dados | `XxxDAL` | `src/DAL` | `TerapeuticaDAL` |
+| Regras de negócio | `XxxBLL` | `src/BLL` | `TerapeuticaBLL` |
+| Exceção | `XxxException` | `src/Exception` | `ValidacaoException` |
+| Controlador | `XxxController` | `src/Controller/<Área>` (ou `src/Controller` se servir todas) | `Controller/Stock/VerStockController` |
+| Ecrã | `xxx-view.php`, com o mesmo nome do controlador | `views/<área>` | `views/stock/ver-stock-view.php` |
+| Script SQL | `NN_descricao.sql` | `BD` | `01_tabelas_utentes.sql` |
+
+- Os namespaces seguem as pastas: `src/DAL/TerapeuticaDAL.php` é `App\DAL\TerapeuticaDAL` (carregada sozinha pelo `bootstrap.php`).
+- Os controladores só falam com a BLL, e a BLL só fala com a base de dados através das interfaces da DAL.
+- SQL sempre com *prepared statements* (`prepare` + `execute`), nunca a juntar valores à query.
+- Nos ecrãs, qualquer valor mostrado passa por `Vista::e(...)`.
+- Para criar uma página nova: controlador + ecrã + linha em `src/rotas.php`.
+
+## Regras de Git
+- Faz `git pull` antes de começar a trabalhar.
+- Uma branch por funcionalidade: `feat-descricao` ou `fix-descricao`, em minúsculas (ex.: `feat-importar-csv`).
+- Commits curtos, que dizem o que mudou, um por ideia.
+- As alterações entram na `main` por pull request revisto por outro elemento.
+- Nunca fazer commit do `.env`.
 
 ## Entregas
 
 | Entrega | Conteúdo | Data |
 |---|---|---|
-| 1ª | Análise e design (`docs/`) | 17/12/2026 |
-| Final | Código + base de dados | até 08/01/2027 |
+| 1ª | Análise e design (`Documentacao`) | 17/12/2026 |
+| Final | Código + base de dados (`BD`) | até 08/01/2027 |
 
 Formato: ZIP no Moodle com o nome do grupo (ex.: `Grupo99.zip`).

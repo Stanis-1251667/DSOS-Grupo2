@@ -1,9 +1,14 @@
-# Configuração local (credenciais da BD)
-config/config.php
+# Credenciais da base de dados
+.env
 
-# Uploads de CSV e ficheiros temporários
+# Uploads de CSV
 public/uploads/*
 !public/uploads/.gitkeep
+
+# Entregas
+*.zip
+
+# Logs e temporários
 *.log
 *.tmp
 
@@ -11,12 +16,16 @@ public/uploads/*
 vendor/
 node_modules/
 
-# Editores e sistema
+### IntelliJ IDEA ###
 .idea/
-*.swp
+*.iws
+*.iml
+*.ipr
+
+### VS Code ###
+.vscode/
+
+### Sistema ###
 .DS_Store
 Thumbs.db
 desktop.ini
-
-# Entregas
-*.zip
