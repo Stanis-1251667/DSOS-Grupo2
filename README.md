@@ -6,11 +6,11 @@ Tecnologias: PHP 8.2, HTML, CSS, JavaScript e MySQL (XAMPP).
 ## Requisitos
 - [XAMPP](https://www.apachefriends.org/) (traz o PHP 8.2 e o MySQL)
 - [Git](https://git-scm.com/)
-- IntelliJ IDEA Ultimate (licença de estudante), com o plugin **PHP**
+- IntelliJ IDEA com a licença Ultimate de estudante (gratuita: pede-se em https://www.jetbrains.com/community/education/#students com o email do ISEP) e o plugin **PHP**
 
 ## Como correr o projeto
 1. Clona o repositório e abre a pasta no IntelliJ (**File → Open**).
-2. Instala o plugin PHP: **File → Settings → Plugins → Marketplace**, pesquisa **PHP** (da JetBrains), instala e reinicia.
+2. Instala o plugin PHP: **File → Settings → Plugins → Marketplace**, pesquisa **PHP** (da JetBrains), instala e reinicia. Se o plugin ficar cinzento com o aviso *available only with Ultimate subscription*, clica em **Activate subscription… → JetBrains Account → Log in** e entra com a conta que tem a licença de estudante.
 3. Indica o PHP do XAMPP: **File → Settings → PHP → CLI Interpreter → …**, junta `C:\xampp\php\php.exe` e escolhe **PHP language level 8.2**.
 4. Cria o `.env` (ver a secção seguinte) e a base de dados (ver *Scripts da base de dados*).
 5. Inicia o site com duplo clique no `iniciar-servidor.bat` (ou, no terminal do IntelliJ, `.\iniciar-servidor.bat`).
