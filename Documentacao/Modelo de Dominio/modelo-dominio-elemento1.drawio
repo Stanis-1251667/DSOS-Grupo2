@@ -1,0 +1,61 @@
+<mxfile host="drawio">
+  <diagram id="md-e1" name="Modelo de domínio – Elemento 1">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1150" pageHeight="650" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="lar" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;Lar&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;nome&lt;br&gt;morada&lt;br&gt;codigoPostal&lt;br&gt;localidade&lt;br&gt;telefone&lt;br&gt;email&lt;br&gt;ativo&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="60" y="80" width="220" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="util" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;&lt;b&gt;Utilizador&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;nome&lt;br&gt;nomeUtilizador&lt;br&gt;email&lt;br&gt;passwordHash&lt;br&gt;perfil : Perfil&lt;br&gt;ativo&lt;br&gt;mudarPassword&lt;br&gt;ultimoLogin&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="500" y="80" width="230" height="165" as="geometry" />
+        </mxCell>
+        <mxCell id="perfil" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;«enumeração»&lt;br&gt;&lt;b&gt;Perfil&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;ADMIN_GERAL&lt;br&gt;ADMIN_LAR&lt;br&gt;TECNICO&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#ffffff;strokeColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="530" y="320" width="170" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="utente" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;«Elemento 2»&lt;br&gt;&lt;b&gt;Utente&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;...&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#777777;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="85" y="330" width="170" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="toma" value="&lt;p style=&quot;margin:0px;margin-top:6px;text-align:center;&quot;&gt;«Elemento 3»&lt;br&gt;&lt;b&gt;Toma&lt;/b&gt;&lt;/p&gt;&lt;hr size=&quot;1&quot; style=&quot;border-style:solid;&quot;&gt;&lt;p style=&quot;margin:0px;margin-left:6px;&quot;&gt;...&lt;/p&gt;" style="verticalAlign=top;align=left;overflow=fill;html=1;whiteSpace=wrap;fontSize=12;fillColor=#f5f5f5;strokeColor=#999999;fontColor=#777777;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="930" y="120" width="170" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" value="pertence a" style="endArrow=none;html=1;rounded=0;fontSize=12;fontStyle=2;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="util" target="lar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a1s" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" vertex="1" connectable="0" parent="a1">
+          <mxGeometry x="-0.85" y="-12" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="a1t" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;" vertex="1" connectable="0" parent="a1">
+          <mxGeometry x="0.82" y="-12" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="a2" value="acolhe" style="endArrow=none;html=1;rounded=0;fontSize=12;fontStyle=2;labelBackgroundColor=#ffffff;strokeColor=#999999;fontColor=#777777;dashed=1;" edge="1" parent="1" source="lar" target="utente">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2s" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#777777;" vertex="1" connectable="0" parent="a2">
+          <mxGeometry x="-0.7" y="12" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="a2t" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#777777;" vertex="1" connectable="0" parent="a2">
+          <mxGeometry x="0.7" y="12" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="a3" value="valida" style="endArrow=none;html=1;rounded=0;fontSize=12;fontStyle=2;labelBackgroundColor=#ffffff;strokeColor=#999999;fontColor=#777777;dashed=1;" edge="1" parent="1" source="util" target="toma">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3s" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#777777;" vertex="1" connectable="0" parent="a3">
+          <mxGeometry x="-0.8" y="-12" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="a3t" value="*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12;fontColor=#777777;" vertex="1" connectable="0" parent="a3">
+          <mxGeometry x="0.8" y="-12" relative="1" as="geometry"><mxPoint as="offset" /></mxGeometry>
+        </mxCell>
+        <mxCell id="n1" value="&lt;b&gt;Regras&lt;/b&gt;&lt;br&gt;• Um Utilizador ADMIN_GERAL não pertence a nenhum Lar; ADMIN_LAR e TECNICO pertencem sempre a um.&lt;br&gt;• Cada Lar tem no máximo um ADMIN_LAR ativo.&lt;br&gt;• Lares e utilizadores não se apagam: ficam com ativo = falso.&lt;br&gt;• Só se guarda o &lt;i&gt;hash&lt;/i&gt; da palavra-passe; mudarPassword obriga a escolher uma nova no próximo login." style="shape=note;whiteSpace=wrap;html=1;size=12;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="60" y="470" width="470" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="A cinzento: conceitos de outros elementos, só para mostrar onde se ligam (Utente – Elemento 2; Toma – Elemento 3). O técnico que valida uma toma fica guardado nela.&lt;br&gt;&lt;br&gt;As estatísticas (utentes por lar, medicamentos mais usados, utentes com mais SOS) calculam-se a partir de Lar, Utente e Toma: não são um conceito guardado." style="shape=note;whiteSpace=wrap;html=1;size=12;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="580" y="470" width="520" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="t" value="Modelo de domínio – Elemento 1 (Contas, lares e estatísticas)" style="text;html=1;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="30" width="600" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

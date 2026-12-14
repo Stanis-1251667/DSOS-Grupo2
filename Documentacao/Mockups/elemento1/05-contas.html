@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Mockup 5 – Contas</title>
+  <link rel="stylesheet" href="mockups.css">
+</head>
+<body>
+  <div class="topo"><span class="marca">Rodas &amp; Bengalas · Gestão de Terapêuticas</span><span class="quem">Ana Silva (Administradora · Lar de Braga) <a>Sair</a></span></div>
+  <div class="app">
+    <nav class="menu">
+      <a>Início</a>
+      <div class="grupo">Lar de Braga</div>
+      <a class="ativo">Contas (técnicos)</a>
+      <a>Utentes</a>
+      <a>Medicamentos</a>
+      <a>Importar medicamentos (CSV)</a>
+      <a>Stock</a>
+      <div class="grupo">A minha conta</div>
+      <a>Mudar palavra-passe</a>
+      <a>Sair</a>
+    </nav>
+    <main class="conteudo">
+      <div style="display:flex;justify-content:space-between;align-items:start">
+        <div><h1>Contas</h1><p class="sub">Lar de Braga · 5 contas</p></div>
+        <button class="btn primario">+ Novo técnico</button>
+      </div>
+      <div class="aviso ok">Conta de <b>Joana Reis</b> criada. Palavra-passe temporária: <code>k7Rm2pQx9a</code> — entregue-a à técnica; não volta a ser mostrada. No primeiro login vai ter de escolher uma nova.</div>
+      <div class="barra">
+        <div class="campo"><label>Pesquisar</label><input placeholder="Nome ou utilizador"></div>
+        <div class="campo"><label>Perfil</label><select><option>Todos</option><option>Administrador do lar</option><option>Técnico</option></select></div>
+        <div class="campo"><label>Estado</label><select><option>Ativas</option><option>Desativadas</option><option>Todas</option></select></div>
+      </div>
+      <table>
+        <tr><th>Nome</th><th>Utilizador</th><th>Perfil</th><th>Último login</th><th>Estado</th><th></th></tr>
+        <tr><td>Ana Silva <em style="color:#6b7280">(você)</em></td><td>ana.silva</td><td>Administrador do lar</td><td>14/12/2026 09:12</td><td><span class="etq ativo">Ativa</span></td>
+          <td class="acoes"><button class="btn pequeno">Editar</button></td></tr>
+        <tr><td>Joana Reis</td><td>joana.reis</td><td>Técnico</td><td>—</td><td><span class="etq ativo">Ativa</span></td>
+          <td class="acoes"><button class="btn pequeno">Editar</button> <button class="btn pequeno">Repor palavra-passe</button> <button class="btn pequeno perigo">Desativar</button></td></tr>
+        <tr><td>Pedro Matos</td><td>pedro.matos</td><td>Técnico</td><td>14/12/2026 08:01</td><td><span class="etq ativo">Ativa</span></td>
+          <td class="acoes"><button class="btn pequeno">Editar</button> <button class="btn pequeno">Repor palavra-passe</button> <button class="btn pequeno perigo">Desativar</button></td></tr>
+        <tr><td>Sofia Neves</td><td>sofia.neves</td><td>Técnico</td><td>13/12/2026 20:45</td><td><span class="etq ativo">Ativa</span></td>
+          <td class="acoes"><button class="btn pequeno">Editar</button> <button class="btn pequeno">Repor palavra-passe</button> <button class="btn pequeno perigo">Desativar</button></td></tr>
+        <tr><td>Luís Ferreira</td><td>luis.ferreira</td><td>Técnico</td><td>02/11/2026 14:30</td><td><span class="etq inativo">Desativada</span></td>
+          <td class="acoes"><button class="btn pequeno">Reativar</button></td></tr>
+      </table>
+    </main>
+  </div>
+  <span class="nota-mockup">Mockup UC1.04 a UC1.08 – administradora do lar, depois de criar um técnico</span>
+</body>
+</html>

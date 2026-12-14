@@ -1,0 +1,69 @@
+<mxfile host="drawio">
+  <diagram id="sd-login" name="Sequência – Iniciar sessão">
+    <mxGraphModel dx="1200" dy="1100" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1450" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sd" value="sd Iniciar sessão (UC1.01)" style="shape=umlFrame;whiteSpace=wrap;html=1;width=200;height=26;fillColor=none;fontSize=13;fontStyle=1;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="1430" height="960" as="geometry" />
+        </mxCell>
+        <mxCell id="hU" value="Utilizador" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="85" y="45" width="30" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="hLC" value=":LoginController" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="250" y="60" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="hBLL" value=":AutenticacaoBLL" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="490" y="60" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="hDAL" value=":IUtilizadorDAL" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="730" y="60" width="140" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="hS" value=":Sessao" style="rounded=0;whiteSpace=wrap;html=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="950" y="60" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="lU" style="endArrow=none;dashed=1;html=1;strokeColor=#666666;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="100" y="125" as="sourcePoint" /><mxPoint x="100" y="940" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="lLC" style="endArrow=none;dashed=1;html=1;strokeColor=#666666;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="320" y="100" as="sourcePoint" /><mxPoint x="320" y="940" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="lBLL" style="endArrow=none;dashed=1;html=1;strokeColor=#666666;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="560" y="100" as="sourcePoint" /><mxPoint x="560" y="940" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="lDAL" style="endArrow=none;dashed=1;html=1;strokeColor=#666666;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="800" y="100" as="sourcePoint" /><mxPoint x="800" y="940" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="lS" style="endArrow=none;dashed=1;html=1;strokeColor=#666666;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1010" y="100" as="sourcePoint" /><mxPoint x="1010" y="940" as="targetPoint" /></mxGeometry></mxCell>
+
+        <mxCell id="m1" value="1: entrar(nomeUtilizador, password)" style="endArrow=block;endFill=1;endSize=8;html=1;rounded=0;verticalAlign=bottom;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="100" y="160" as="sourcePoint" /><mxPoint x="320" y="160" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m2" value="2: autenticar(nomeUtilizador, password)" style="endArrow=block;endFill=1;endSize=8;html=1;rounded=0;verticalAlign=bottom;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="320" y="200" as="sourcePoint" /><mxPoint x="560" y="200" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m3" value="3: obterPorNomeUtilizador(nomeUtilizador)" style="endArrow=block;endFill=1;endSize=8;html=1;rounded=0;verticalAlign=bottom;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="560" y="240" as="sourcePoint" /><mxPoint x="800" y="240" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m4" value="4: utilizador (com o estado do lar), ou null" style="endArrow=open;endSize=8;dashed=1;html=1;rounded=0;verticalAlign=bottom;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="800" y="280" as="sourcePoint" /><mxPoint x="560" y="280" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m5" value="5: password_verify(password, utilizador.passwordHash)" style="endArrow=block;endFill=1;endSize=8;html=1;rounded=0;verticalAlign=middle;align=left;spacingLeft=4;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="560" y="310" as="sourcePoint" /><mxPoint x="560" y="335" as="targetPoint" /><Array as="points"><mxPoint x="600" y="310" /><mxPoint x="600" y="335" /></Array></mxGeometry></mxCell>
+
+        <mxCell id="alt1" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;width=50;height=22;fillColor=none;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="360" width="1050" height="535" as="geometry" />
+        </mxCell>
+        <mxCell id="g1" value="[o utilizador não existe ou a palavra-passe está errada]" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontStyle=2;" vertex="1" parent="1"><mxGeometry x="110" y="361" width="400" height="20" as="geometry" /></mxCell>
+        <mxCell id="m6" value="6: ValidacaoException(&quot;Nome de utilizador ou palavra-passe incorretos.&quot;)" style="endArrow=open;endSize=8;dashed=1;html=1;rounded=0;verticalAlign=bottom;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="560" y="410" as="sourcePoint" /><mxPoint x="320" y="410" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m7" value="7: login com a mensagem de erro" style="endArrow=open;endSize=8;dashed=1;html=1;rounded=0;verticalAlign=bottom;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="320" y="440" as="sourcePoint" /><mxPoint x="100" y="440" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s1" style="endArrow=none;dashed=1;html=1;strokeColor=#333333;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="50" y="465" as="sourcePoint" /><mxPoint x="1100" y="465" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="g2" value="[a conta ou o lar estão desativados]" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontStyle=2;" vertex="1" parent="1"><mxGeometry x="110" y="468" width="300" height="20" as="geometry" /></mxCell>
+        <mxCell id="m8" value="8: ValidacaoException(&quot;Esta conta está desativada. Fale com o administrador.&quot;)" style="endArrow=open;endSize=8;dashed=1;html=1;rounded=0;verticalAlign=bottom;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="560" y="515" as="sourcePoint" /><mxPoint x="320" y="515" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m9" value="9: login com a mensagem de erro" style="endArrow=open;endSize=8;dashed=1;html=1;rounded=0;verticalAlign=bottom;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="320" y="545" as="sourcePoint" /><mxPoint x="100" y="545" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s2" style="endArrow=none;dashed=1;html=1;strokeColor=#333333;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="50" y="570" as="sourcePoint" /><mxPoint x="1100" y="570" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="g3" value="[senão]" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontStyle=2;" vertex="1" parent="1"><mxGeometry x="110" y="573" width="100" height="20" as="geometry" /></mxCell>
+        <mxCell id="m10" value="10: registarUltimoLogin(utilizador.id)" style="endArrow=block;endFill=1;endSize=8;html=1;rounded=0;verticalAlign=bottom;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="560" y="615" as="sourcePoint" /><mxPoint x="800" y="615" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m11" value="11: utilizador" style="endArrow=open;endSize=8;dashed=1;html=1;rounded=0;verticalAlign=bottom;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="560" y="650" as="sourcePoint" /><mxPoint x="320" y="650" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m12" value="12: entrar(utilizador)" style="endArrow=block;endFill=1;endSize=8;html=1;rounded=0;verticalAlign=bottom;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="320" y="685" as="sourcePoint" /><mxPoint x="1010" y="685" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="m12b" value="13: session_regenerate_id()" style="endArrow=block;endFill=1;endSize=8;html=1;rounded=0;verticalAlign=middle;align=left;spacingLeft=4;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="1010" y="705" as="sourcePoint" /><mxPoint x="1010" y="728" as="targetPoint" /><Array as="points"><mxPoint x="1045" y="705" /><mxPoint x="1045" y="728" /></Array></mxGeometry></mxCell>
+
+        <mxCell id="alt2" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;width=50;height=22;fillColor=none;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="750" width="440" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="g4" value="[utilizador.mudarPassword]" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontStyle=2;" vertex="1" parent="1"><mxGeometry x="130" y="751" width="250" height="20" as="geometry" /></mxCell>
+        <mxCell id="m13" value="14: redireciona para &quot;Definir palavra-passe nova&quot;" style="endArrow=open;endSize=8;dashed=1;html=1;rounded=0;verticalAlign=bottom;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="320" y="795" as="sourcePoint" /><mxPoint x="100" y="795" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="s3" style="endArrow=none;dashed=1;html=1;strokeColor=#333333;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="70" y="815" as="sourcePoint" /><mxPoint x="510" y="815" as="targetPoint" /></mxGeometry></mxCell>
+        <mxCell id="g5" value="[senão]" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontStyle=2;" vertex="1" parent="1"><mxGeometry x="130" y="817" width="100" height="20" as="geometry" /></mxCell>
+        <mxCell id="m14" value="15: redireciona para o Início do perfil" style="endArrow=open;endSize=8;dashed=1;html=1;rounded=0;verticalAlign=bottom;fontSize=11;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="320" y="860" as="sourcePoint" /><mxPoint x="100" y="860" as="targetPoint" /></mxGeometry></mxCell>
+
+        <mxCell id="n1" value="&lt;b&gt;Pré-condição:&lt;/b&gt; nenhuma sessão iniciada. O formulário de login faz POST para index.php?p=login.&lt;br&gt;&lt;br&gt;&lt;b&gt;Regras:&lt;/b&gt;&lt;br&gt;• a mensagem do passo 6 é igual para utilizador inexistente e palavra-passe errada;&lt;br&gt;• o lar só conta para ADMIN_LAR e TECNICO (o ADMIN_GERAL não tem lar);&lt;br&gt;• a Sessao guarda id, nome, perfil e larId do utilizador e renova o id da sessão;&lt;br&gt;• o LoginController só fala com a AutenticacaoBLL; só a DAL fala com a base de dados (tabela utilizador + lar)." style="shape=note;whiteSpace=wrap;html=1;size=12;align=left;verticalAlign=top;spacingLeft=6;spacingRight=6;spacingTop=4;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="60" width="290" height="195" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
