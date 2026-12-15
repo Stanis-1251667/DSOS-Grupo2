@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mockup 4, Medicamentos</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+</head>
+<body>
+  <nav class="navbar navbar-inverse navbar-static-top">
+    <div class="container-fluid">
+      <div class="navbar-header"><a class="navbar-brand" href="#">Rodas &amp; Bengalas | Gestão de Terapêuticas</a></div>
+      <ul class="nav navbar-nav navbar-right">
+        <li><a href="#">Ana Silva (Administradora, Lar de Braga)</a></li>
+        <li><a href="#">Sair</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-sm-2">
+        <div class="list-group">
+          <a href="#" class="list-group-item">Início</a>
+          <a href="#" class="list-group-item">Contas (técnicos)</a>
+          <a href="#" class="list-group-item">Utentes</a>
+          <a href="#" class="list-group-item active">Medicamentos</a>
+          <a href="#" class="list-group-item">Importar medicamentos (CSV)</a>
+          <a href="#" class="list-group-item">Stock</a>
+        </div>
+        <div class="list-group">
+          <a href="#" class="list-group-item">Mudar palavra-passe</a>
+          <a href="#" class="list-group-item">Sair</a>
+        </div>
+      </div>
+      <div class="col-sm-10">
+        <ol class="breadcrumb"><li class="active">Medicamentos</li></ol>
+        <h2>Medicamentos <small>comuns a todos os lares, 186 ativos</small>
+          <span class="pull-right"><a href="#" class="btn btn-default">Histórico de importações</a> <a href="#" class="btn btn-default">Importar CSV</a> <a href="#" class="btn btn-primary">Novo medicamento</a></span></h2>
+        <form class="form-inline well well-sm">
+          <div class="form-group"><label>Pesquisar</label> <input class="form-control" placeholder="Nome ou princípio ativo"></div>
+          <div class="form-group"><label>Via</label> <select class="form-control"><option>Todas</option><option>Oral</option><option>Injetável</option><option>Tópica</option><option>Inalatória</option><option>Outra</option></select></div>
+          <div class="form-group"><label>Forma</label> <select class="form-control"><option>Todas</option><option>Comprimido</option><option>Cápsula</option><option>Ampola</option><option>ml</option><option>Gota</option><option>Saqueta</option><option>Adesivo</option><option>Outra</option></select></div>
+          <div class="form-group"><label>Estado</label> <select class="form-control"><option>Todos</option><option>Ativos</option><option>Desativados</option></select></div>
+          <button type="button" class="btn btn-default">Pesquisar</button>
+        </form>
+        <table class="table table-striped table-hover">
+          <thead><tr><th>Nome</th><th>Princípio ativo</th><th>Marca</th><th>Dose</th><th>Via de toma</th><th>Forma</th><th>Estado</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>Ben-u-ron</td><td>Paracetamol</td><td>Bene Farmacêutica</td><td>500 mg</td><td>Oral</td><td>Comprimido</td><td><span class="label label-success">Ativo</span></td><td class="text-right"><a href="#" class="btn btn-default btn-xs">Editar</a> <a href="#" class="btn btn-danger btn-xs">Desativar</a></td></tr>
+            <tr><td>Bisolvon</td><td>Bromexina</td><td>Sanofi</td><td>0,8 mg/ml</td><td>Oral</td><td>ml</td><td><span class="label label-success">Ativo</span></td><td class="text-right"><a href="#" class="btn btn-default btn-xs">Editar</a> <a href="#" class="btn btn-danger btn-xs">Desativar</a></td></tr>
+            <tr><td>Brufen</td><td>Ibuprofeno</td><td>Abbott</td><td>400 mg</td><td>Oral</td><td>Comprimido</td><td><span class="label label-success">Ativo</span></td><td class="text-right"><a href="#" class="btn btn-default btn-xs">Editar</a> <a href="#" class="btn btn-danger btn-xs">Desativar</a></td></tr>
+            <tr><td>Metformina</td><td>Metformina</td><td>Generis</td><td>850 mg</td><td>Oral</td><td>Comprimido</td><td><span class="label label-success">Ativo</span></td><td class="text-right"><a href="#" class="btn btn-default btn-xs">Editar</a> <a href="#" class="btn btn-danger btn-xs">Desativar</a></td></tr>
+            <tr><td>Omeprazol Generis</td><td>Omeprazol</td><td>Generis</td><td>20 mg</td><td>Oral</td><td>Cápsula</td><td><span class="label label-success">Ativo</span></td><td class="text-right"><a href="#" class="btn btn-default btn-xs">Editar</a> <a href="#" class="btn btn-danger btn-xs">Desativar</a></td></tr>
+            <tr><td>Ventilan</td><td>Salbutamol</td><td>GlaxoSmithKline</td><td>100 mcg</td><td>Inalatória</td><td>Outra</td><td><span class="label label-success">Ativo</span></td><td class="text-right"><a href="#" class="btn btn-default btn-xs">Editar</a> <a href="#" class="btn btn-danger btn-xs">Desativar</a></td></tr>
+            <tr><td>Voltaren</td><td>Diclofenac</td><td>Novartis</td><td>25 mg/ml</td><td>Injetável</td><td>Ampola</td><td><span class="label label-success">Ativo</span></td><td class="text-right"><a href="#" class="btn btn-default btn-xs">Editar</a> <a href="#" class="btn btn-danger btn-xs">Desativar</a></td></tr>
+            <tr><td>Victan</td><td>Loflazepato de etilo</td><td>Sanofi</td><td>2 mg</td><td>Oral</td><td>Comprimido</td><td><span class="label label-default">Desativado</span></td><td class="text-right"><a href="#" class="btn btn-success btn-xs">Reativar</a></td></tr>
+          </tbody>
+        </table>
+        <p class="text-muted small text-right">Mockup Consultar medicamentos</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
