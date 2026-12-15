@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Plano do dia — Rodas &amp; Bengalas</title>
+    <link rel="stylesheet" href="../mockups.css">
+</head>
+<body>
+    <header>
+        <h1>Rodas &amp; Bengalas · Terapêuticas</h1>
+        <div class="utilizador">Lar de Vila Nova de Gaia · Técnico: Ana Silva · <a href="#">Sair</a></div>
+    </header>
+
+    <nav>
+        <div class="titulo-menu">Terapêuticas</div>
+        <a href="plano-do-dia.html" class="atual">Plano do dia</a>
+        <a href="criar-terapeutica.html">Nova terapêutica</a>
+        <a href="registar-sos.html">Registar SOS</a>
+        <a href="#">Utentes e terapêuticas</a>
+        <div class="titulo-menu">Stocks</div>
+        <a href="#">Stock do utente</a>
+        <a href="#">Stock do lar</a>
+        <a href="#">A encomendar</a>
+    </nav>
+
+    <main>
+        <h2>Plano do dia</h2>
+        <p class="subtitulo">Terça-feira, 15/12/2026 · 14:35</p>
+
+        <div class="mensagem mensagem-ok">✔ Toma validada: Maria Fernandes · Paracetamol 500 mg · 1 comprimido. Stock descontado.</div>
+
+        <div class="resumo">
+            <div class="cartao"><div class="numero">24</div>Tomas previstas</div>
+            <div class="cartao"><div class="numero">14</div>Administradas</div>
+            <div class="cartao"><div class="numero">2</div>Não administradas</div>
+            <div class="cartao"><div class="numero">1</div>Em atraso</div>
+            <div class="cartao"><div class="numero">2</div>SOS hoje</div>
+        </div>
+
+        <div class="cartao">
+            <div class="filtros">
+                <div>
+                    <label for="data">Data</label>
+                    <input type="date" id="data" value="2026-12-15">
+                </div>
+                <div>
+                    <label for="utente">Utente</label>
+                    <select id="utente">
+                        <option>Todos</option>
+                        <option>António Costa</option>
+                        <option>Joaquim Pereira</option>
+                        <option>Maria Fernandes</option>
+                        <option>Rosa Almeida</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="estado">Estado</label>
+                    <select id="estado">
+                        <option>Todos</option>
+                        <option>Pendente</option>
+                        <option>Administrada</option>
+                        <option>Não administrada</option>
+                        <option>Validada</option>
+                        <option>SOS</option>
+                    </select>
+                </div>
+                <div>
+                    <label>&nbsp;</label>
+                    <a href="#" class="botao botao-secundario">Filtrar</a>
+                </div>
+            </div>
+
+            <table>
+                <tr>
+                    <th>Hora</th>
+                    <th>Utente</th>
+                    <th>Medicamento</th>
+                    <th>Quantidade</th>
+                    <th>Via</th>
+                    <th>Estado</th>
+                    <th>Ações</th>
+                </tr>
+                <tr>
+                    <td>08:00</td>
+                    <td>Maria Fernandes</td>
+                    <td>Paracetamol 500 mg</td>
+                    <td>1 comprimido</td>
+                    <td>Oral</td>
+                    <td><span class="estado estado-validada">✔✔ Validada</span><br><span class="texto-2">08:05 · Ana Silva</span></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td>08:00</td>
+                    <td>António Costa</td>
+                    <td>Metformina 850 mg</td>
+                    <td>1 comprimido</td>
+                    <td>Oral</td>
+                    <td><span class="estado estado-administrada">✔ Administrada</span><br><span class="texto-2">08:12 · Ana Silva</span></td>
+                    <td><a href="#" class="botao botao-pequeno">Validar</a></td>
+                </tr>
+                <tr>
+                    <td>08:00</td>
+                    <td>Rosa Almeida</td>
+                    <td>Furosemida 40 mg</td>
+                    <td>1 comprimido</td>
+                    <td>Oral</td>
+                    <td><span class="estado estado-nao-administrada">✖ Não administrada</span><br><span class="texto-2">Recusou · Ana Silva</span></td>
+                    <td><a href="#" class="botao botao-pequeno">Validar</a></td>
+                </tr>
+                <tr>
+                    <td>11:20</td>
+                    <td>Joaquim Pereira</td>
+                    <td>Ibuprofeno 400 mg</td>
+                    <td>1 comprimido</td>
+                    <td>Oral</td>
+                    <td><span class="estado estado-sos">✚ SOS</span><br><span class="texto-2">Dor lombar · Ana Silva</span></td>
+                    <td><a href="#" class="botao botao-pequeno">Validar</a></td>
+                </tr>
+                <tr class="atraso">
+                    <td>13:00</td>
+                    <td>António Costa</td>
+                    <td>Omeprazol 20 mg</td>
+                    <td>1 cápsula</td>
+                    <td>Oral</td>
+                    <td><span class="estado estado-atraso">⚠ Em atraso</span></td>
+                    <td>
+                        <a href="#" class="botao botao-pequeno">Administrar</a>
+                        <a href="#" class="botao botao-pequeno botao-secundario">Não administrada</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>14:00</td>
+                    <td>Maria Fernandes</td>
+                    <td>Lactulose 667 mg/ml</td>
+                    <td>15 ml</td>
+                    <td>Oral</td>
+                    <td><span class="estado estado-atraso">⚠ Sem stock</span><br><span class="texto-2">Stock da utente: 0 ml</span></td>
+                    <td>
+                        <a href="#" class="botao botao-pequeno">Usar stock de outro utente</a>
+                        <a href="#" class="botao botao-pequeno botao-secundario">Não administrada</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>20:00</td>
+                    <td>Rosa Almeida</td>
+                    <td>Sinvastatina 20 mg</td>
+                    <td>1 comprimido</td>
+                    <td>Oral</td>
+                    <td><span class="estado estado-pendente">○ Pendente</span></td>
+                    <td>
+                        <a href="#" class="botao botao-pequeno">Administrar</a>
+                        <a href="#" class="botao botao-pequeno botao-secundario">Não administrada</a>
+                    </td>
+                </tr>
+            </table>
+
+            <div class="acoes">
+                <a href="#" class="botao">Validar todas as registadas (3)</a>
+                <a href="registar-sos.html" class="botao botao-secundario">Registar SOS</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

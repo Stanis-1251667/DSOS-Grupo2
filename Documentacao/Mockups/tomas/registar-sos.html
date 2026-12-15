@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Registar SOS — Rodas &amp; Bengalas</title>
+    <link rel="stylesheet" href="../mockups.css">
+</head>
+<body>
+    <header>
+        <h1>Rodas &amp; Bengalas · Terapêuticas</h1>
+        <div class="utilizador">Lar de Vila Nova de Gaia · Técnico: Ana Silva · <a href="#">Sair</a></div>
+    </header>
+
+    <nav>
+        <div class="titulo-menu">Terapêuticas</div>
+        <a href="plano-do-dia.html">Plano do dia</a>
+        <a href="criar-terapeutica.html">Nova terapêutica</a>
+        <a href="registar-sos.html" class="atual">Registar SOS</a>
+        <a href="#">Utentes e terapêuticas</a>
+        <div class="titulo-menu">Stocks</div>
+        <a href="#">Stock do utente</a>
+        <a href="#">Stock do lar</a>
+        <a href="#">A encomendar</a>
+    </nav>
+
+    <main>
+        <h2>Registar toma SOS</h2>
+        <p class="subtitulo">A toma fica no plano do dia por validar.</p>
+
+        <form class="cartao" action="#" method="post">
+            <div class="campo">
+                <label for="utente">Utente *</label>
+                <select id="utente" name="id_utente">
+                    <option>Joaquim Pereira (quarto 7)</option>
+                    <option>Maria Fernandes (quarto 12)</option>
+                    <option>António Costa (quarto 4)</option>
+                </select>
+            </div>
+
+            <label>Terapêutica SOS *</label>
+            <table>
+                <tr>
+                    <th></th>
+                    <th>Medicamento</th>
+                    <th>Quantidade · via</th>
+                    <th>Regras</th>
+                    <th>Hoje</th>
+                </tr>
+                <tr>
+                    <td><input type="radio" name="id_terapeutica" value="7" checked></td>
+                    <td>Ibuprofeno 400 mg</td>
+                    <td>1 comprimido · oral</td>
+                    <td>Máx. 3 por dia · intervalo 8 h</td>
+                    <td><span class="estado estado-sos">✚ 1 de 3</span><br><span class="texto-2">Última às 11:20</span></td>
+                </tr>
+                <tr>
+                    <td><input type="radio" name="id_terapeutica" value="9"></td>
+                    <td>Paracetamol 1 g</td>
+                    <td>1 comprimido · oral</td>
+                    <td>Máx. 4 por dia · intervalo 6 h</td>
+                    <td><span class="estado estado-pendente">○ 0 de 4</span></td>
+                </tr>
+            </table>
+            <br>
+
+            <div class="mensagem mensagem-erro">✖ Ibuprofeno 400 mg: ainda não passou o intervalo mínimo. Próxima toma possível às 19:20.</div>
+
+            <div class="linha-campos">
+                <div class="campo">
+                    <label for="quantidade">Quantidade *</label>
+                    <input type="text" id="quantidade" name="quantidade" value="1" size="6"> comprimido
+                </div>
+                <div class="campo">
+                    <label for="hora">Hora *</label>
+                    <input type="time" id="hora" name="hora" value="14:35">
+                </div>
+                <div class="campo">
+                    <label for="motivo">Motivo *</label>
+                    <select id="motivo" name="motivo">
+                        <option>Dor</option>
+                        <option>Febre</option>
+                        <option>Agitação</option>
+                        <option>Insónia</option>
+                        <option>Outro</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="observacoes">Observações</label>
+                <textarea id="observacoes" name="observacoes">Queixa-se de dor no joelho direito.</textarea>
+            </div>
+
+            <div class="acoes">
+                <input type="submit" class="botao" value="Registar SOS">
+                <a href="plano-do-dia.html" class="botao botao-secundario">Cancelar</a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>
