@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A encomendar</title>
+  <link rel="stylesheet" href="elemento4.css">
+</head>
+<body>
+  <header>
+    <strong>Rodas &amp; Bengalas</strong>
+    <span>Ana Sousa · Técnica · Lar das Camélias</span>
+  </header>
+  <nav>
+    <a href="#">Plano do dia</a>
+    <a href="#">Terapêuticas</a>
+    <a href="stock-utente.html">Stock do utente</a>
+    <a href="stock-lar.html">Stock do lar</a>
+    <a href="a-encomendar.html" class="ativo">A encomendar</a>
+    <a href="#">Sair</a>
+  </nav>
+  <main>
+    <h1>A encomendar</h1>
+    <p class="secundario">Medicamentos com quantidade igual ou inferior à mínima</p>
+
+    <section class="cartao">
+      <div class="tabela">
+      <table>
+        <tr><th>Medicamento</th><th>Utente</th><th class="numero">Quantidade</th><th class="numero">Mínimo</th><th>Estado</th><th>Encomenda</th></tr>
+        <tr><td>Paracetamol 500 mg <span class="estado estado-sos">✚ SOS</span></td><td>Maria Antunes</td><td class="numero">0</td><td class="numero">10</td><td><span class="estado estado-esgotado">✕ Esgotado</span></td><td><button type="button" class="botao">Marcar encomendado</button></td></tr>
+        <tr><td>Furosemida 40 mg</td><td>Maria Antunes</td><td class="numero">5</td><td class="numero">10</td><td><span class="estado estado-baixo">⚠ Stock baixo</span></td><td><button type="button" class="botao">Marcar encomendado</button></td></tr>
+        <tr><td>Metformina 850 mg</td><td>João Ferreira</td><td class="numero">12</td><td class="numero">14</td><td><span class="estado estado-baixo">⚠ Stock baixo</span></td><td>Encomendado a 15/12/2026<br><a href="#">Anular</a></td></tr>
+      </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

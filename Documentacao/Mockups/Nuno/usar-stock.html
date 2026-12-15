@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usar stock de outro utente</title>
+  <link rel="stylesheet" href="elemento4.css">
+</head>
+<body>
+  <header>
+    <strong>Rodas &amp; Bengalas</strong>
+    <span>Ana Sousa · Técnica · Lar das Camélias</span>
+  </header>
+  <nav>
+    <a href="#" class="ativo">Plano do dia</a>
+    <a href="#">Terapêuticas</a>
+    <a href="stock-utente.html">Stock do utente</a>
+    <a href="stock-lar.html">Stock do lar</a>
+    <a href="a-encomendar.html">A encomendar</a>
+    <a href="#">Sair</a>
+  </nav>
+  <main>
+    <h1>Usar stock de outro utente</h1>
+    <p class="secundario">Utentes do Lar das Camélias com Paracetamol 500 mg em quantidade suficiente</p>
+
+    <div class="aviso"><strong>✕ Maria Antunes não tem Paracetamol 500 mg.</strong> Escolha quem cede o medicamento para a toma SOS das 14:30.</div>
+
+    <section class="cartao">
+      <h2>Quem pode ceder</h2>
+      <div class="tabela">
+      <table>
+        <tr><th>Utente</th><th class="numero">Quantidade</th><th class="numero">Mínimo</th><th>Estado</th><th></th></tr>
+        <tr class="escolhida"><td>João Ferreira</td><td class="numero">24</td><td class="numero">10</td><td><span class="estado estado-ok">✓ Em stock</span></td><td>Escolhido</td></tr>
+        <tr><td>Alice Rocha</td><td class="numero">11</td><td class="numero">10</td><td><span class="estado estado-ok">✓ Em stock</span></td><td><button type="button" class="botao botao-secundario">Escolher</button></td></tr>
+      </table>
+      </div>
+    </section>
+
+    <section class="cartao">
+      <h2>Confirmar uso do stock de outro utente</h2>
+      <p><strong>Quem toma:</strong> Maria Antunes · toma <span class="estado estado-sos">✚ SOS</span> das 14:30<br>
+         <strong>Quem cede:</strong> João Ferreira · fica com 23 unidades<br>
+         <strong>Quantidade:</strong> 1 comprimido de Paracetamol 500 mg</p>
+      <p>A toma fica validada e a despesa é imputada a Maria Antunes.</p>
+      <button type="button" class="botao">Confirmar e validar toma</button>
+      <button type="button" class="botao botao-secundario">Cancelar</button>
+    </section>
+  </main>
+</body>
+</html>
