@@ -1,3 +1,31 @@
-﻿.env
-.DS_Store
+# Credenciais da base de dados
+.env
+
+# Uploads de CSV
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Entregas
+*.zip
+
+# Logs e temporários
+*.log
+*.tmp
+
+# Dependências
+vendor/
+node_modules/
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+
+### VS Code ###
 .vscode/
+
+### Sistema ###
+.DS_Store
+Thumbs.db
+desktop.ini

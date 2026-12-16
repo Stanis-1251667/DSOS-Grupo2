@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Lares · Rodas &amp; Bengalas</title>
+    <link rel="stylesheet" href="../mockups.css">
+</head>
+<body>
+    <header>
+        <h1>Rodas &amp; Bengalas · Administração geral</h1>
+        <div class="utilizador">Administrador geral · <a href="01-login.html">Sair</a></div>
+    </header>
+
+    <nav>
+        <div class="titulo-menu">Administração geral</div>
+        <a href="#">Início</a>
+        <a href="03-lares.html" class="atual">Lares</a>
+        <a href="#">Contas</a>
+        <a href="06-estatisticas.html">Estatísticas</a>
+        <div class="titulo-menu">Utentes e medicamentos</div>
+        <a href="#">Utentes</a>
+        <a href="#">Medicamentos</a>
+        <a href="#">Importar medicamentos (CSV)</a>
+        <div class="titulo-menu">Conta</div>
+        <a href="#">Mudar palavra-passe</a>
+    </nav>
+
+    <main>
+        <h2>Lares</h2>
+        <p class="subtitulo">4 lares · 3 ativos</p>
+
+        <form class="cartao filtros" action="#" method="get">
+            <div>
+                <label for="pesquisa">Nome ou localidade</label>
+                <input type="text" id="pesquisa" name="pesquisa" size="30">
+            </div>
+            <div>
+                <label for="estado">Estado</label>
+                <select id="estado" name="estado"><option>Todos</option><option>Ativos</option><option>Desativados</option></select>
+            </div>
+            <div>
+                <label>&nbsp;</label>
+                <input type="submit" class="botao botao-secundario" value="Pesquisar">
+            </div>
+            <div>
+                <label>&nbsp;</label>
+                <a href="04-novo-lar.html" class="botao">Novo lar</a>
+            </div>
+        </form>
+
+        <table>
+            <tr><th>Lar</th><th>Localidade</th><th>Administrador</th><th>Técnicos</th><th>Utentes</th><th>Estado</th><th></th></tr>
+            <tr><td>Lar de Braga</td><td>Braga</td><td>Rui Matos</td><td>3</td><td>42</td><td><span class="estado estado-administrada">&#10003; Ativo</span></td><td><a href="#" class="botao botao-pequeno botao-secundario">Editar</a> <a href="#" class="botao botao-pequeno botao-secundario">Desativar</a></td></tr>
+            <tr><td>Lar do Porto</td><td>Porto</td><td>Rui Costa</td><td>9</td><td>65</td><td><span class="estado estado-administrada">&#10003; Ativo</span></td><td><a href="#" class="botao botao-pequeno botao-secundario">Editar</a> <a href="#" class="botao botao-pequeno botao-secundario">Desativar</a></td></tr>
+            <tr><td>Lar de Coimbra</td><td>Coimbra</td><td><span class="estado estado-atraso">&#9888; Sem administrador</span></td><td>0</td><td>0</td><td><span class="estado estado-administrada">&#10003; Ativo</span></td><td><a href="#" class="botao botao-pequeno">Criar administrador</a> <a href="#" class="botao botao-pequeno botao-secundario">Editar</a> <a href="#" class="botao botao-pequeno botao-secundario">Desativar</a></td></tr>
+            <tr><td>Lar de Aveiro</td><td>Aveiro</td><td>Marta Lopes</td><td>4</td><td>0</td><td><span class="estado estado-pendente">&#8211; Desativado</span></td><td><a href="#" class="botao botao-pequeno botao-secundario">Editar</a> <a href="#" class="botao botao-pequeno">Reativar</a></td></tr>
+        </table>
+
+        <p class="texto-2">Mockup UC1.09 Consultar lares (abre os UC1.10 a UC1.13).</p>
+    </main>
+</body>
+</html>
