@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock do lar</title>
+  <link rel="stylesheet" href="elemento4.css">
+</head>
+<body>
+  <header>
+    <strong>Rodas &amp; Bengalas</strong>
+    <span>Ana Sousa · Técnica · Lar das Camélias</span>
+  </header>
+  <nav>
+    <a href="#">Plano do dia</a>
+    <a href="#">Terapêuticas</a>
+    <a href="stock-utente.html">Stock do utente</a>
+    <a href="stock-lar.html" class="ativo">Stock do lar</a>
+    <a href="a-encomendar.html">A encomendar</a>
+    <a href="#">Sair</a>
+  </nav>
+  <main>
+    <h1>Stock do lar</h1>
+    <p class="secundario">Lar das Camélias · soma dos stocks de todos os utentes</p>
+
+    <form class="cartao formulario">
+      <div><label for="pesquisa">Nome ou princípio ativo</label><input id="pesquisa" type="search"></div>
+      <button type="button" class="botao">Pesquisar</button>
+    </form>
+
+    <section class="cartao">
+      <h2>Medicamentos</h2>
+      <div class="tabela">
+      <table>
+        <tr><th>Medicamento</th><th class="numero">Total no lar</th><th class="numero">Utentes</th><th class="numero">A encomendar</th><th></th></tr>
+        <tr class="escolhida"><td>Paracetamol 500 mg</td><td class="numero">35</td><td class="numero">3</td><td class="numero">1</td><td><a href="#detalhe">Ver por utente</a></td></tr>
+        <tr><td>Furosemida 40 mg</td><td class="numero">33</td><td class="numero">2</td><td class="numero">1</td><td><a href="#detalhe">Ver por utente</a></td></tr>
+        <tr><td>Metformina 850 mg</td><td class="numero">58</td><td class="numero">2</td><td class="numero">1</td><td><a href="#detalhe">Ver por utente</a></td></tr>
+        <tr><td>Ramipril 5 mg</td><td class="numero">22</td><td class="numero">1</td><td class="numero">0</td><td><a href="#detalhe">Ver por utente</a></td></tr>
+      </table>
+      </div>
+    </section>
+
+    <section class="cartao" id="detalhe">
+      <h2>Paracetamol 500 mg por utente</h2>
+      <div class="tabela">
+      <table>
+        <tr><th>Utente</th><th class="numero">Quantidade</th><th class="numero">Mínimo</th><th>Estado</th></tr>
+        <tr><td>João Ferreira</td><td class="numero">24</td><td class="numero">10</td><td><span class="estado estado-ok">✓ Em stock</span></td></tr>
+        <tr><td>Alice Rocha</td><td class="numero">11</td><td class="numero">10</td><td><span class="estado estado-ok">✓ Em stock</span></td></tr>
+        <tr><td>Maria Antunes</td><td class="numero">0</td><td class="numero">10</td><td><span class="estado estado-esgotado">✕ Esgotado</span></td></tr>
+      </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
