@@ -10,14 +10,14 @@ Os requisitos deste elemento usam o prefixo `RF2.xx`. Os requisitos não funcion
 | Ator | Nesta área |
 |---|---|
 | **Administrador do lar** | Gere os utentes do seu lar e os medicamentos, e importa medicamentos por CSV. |
-| **Administrador geral** | Pode fazer o mesmo que o administrador do lar, em qualquer lar. |
+| **Administrador geral** | Pode fazer o mesmo que o administrador do lar, em qualquer lar. É o único que muda um utente de lar. |
 | **Técnico** | Só consulta os utentes do seu lar e os medicamentos, porque precisa deles para criar as terapêuticas. |
 
 ## 2. Pressupostos (decisões do grupo)
 
 O enunciado não diz nada sobre estes pontos, por isso o grupo decidiu:
 
-1. Cada utente pertence a um só lar. Se mudar de lar, é desativado no antigo e registado no novo.
+1. Cada utente pertence a um só lar. Se mudar de lar, o administrador geral muda o lar do utente. O utente fica com o mesmo número de utente e com todo o histórico (terapêuticas, tomas e stock).
 2. O número de utente é o número do SNS, com 9 dígitos.
 3. Os medicamentos são comuns a todos os lares, porque são todos da mesma empresa. Qualquer administrador de lar pode acrescentar medicamentos.
 4. Nada se apaga. Utentes e medicamentos ficam desativados, para não se perder o histórico das terapêuticas, das tomas e das despesas.
@@ -34,11 +34,12 @@ O enunciado não diz nada sobre estes pontos, por isso o grupo decidiu:
 | ID | Requisito | Prioridade |
 |---|---|---|
 | RF2.01 | Registar um utente no seu lar, com nome, data de nascimento, número de utente, quarto, contacto de emergência (nome e telefone), observações e data de entrada. | Must |
-| RF2.02 | Editar os dados de um utente. | Must |
+| RF2.02 | Editar os dados de um utente. O administrador do lar não pode mudar o lar do utente. | Must |
 | RF2.03 | Listar os utentes do lar, com pesquisa por nome ou número de utente e filtro por estado (ativo ou desativado). | Must |
 | RF2.04 | Ver a ficha de um utente, com os seus dados e as terapêuticas ativas (estas vêm do Elemento 3). | Should |
 | RF2.05 | Desativar e reativar um utente. Não deixa desativar um utente que tenha terapêuticas ativas. | Must |
-| RF2.06 | Não deixar registar dois utentes com o mesmo número de utente. | Must |
+| RF2.06 | Não deixar registar dois utentes com o mesmo número de utente. Se o número já for de um utente de outro lar, o sistema só diz que o número já está registado, sem mostrar os dados desse utente. | Must |
+| RF2.19 | Mudar um utente de lar. Só o administrador geral o pode fazer. | Should |
 
 ### Medicamentos
 
