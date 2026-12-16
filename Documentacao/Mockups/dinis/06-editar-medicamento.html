@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mockup 6, Editar medicamento</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+</head>
+<body>
+  <nav class="navbar navbar-inverse navbar-static-top">
+    <div class="container-fluid">
+      <div class="navbar-header"><a class="navbar-brand" href="#">Rodas &amp; Bengalas | Gestão de Terapêuticas</a></div>
+      <ul class="nav navbar-nav navbar-right">
+        <li><a href="#">Ana Silva (Administradora, Lar de Braga)</a></li>
+        <li><a href="#">Sair</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-sm-2">
+        <div class="list-group">
+          <a href="#" class="list-group-item">Início</a>
+          <a href="#" class="list-group-item">Contas (técnicos)</a>
+          <a href="#" class="list-group-item">Utentes</a>
+          <a href="#" class="list-group-item active">Medicamentos</a>
+          <a href="#" class="list-group-item">Importar medicamentos (CSV)</a>
+        </div>
+        <div class="list-group">
+          <a href="#" class="list-group-item">Mudar palavra-passe</a>
+          <a href="#" class="list-group-item">Sair</a>
+        </div>
+      </div>
+      <div class="col-sm-10">
+        <ol class="breadcrumb"><li><a href="#">Medicamentos</a></li><li><a href="#">Ben-u-ron</a></li><li class="active">Editar</li></ol>
+        <h2>Editar medicamento</h2>
+        <div class="alert alert-info">Este medicamento está em 14 terapêuticas. O nome, a dose, a via de toma e a forma não podem ser mudados. Para os mudar, registe um medicamento novo.</div>
+        <form class="panel panel-default">
+          <div class="panel-body">
+            <div class="row">
+              <div class="col-sm-6 form-group"><label class="control-label">Nome *</label><input class="form-control" value="Ben-u-ron" disabled></div>
+              <div class="col-sm-6 form-group"><label class="control-label">Princípio ativo *</label><input class="form-control" value="Paracetamol"></div>
+            </div>
+            <div class="row">
+              <div class="col-sm-6 form-group"><label class="control-label">Marca *</label><input class="form-control" value="Bene Farmacêutica"></div>
+              <div class="col-sm-6 form-group"><label class="control-label">Dose *</label><input class="form-control" value="500 mg" disabled><span class="help-block">Número e unidade: mg, g, mcg, ml, mg/ml ou UI.</span></div>
+            </div>
+            <div class="row">
+              <div class="col-sm-6 form-group"><label class="control-label">Via de toma *</label><select class="form-control" disabled><option>Oral</option><option>Injetável</option><option>Tópica</option><option>Inalatória</option><option>Outra</option></select></div>
+              <div class="col-sm-6 form-group"><label class="control-label">Forma *</label><select class="form-control" disabled><option>Comprimido</option><option>Cápsula</option><option>Ampola</option><option>ml</option><option>Gota</option><option>Saqueta</option><option>Adesivo</option><option>Outra</option></select><span class="help-block">Unidade em que se conta no stock e nas tomas.</span></div>
+            </div>
+            <div class="text-right"><a href="#" class="btn btn-default">Cancelar</a> <button type="button" class="btn btn-primary">Guardar alterações</button></div>
+          </div>
+        </form>
+        <p class="text-muted small text-right">Mockup Editar medicamento já usado em terapêuticas</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

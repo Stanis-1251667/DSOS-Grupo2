@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mockup 2, Novo utente</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+</head>
+<body>
+  <nav class="navbar navbar-inverse navbar-static-top">
+    <div class="container-fluid">
+      <div class="navbar-header"><a class="navbar-brand" href="#">Rodas &amp; Bengalas | Gestão de Terapêuticas</a></div>
+      <ul class="nav navbar-nav navbar-right">
+        <li><a href="#">Ana Silva (Administradora, Lar de Braga)</a></li>
+        <li><a href="#">Sair</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-sm-2">
+        <div class="list-group">
+          <a href="#" class="list-group-item">Início</a>
+          <a href="#" class="list-group-item">Contas (técnicos)</a>
+          <a href="#" class="list-group-item active">Utentes</a>
+          <a href="#" class="list-group-item">Medicamentos</a>
+          <a href="#" class="list-group-item">Importar medicamentos (CSV)</a>
+        </div>
+        <div class="list-group">
+          <a href="#" class="list-group-item">Mudar palavra-passe</a>
+          <a href="#" class="list-group-item">Sair</a>
+        </div>
+      </div>
+      <div class="col-sm-10">
+        <ol class="breadcrumb"><li><a href="#">Lar de Braga</a></li><li><a href="#">Utentes</a></li><li class="active">Novo utente</li></ol>
+        <h2>Novo utente</h2>
+        <div class="alert alert-danger">Há 2 campos com erros. Corrija-os e volte a guardar.</div>
+        <form class="panel panel-default">
+          <div class="panel-body">
+            <div class="form-group"><label class="control-label">Nome *</label><input class="form-control" value="Fernanda Lopes"></div>
+            <div class="row">
+              <div class="col-sm-6 form-group"><label class="control-label">Data de nascimento *</label><input class="form-control" value="14/02/1940"></div>
+              <div class="col-sm-6 form-group has-error"><label class="control-label">Número de utente *</label><input class="form-control" value="198334120"><span class="help-block">Este número já pertence a José Almeida (quarto 12).</span></div>
+            </div>
+            <div class="row">
+              <div class="col-sm-6 form-group"><label class="control-label">Quarto</label><input class="form-control" value="14"></div>
+              <div class="col-sm-6 form-group"><label class="control-label">Data de entrada *</label><input class="form-control" value="15/12/2026"></div>
+            </div>
+            <h4>Contacto de emergência</h4>
+            <div class="row">
+              <div class="col-sm-6 form-group"><label class="control-label">Nome</label><input class="form-control" value="Carlos Lopes"></div>
+              <div class="col-sm-6 form-group has-error"><label class="control-label">Telefone</label><input class="form-control" value="81234567"><span class="help-block">O telefone tem 9 dígitos e começa por 2 ou 9.</span></div>
+            </div>
+            <div class="form-group"><label class="control-label">Observações</label><textarea class="form-control" rows="2">Alérgica à penicilina.</textarea></div>
+            <div class="text-right"><a href="#" class="btn btn-default">Cancelar</a> <button type="button" class="btn btn-primary">Guardar utente</button></div>
+          </div>
+        </form>
+        <p class="text-muted small text-right">Mockup Registar utente, com erros de validação</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

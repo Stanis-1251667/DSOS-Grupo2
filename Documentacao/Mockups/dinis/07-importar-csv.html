@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mockup 7, Importar medicamentos por CSV</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+</head>
+<body>
+  <nav class="navbar navbar-inverse navbar-static-top">
+    <div class="container-fluid">
+      <div class="navbar-header"><a class="navbar-brand" href="#">Rodas &amp; Bengalas | Gestão de Terapêuticas</a></div>
+      <ul class="nav navbar-nav navbar-right">
+        <li><a href="#">Ana Silva (Administradora, Lar de Braga)</a></li>
+        <li><a href="#">Sair</a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-sm-2">
+        <div class="list-group">
+          <a href="#" class="list-group-item">Início</a>
+          <a href="#" class="list-group-item">Contas (técnicos)</a>
+          <a href="#" class="list-group-item">Utentes</a>
+          <a href="#" class="list-group-item">Medicamentos</a>
+          <a href="#" class="list-group-item active">Importar medicamentos (CSV)</a>
+        </div>
+        <div class="list-group">
+          <a href="#" class="list-group-item">Mudar palavra-passe</a>
+          <a href="#" class="list-group-item">Sair</a>
+        </div>
+      </div>
+      <div class="col-sm-10">
+        <ol class="breadcrumb"><li><a href="#">Medicamentos</a></li><li class="active">Importar CSV</li></ol>
+        <h2>Importar medicamentos por CSV</h2>
+        <div class="row">
+          <div class="col-sm-7">
+            <form class="panel panel-default">
+              <div class="panel-body">
+                <div class="form-group"><label>Ficheiro CSV *</label><input type="file"><p class="help-block">Ficheiro .csv até 2 MB, em UTF-8, com ; como separador e cabeçalho na primeira linha.</p></div>
+                <button type="button" class="btn btn-primary">Importar</button> <a href="#" class="btn btn-link">Descarregar ficheiro de exemplo</a>
+              </div>
+            </form>
+          </div>
+          <div class="col-sm-5">
+            <div class="panel panel-default">
+              <div class="panel-heading"><strong>Colunas do ficheiro</strong></div>
+              <div class="panel-body small">
+                <code>nome;principio_ativo;marca;dose;via_toma;forma</code>
+                <p style="margin-top:8px">Via de toma: oral, injetavel, topica, inalatoria ou outra.<br>Forma: comprimido, capsula, ampola, ml, gota, saqueta, adesivo ou outra.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="alert alert-success">Importação de <strong>medicamentos-dezembro.csv</strong> concluída em 15/12/2026 às 18:42. Linhas lidas: <strong>12</strong>. Importadas: <strong>9</strong>. Com erro: <strong>2</strong>. Repetidas: <strong>1</strong>.</div>
+        <div class="panel panel-default">
+          <div class="panel-heading"><strong>Linhas não importadas</strong> <span class="badge">3</span></div>
+          <table class="table table-striped">
+            <thead><tr><th>Linha</th><th>Resultado</th><th>Motivo</th></tr></thead>
+            <tbody>
+              <tr><td>4</td><td><span class="label label-danger">Erro</span></td><td>A dose "quinhentos" não tem o formato número e unidade.</td></tr>
+              <tr><td>7</td><td><span class="label label-danger">Erro</span></td><td>A via de toma "nasal" não existe. Use oral, injetavel, topica, inalatoria ou outra.</td></tr>
+              <tr><td>9</td><td><span class="label label-warning">Repetida</span></td><td>Já existe o medicamento Ben-u-ron, Bene Farmacêutica, 500 mg, oral, comprimido.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="text-muted small text-right">Mockup Importar medicamentos por CSV, depois da importação</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
