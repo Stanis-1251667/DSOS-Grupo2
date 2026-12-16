@@ -3,7 +3,7 @@
 Gestão de Terapêuticas, Rodas & Bengalas, SA (DSOS 2026/2027, 1.ª entrega)
 Autor: Dinis Wang
 
-Os mockups foram feitos em HTML com Bootstrap 3.3.7, a versão dada na aula 03, ligado pela CDN. Cada ecrã tem o ficheiro `.html` e uma imagem `.png`. Todos mostram a área da administradora do Lar de Braga.
+Os mockups foram feitos em HTML simples, sem frameworks, com o estilo comum do grupo (`../mockups.css`, com as cores verde-petróleo do guião). Cada ecrã tem o ficheiro `.html` e uma imagem `.png`. Todos mostram a área do administrador do Lar de Braga.
 
 ## 1. Utentes
 
