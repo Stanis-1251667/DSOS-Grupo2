@@ -2,6 +2,7 @@
 
 ```mermaid
 classDiagram
+    direction LR
     class Stock {
         quantidade
         quantidadeMinima
@@ -9,11 +10,17 @@ classDiagram
         dataEncomenda
     }
     class MovimentoStock {
-        tipo
+        tipo : TipoMovimento
         quantidade
         precoUnitario
         dataHora
         motivo
+    }
+    class TipoMovimento {
+        <<enumeração>>
+        ENTRADA
+        SAIDA
+        ACERTO
     }
     class Utente
     class Medicamento
@@ -25,4 +32,5 @@ classDiagram
     Stock "1" -- "0..*" MovimentoStock : regista
     Toma "0..1" -- "0..1" MovimentoStock : origina
     Utilizador "1" -- "0..*" MovimentoStock : efetua
+    MovimentoStock ..> TipoMovimento
 ```

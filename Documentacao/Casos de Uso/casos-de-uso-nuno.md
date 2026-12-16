@@ -2,6 +2,27 @@
 
 **Ator:** Técnico, com sessão iniciada. Só trabalha com os utentes do seu lar.
 
+## Diagrama
+
+```mermaid
+flowchart LR
+    T["👤 Técnico"]
+    subgraph Stocks
+        UC1([UC4.01 Consultar stock do utente])
+        UC2([UC4.02 Consultar stock do lar])
+        UC3([UC4.03 Registar entrada])
+        UC4([UC4.04 Acertar stock])
+        UC5([UC4.05 Usar stock de outro utente])
+        UC6([UC4.06 Consultar lista a encomendar])
+    end
+    T --- UC1
+    T --- UC2
+    T --- UC3
+    T --- UC4
+    T --- UC5
+    T --- UC6
+```
+
 ## UC4.01 — Consultar stock do utente
 
 **Requisitos:** RF4.05, RF4.08, RF4.10, RF4.11
@@ -70,7 +91,7 @@
 3. O técnico escolhe quem cede.
 4. O sistema mostra o resumo: quem toma, quem cede e a quantidade.
 5. O técnico administra o medicamento e confirma.
-6. O sistema verifica de novo a quantidade, desconta o stock de quem cede, guarda o movimento e regista a toma como administrada e validada.
+6. O sistema verifica de novo a quantidade, desconta o stock de quem cede, regista a toma como administrada e validada e guarda o movimento ligado a essa toma.
 
 **Fluxos alternativos**
 - **2a.** Ninguém tem quantidade suficiente: o sistema avisa e a toma fica como estava.

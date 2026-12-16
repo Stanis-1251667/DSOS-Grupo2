@@ -27,8 +27,12 @@ sequenceDiagram
     D->>BD: UPDATE stock, se a quantidade ainda chegar
 
     alt A quantidade chega
-        D->>BD: INSERT movimento_stock
-        D->>BD: UPDATE toma (administrada e validada)
+        alt Toma pendente (ainda não está guardada)
+            D->>BD: INSERT toma (administrada e validada)
+        else Toma já administrada, falta validar
+            D->>BD: UPDATE toma (validada)
+        end
+        D->>BD: INSERT movimento_stock (SAIDA, id_toma)
         D->>BD: COMMIT
         D-->>B: Gravado
         B-->>C: Sucesso
