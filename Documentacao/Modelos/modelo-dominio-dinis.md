@@ -66,14 +66,17 @@ Registo de cada importação de medicamentos por ficheiro CSV.
 | ImportacaoCSV | cria | Medicamento | 0 ou 1 para muitos | Elemento 2 |
 | Utente | tem | Terapêutica | 1 para muitos | Elemento 3 |
 | Medicamento | é prescrito em | Terapêutica | 1 para muitos | Elemento 3 |
-| Movimento de stock | diz respeito a | Medicamento | muitos para 1 | Elemento 4 |
-| Movimento de stock | diz respeito a | Utente | muitos para 1 | Elemento 4 |
+| Utente | possui | Stock | 1 para muitos | Elemento 4 |
+| Medicamento | é guardado em | Stock | 1 para muitos | Elemento 4 |
+| Stock | regista | MovimentoStock | 1 para muitos | Elemento 4 |
 
 Um medicamento registado à mão não tem importação, por isso a multiplicidade do lado da ImportacaoCSV é 0 ou 1.
 
+O utente e o medicamento não se ligam diretamente aos movimentos de stock. Ligam-se ao Stock do Elemento 4, e é o Stock que regista os movimentos.
+
 ## 3. Regras
 
-1. Cada utente pertence a um só lar.
+1. Cada utente pertence a um só lar. Só o administrador geral o muda de lar.
 2. O número de utente é único.
 3. Não há dois medicamentos com o mesmo nome, marca, dose, via de toma e forma.
 4. Utentes e medicamentos não se apagam, ficam desativados.
@@ -83,7 +86,7 @@ Um medicamento registado à mão não tem importação, por isso a multiplicidad
 
 ## 4. Decisões combinadas com o grupo
 
-1. O preço fica em cada entrada de stock (Elemento 4) e não no medicamento.
+1. O preço fica em cada entrada de stock (MovimentoStock, Elemento 4) e não no medicamento.
 2. Cada terapêutica tem um só medicamento (Elemento 3).
-3. A confirmar com o Nuno: o nome da classe Movimento de stock.
+3. O stock é de cada utente e de cada medicamento (Stock, Elemento 4).
 
