@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar sessão · Rodas &amp; Bengalas</title>
+    <link rel="stylesheet" href="../mockups.css">
+    <style>
+        .login { width: 400px; margin: 70px auto 0; }
+        .login h2 { margin: 0; text-align: center; }
+        .login .subtitulo { margin-top: 4px; text-align: center; }
+        .login .campo input { width: 100%; }
+        .login .botao { width: 100%; }
+        .login-nota { text-align: center; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Rodas &amp; Bengalas · Gestão de Terapêuticas</h1>
+    </header>
+
+    <form class="cartao login" action="#" method="post">
+        <h2>Iniciar sessão</h2>
+        <p class="subtitulo">Entre com a sua conta.</p>
+
+        <div class="mensagem mensagem-erro">&#10007; Nome de utilizador ou palavra-passe incorretos.</div>
+
+        <div class="campo">
+            <label for="username">Nome de utilizador</label>
+            <input type="text" id="username" name="username" value="ana.silva">
+        </div>
+        <div class="campo">
+            <label for="password">Palavra-passe</label>
+            <input type="password" id="password" name="password">
+        </div>
+        <input type="submit" class="botao" value="Entrar">
+    </form>
+
+    <p class="texto-2 login-nota">Mockup UC1.01 Iniciar sessão, com credenciais erradas.</p>
+</body>
+</html>

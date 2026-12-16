@@ -1,42 +1,66 @@
 # Gestão de Terapêuticas – Rodas & Bengalas (DSOS 2º trabalho)
 
 Aplicação web para gerir os utentes, as terapêuticas e os stocks de medicamentos dos lares da Rodas & Bengalas, SA. Feita no âmbito de Desenvolvimento de Software Orientado a Serviços (ISEP, 2026/2027).
-Tecnologias: PHP 8.2, HTML, CSS, JavaScript e MySQL (XAMPP).
+Tecnologias: PHP 8.2, HTML, CSS, JavaScript e MySQL (XAMPP no Windows, MAMP no Mac).
 
 ## Requisitos
-- [XAMPP](https://www.apachefriends.org/) (traz o PHP 8.2 e o MySQL)
+- **Windows:** [XAMPP](https://www.apachefriends.org/) (traz o PHP 8.2 e o MySQL)
+- **Mac:** [MAMP](https://www.mamp.info/), versão gratuita, com o PHP 8.2 ou mais recente
 - [Git](https://git-scm.com/)
-- IntelliJ IDEA com a licença Ultimate de estudante (gratuita: pede-se em https://www.jetbrains.com/community/education/#students com o email do ISEP) e o plugin **PHP**
+- [VS Code](https://code.visualstudio.com/) com as extensões **PHP Intelephense** e **GitLens**
+
+Não é preciso o Composer: o `.env` é lido por `src/Util/Env.php` e as classes carregam com `spl_autoload_register`.
 
 ## Como correr o projeto
-1. Clona o repositório e abre a pasta no IntelliJ (**File → Open**).
-2. Instala o plugin PHP: **File → Settings → Plugins → Marketplace**, pesquisa **PHP** (da JetBrains), instala e reinicia. Se o plugin ficar cinzento com o aviso *available only with Ultimate subscription*, clica em **Activate subscription… → JetBrains Account → Log in** e entra com a conta que tem a licença de estudante.
-3. Indica o PHP do XAMPP: **File → Settings → PHP → CLI Interpreter → …**, junta `C:\xampp\php\php.exe` e escolhe **PHP language level 8.2**.
-4. Cria o `.env` (ver a secção seguinte) e a base de dados (ver *Scripts da base de dados*).
-5. Inicia o site com duplo clique no `iniciar-servidor.bat` (ou, no terminal do IntelliJ, `.\iniciar-servidor.bat`).
-6. Abre http://localhost:8000. A página inicial diz se a ligação à base de dados funciona.
+1. Clona o repositório e abre a pasta no VS Code:
+   ```
+   git clone https://github.com/Stanis-1251667/DSOS-Grupo2.git
+   ```
+2. Cria o `.env` (ver a secção seguinte).
+3. Liga o MySQL e cria a base de dados (ver *Scripts da base de dados*).
+4. Arranca o site, conforme o teu computador:
+
+### Windows (XAMPP)
+1. No XAMPP Control Panel, liga o **MySQL**.
+2. Faz duplo clique no `iniciar-servidor.bat` (ou, no terminal do VS Code, `.\iniciar-servidor.bat`).
+3. Abre http://localhost:8000.
+
+### Mac (MAMP)
+1. Nas preferências do MAMP, em **Web Server**, escolhe como **Document Root** a pasta `public` do projeto.
+2. Em **Ports**, confirma o Apache na porta 8888 e o MySQL na 8889.
+3. Carrega em **Start** e abre http://localhost:8888.
+
+A página inicial diz se a ligação à base de dados funciona.
 
 ## Configurar a base de dados (`.env`)
 O `.env` tem as credenciais e **não** vai para o Git.
 
 1. Na raiz do projeto, copia o `.env.example` para um novo ficheiro chamado `.env`.
-2. Com o XAMPP, os valores do exemplo já servem (utilizador `root`, sem palavra-passe):
+2. Ajusta os valores ao teu computador:
 
-```
-DB_HOST=localhost
-DB_PORT=3306
-DB_DATABASE=dsos_terapeuticas
-DB_USER=root
-DB_PASSWORD=
-```
+| Variável | Windows (XAMPP) | Mac (MAMP) |
+|---|---|---|
+| `DB_HOST` | `localhost` | `127.0.0.1` |
+| `DB_PORT` | `3306` | `8889` |
+| `DB_DATABASE` | `dsos_terapeuticas` | `dsos_terapeuticas` |
+| `DB_USER` | `root` | `root` |
+| `DB_PASSWORD` | (vazia) | `root` |
+
+No Windows, os valores do `.env.example` já servem. No Mac usa-se `127.0.0.1` porque, com `localhost`, o PHP pode ignorar a porta.
 
 ## Scripts da base de dados
-Estão na pasta `BD`, numerados pela ordem em que se correm (`NN_descricao.sql`). Corre-os no phpMyAdmin (http://localhost/phpmyadmin → **Importar**) com o MySQL do XAMPP Control Panel ligado.
+Estão na pasta `BD`, numerados pela ordem em que se correm (`NN_descricao.sql`). Corre-os por ordem no phpMyAdmin, em **Importar** (Windows: http://localhost/phpmyadmin, com o Apache também ligado; Mac: pela página inicial do MAMP).
 
-1. `00_criar_base_de_dados.sql`: cria a base de dados e todas as tabelas. Pode correr várias vezes sem erros.
-2. `99_dados_demonstracao.sql` (quando existir): dados para a demonstração.
+| Script | O que faz |
+|---|---|
+| `00_criar_base_de_dados.sql` | Cria a base de dados `dsos_terapeuticas` |
+| `01_lares_utilizadores.sql` | Tabelas `lar` e `utilizador` e a conta inicial do administrador geral |
 
-Uma alteração à base de dados vai num script novo com o número seguinte e também entra no `00`, no mesmo commit.
+- As tabelas seguintes vêm em scripts novos, com o número a seguir. Os dados de teste ficam no último.
+- Só o Gui altera ou acrescenta scripts de estrutura. Quem precisar de uma tabela ou coluna nova pede-lha.
+- Os scripts não alteram tabelas que já existem. Quando um script mudar, apaga a base de dados `dsos_terapeuticas` no phpMyAdmin e corre todos outra vez, por ordem.
+- Tabelas e colunas em minúsculas e sem acentos, com chaves `id_<tabela>` (`id_lar`, `id_utente`).
+- O desenho de todas as tabelas está em `Documentacao/Modelos/modelo-er-dicionario-dados.md`.
 
 ## Estrutura de pastas
 
@@ -55,7 +79,7 @@ Uma alteração à base de dados vai num script novo com o número seguinte e ta
 | `src/rotas.php` | Lista das páginas (`?p=rota` → controlador e método) |
 | `views` | Ecrãs: `layout.php`, os ecrãs comuns e uma pasta por área, com os nomes dos controladores |
 | `BD` | Scripts SQL da base de dados (obrigatório na entrega) |
-| `Documentacao` | Análise e design: casos de uso, modelo de domínio, diagramas de classes e de sequência, mockups |
+| `Documentacao` | Análise e design: requisitos, casos de uso, modelo de domínio, modelo ER e dicionário de dados, diagramas de sequência, mockups |
 
 ### Áreas (perfis do enunciado)
 
@@ -79,7 +103,7 @@ Seguir sempre estas regras nas classes e nos ficheiros novos:
 | Exceção | `XxxException` | `src/Exception` | `ValidacaoException` |
 | Controlador | `XxxController` | `src/Controller/<Área>` (ou `src/Controller` se servir todas) | `Controller/Stock/VerStockController` |
 | Ecrã | `xxx-view.php`, com o mesmo nome do controlador | `views/<área>` | `views/stock/ver-stock-view.php` |
-| Script SQL | `NN_descricao.sql` | `BD` | `01_tabelas_utentes.sql` |
+| Script SQL | `NN_descricao.sql` | `BD` | `01_lares_utilizadores.sql` |
 
 - Os namespaces seguem as pastas: `src/DAL/TerapeuticaDAL.php` é `App\DAL\TerapeuticaDAL` (carregada sozinha pelo `bootstrap.php`).
 - Os controladores só falam com a BLL, e a BLL só fala com a base de dados através das interfaces da DAL.
@@ -88,10 +112,11 @@ Seguir sempre estas regras nas classes e nos ficheiros novos:
 - Para criar uma página nova: controlador + ecrã + linha em `src/rotas.php`.
 
 ## Regras de Git
-- Faz `git pull` antes de começar a trabalhar.
-- Uma branch por funcionalidade: `feat-descricao` ou `fix-descricao`, em minúsculas (ex.: `feat-importar-csv`).
-- Commits curtos, que dizem o que mudou, um por ideia.
-- As alterações entram na `main` por pull request revisto por outro elemento.
+- Antes de começar: `git checkout main` e `git pull`.
+- Um ramo por tarefa, com o número da tarefa: `feature/NN-descricao` (ex.: `feature/12-importar-csv`).
+- Commits pequenos, com o número no início: `#NN o que mudou` (ex.: `#12 valida colunas do CSV`).
+- Ninguém faz push direto para o `main`. As alterações entram por pull request, revisto e testado por outro elemento.
+- Quem abriu o pull request resolve os conflitos.
 - Nunca fazer commit do `.env`.
 
 ## Entregas

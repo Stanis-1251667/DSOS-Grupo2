@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Menu por perfil · Rodas &amp; Bengalas</title>
+    <link rel="stylesheet" href="../mockups.css">
+    <style>
+        .perfis { overflow: auto; padding: 24px; }
+        .perfil { float: left; width: 31%; margin-right: 2%; }
+        .perfil h3 { margin: 0 0 10px; }
+        .perfil nav { float: none; width: 100%; min-height: 455px; border: solid; border-width: thin; border-color: var(--cor-borda); border-radius: 6px; }
+        .nota { padding: 0 24px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Rodas &amp; Bengalas · Gestão de Terapêuticas</h1>
+        <div class="utilizador">Menu de cada perfil (RF1.06)</div>
+    </header>
+
+    <div class="perfis">
+        <div class="perfil">
+            <h3>Administrador geral</h3>
+            <nav>
+                <div class="titulo-menu">Administração geral</div>
+                <a href="#" class="atual">Início</a>
+                <a href="03-lares.html">Lares</a>
+                <a href="#">Contas</a>
+                <a href="06-estatisticas.html">Estatísticas</a>
+                <div class="titulo-menu">Utentes e medicamentos</div>
+                <a href="#">Utentes</a>
+                <a href="#">Medicamentos</a>
+                <a href="#">Importar medicamentos (CSV)</a>
+                <div class="titulo-menu">Conta</div>
+                <a href="#">Mudar palavra-passe</a>
+            </nav>
+            <p class="texto-2">Vê todos os lares. Nos utentes escolhe primeiro o lar.</p>
+        </div>
+        <div class="perfil">
+            <h3>Administrador do lar</h3>
+            <nav>
+                <div class="titulo-menu">Lar</div>
+                <a href="#" class="atual">Início</a>
+                <a href="05-contas.html">Contas (técnicos)</a>
+                <div class="titulo-menu">Utentes e medicamentos</div>
+                <a href="#">Utentes</a>
+                <a href="#">Medicamentos</a>
+                <a href="#">Importar medicamentos (CSV)</a>
+                <div class="titulo-menu">Conta</div>
+                <a href="#">Mudar palavra-passe</a>
+            </nav>
+            <p class="texto-2">Só vê os dados do seu lar.</p>
+        </div>
+        <div class="perfil">
+            <h3>Técnico</h3>
+            <nav>
+                <div class="titulo-menu">Terapêuticas</div>
+                <a href="#" class="atual">Plano do dia</a>
+                <a href="#">Nova terapêutica</a>
+                <a href="#">Registar SOS</a>
+                <a href="#">Utentes e terapêuticas</a>
+                <div class="titulo-menu">Stocks</div>
+                <a href="#">Stock do utente</a>
+                <a href="#">Stock do lar</a>
+                <a href="#">A encomendar</a>
+                <div class="titulo-menu">Conta</div>
+                <a href="#">Mudar palavra-passe</a>
+            </nav>
+            <p class="texto-2">Entra no plano do dia. Só vê os dados do seu lar.</p>
+        </div>
+    </div>
+
+    <p class="texto-2 nota">Mockup RF1.06 Menu de acordo com o perfil. "Sair" está sempre no cabeçalho, à direita.</p>
+</body>
+</html>

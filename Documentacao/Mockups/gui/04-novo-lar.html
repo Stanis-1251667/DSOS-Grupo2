@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Novo lar · Rodas &amp; Bengalas</title>
+    <link rel="stylesheet" href="../mockups.css">
+</head>
+<body>
+    <header>
+        <h1>Rodas &amp; Bengalas · Administração geral</h1>
+        <div class="utilizador">Administrador geral · <a href="01-login.html">Sair</a></div>
+    </header>
+
+    <nav>
+        <div class="titulo-menu">Administração geral</div>
+        <a href="#">Início</a>
+        <a href="03-lares.html" class="atual">Lares</a>
+        <a href="#">Contas</a>
+        <a href="06-estatisticas.html">Estatísticas</a>
+        <div class="titulo-menu">Utentes e medicamentos</div>
+        <a href="#">Utentes</a>
+        <a href="#">Medicamentos</a>
+        <a href="#">Importar medicamentos (CSV)</a>
+        <div class="titulo-menu">Conta</div>
+        <a href="#">Mudar palavra-passe</a>
+    </nav>
+
+    <main>
+        <h2>Novo lar</h2>
+        <p class="subtitulo">Os campos com * são obrigatórios.</p>
+
+        <div class="mensagem mensagem-erro">&#10007; Há 1 campo com erro. Corrija-o e volte a guardar.</div>
+
+        <form class="cartao" action="#" method="post">
+            <div class="linha-campos">
+                <div class="campo">
+                    <label for="nome">Nome *</label>
+                    <input type="text" id="nome" name="nome" value="Lar de Viseu" size="60">
+                </div>
+            </div>
+            <div class="linha-campos">
+                <div class="campo">
+                    <label for="morada">Morada *</label>
+                    <input type="text" id="morada" name="morada" value="Rua Direita, 120" size="60">
+                </div>
+            </div>
+            <div class="linha-campos">
+                <div class="campo">
+                    <label for="codigo_postal">Código postal *</label>
+                    <input type="text" id="codigo_postal" name="codigo_postal" value="3500-12" size="12">
+                    <div class="erro">Use o formato 0000-000.</div>
+                </div>
+                <div class="campo">
+                    <label for="localidade">Localidade *</label>
+                    <input type="text" id="localidade" name="localidade" value="Viseu" size="30">
+                </div>
+            </div>
+            <div class="linha-campos">
+                <div class="campo">
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone" name="telefone" value="232000000" size="12">
+                </div>
+                <div class="campo">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" value="viseu@rodasebengalas.pt" size="30">
+                </div>
+            </div>
+            <div class="acoes">
+                <input type="submit" class="botao" value="Guardar lar">
+                <a href="03-lares.html" class="botao botao-secundario">Cancelar</a>
+            </div>
+        </form>
+
+        <p class="texto-2">Mockup UC1.10 Criar lar, com erro de validação (3a).</p>
+    </main>
+</body>
+</html>

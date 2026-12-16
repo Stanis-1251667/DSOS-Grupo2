@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Estatísticas · Rodas &amp; Bengalas</title>
+    <link rel="stylesheet" href="../mockups.css">
+    <style>
+        .metade { float: left; width: 49%; min-height: 270px; }
+        .direita { float: right; }
+        .metade h3 { margin: 0 0 12px; }
+        .metade td, .metade th { padding: 7px 8px; }
+        .num { text-align: right; }
+        .nome { white-space: nowrap; }
+        .grafico { width: 100%; }
+        .barra { height: 14px; background-color: var(--cor-principal); border-radius: 3px; }
+        .barra-sos { background-color: var(--sos-texto); }
+        .fim { clear: both; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Rodas &amp; Bengalas · Administração geral</h1>
+        <div class="utilizador">Administrador geral · <a href="01-login.html">Sair</a></div>
+    </header>
+
+    <nav>
+        <div class="titulo-menu">Administração geral</div>
+        <a href="#">Início</a>
+        <a href="03-lares.html">Lares</a>
+        <a href="#">Contas</a>
+        <a href="06-estatisticas.html" class="atual">Estatísticas</a>
+        <div class="titulo-menu">Utentes e medicamentos</div>
+        <a href="#">Utentes</a>
+        <a href="#">Medicamentos</a>
+        <a href="#">Importar medicamentos (CSV)</a>
+        <div class="titulo-menu">Conta</div>
+        <a href="#">Mudar palavra-passe</a>
+    </nav>
+
+    <main>
+        <h2>Estatísticas</h2>
+        <p class="subtitulo">Tomas de 14/11/2026 a 14/12/2026 · todos os lares</p>
+
+        <form class="cartao filtros" action="#" method="get">
+            <div>
+                <label for="lar">Lar</label>
+                <select id="lar" name="id_lar"><option>Todos os lares</option><option>Lar de Braga</option><option>Lar do Porto</option><option>Lar de Coimbra</option></select>
+            </div>
+            <div>
+                <label for="de">De</label>
+                <input type="date" id="de" name="de" value="2026-11-14">
+            </div>
+            <div>
+                <label for="ate">Até</label>
+                <input type="date" id="ate" name="ate" value="2026-12-14">
+            </div>
+            <div>
+                <label>&nbsp;</label>
+                <input type="submit" class="botao botao-secundario" value="Aplicar">
+            </div>
+        </form>
+
+        <div class="cartao metade">
+            <h3>Utentes ativos por lar</h3>
+            <table>
+                <tr><td class="nome">Lar do Porto</td><td class="grafico"><div class="barra" style="width: 100%"></div></td><td class="num">65</td></tr>
+                <tr><td class="nome">Lar de Braga</td><td class="grafico"><div class="barra" style="width: 65%"></div></td><td class="num">42</td></tr>
+                <tr><td class="nome">Lar de Coimbra</td><td class="grafico"><div class="barra" style="width: 0%"></div></td><td class="num">0</td></tr>
+            </table>
+        </div>
+        <div class="cartao metade direita">
+            <h3>Utentes que tomam mais medicamentos SOS</h3>
+            <table>
+                <tr><td class="nome">Maria Sousa</td><td class="grafico"><div class="barra barra-sos" style="width: 100%"></div></td><td class="num">23</td></tr>
+                <tr><td class="nome">José Almeida</td><td class="grafico"><div class="barra barra-sos" style="width: 74%"></div></td><td class="num">17</td></tr>
+                <tr><td class="nome">Rosa Pinto</td><td class="grafico"><div class="barra barra-sos" style="width: 52%"></div></td><td class="num">12</td></tr>
+                <tr><td class="nome">Albino Cruz</td><td class="grafico"><div class="barra barra-sos" style="width: 35%"></div></td><td class="num">8</td></tr>
+                <tr><td class="nome">Lurdes Meira</td><td class="grafico"><div class="barra barra-sos" style="width: 26%"></div></td><td class="num">6</td></tr>
+            </table>
+        </div>
+        <div class="cartao metade">
+            <h3>Medicamentos mais usados</h3>
+            <table>
+                <tr><th>Medicamento</th><th>Princípio ativo</th><th class="num">Tomas</th></tr>
+                <tr><td>Ben-u-ron 500 mg</td><td>Paracetamol</td><td class="num">1 284</td></tr>
+                <tr><td>Omeprazol Generis 20 mg</td><td>Omeprazol</td><td class="num">1 102</td></tr>
+                <tr><td>Lasix 40 mg</td><td>Furosemida</td><td class="num">876</td></tr>
+                <tr><td>Sinvastatina Mylan 20 mg</td><td>Sinvastatina</td><td class="num">815</td></tr>
+                <tr><td>Xanax 0,5 mg</td><td>Alprazolam</td><td class="num">640</td></tr>
+            </table>
+        </div>
+        <div class="cartao metade direita">
+            <h3>Tomas não administradas por lar</h3>
+            <table>
+                <tr><th>Lar</th><th class="num">Previstas</th><th class="num">Não administradas</th><th class="num">%</th></tr>
+                <tr><td>Lar do Porto</td><td class="num">9 840</td><td class="num">118</td><td class="num">1,2%</td></tr>
+                <tr><td>Lar de Braga</td><td class="num">6 210</td><td class="num">43</td><td class="num">0,7%</td></tr>
+            </table>
+        </div>
+        <div class="fim"></div>
+
+        <p class="texto-2">Mockup UC1.14 Consultar estatísticas (dados fictícios).</p>
+    </main>
+</body>
+</html>

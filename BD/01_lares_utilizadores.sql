@@ -6,13 +6,13 @@
 --   ADMIN_LAR    administra um lar: insere utentes, técnicos e medicamentos
 --   TECNICO      cria e administra as terapêuticas e consulta os stocks do seu lar
 --
--- As tabelas dos outros elementos ligam-se a estas por lar.id e utilizador.id
--- (ex.: utente.lar_id, toma.tecnico_id).
+-- As tabelas dos outros elementos ligam-se a estas por id_lar e id_utilizador
+-- (ex.: utente.id_lar, terapeutica.id_utilizador).
 
 USE dsos_terapeuticas;
 
 CREATE TABLE IF NOT EXISTS lar (
-    id            INT AUTO_INCREMENT PRIMARY KEY,
+    id_lar        INT AUTO_INCREMENT PRIMARY KEY,
     nome          VARCHAR(100) NOT NULL,
     morada        VARCHAR(200) NOT NULL,
     codigo_postal CHAR(8)      NOT NULL,
@@ -26,8 +26,8 @@ CREATE TABLE IF NOT EXISTS lar (
 ) ENGINE = InnoDB;
 
 CREATE TABLE IF NOT EXISTS utilizador (
-    id              INT AUTO_INCREMENT PRIMARY KEY,
-    lar_id          INT          NULL,
+    id_utilizador   INT AUTO_INCREMENT PRIMARY KEY,
+    id_lar          INT          NULL,
     nome            VARCHAR(100) NOT NULL,
     nome_utilizador VARCHAR(50)  NOT NULL,
     email           VARCHAR(100),
@@ -38,11 +38,11 @@ CREATE TABLE IF NOT EXISTS utilizador (
     ultimo_login    DATETIME     NULL,
     criado_em       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT uq_utilizador_nome_utilizador UNIQUE (nome_utilizador),
-    CONSTRAINT fk_utilizador_lar FOREIGN KEY (lar_id) REFERENCES lar (id),
+    CONSTRAINT fk_utilizador_lar FOREIGN KEY (id_lar) REFERENCES lar (id_lar),
     -- o administrador geral não tem lar; os outros perfis têm sempre
     CONSTRAINT ck_utilizador_lar_perfil CHECK (
-        (perfil = 'ADMIN_GERAL' AND lar_id IS NULL) OR
-        (perfil <> 'ADMIN_GERAL' AND lar_id IS NOT NULL)
+        (perfil = 'ADMIN_GERAL' AND id_lar IS NULL) OR
+        (perfil <> 'ADMIN_GERAL' AND id_lar IS NOT NULL)
     )
 ) ENGINE = InnoDB;
 
