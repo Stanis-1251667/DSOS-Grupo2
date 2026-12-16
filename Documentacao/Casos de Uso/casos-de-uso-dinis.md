@@ -8,25 +8,26 @@ Requisitos: [../Requisitos/requisitos-dinis.md](../Requisitos/requisitos-dinis.m
 
 ## Resumo
 
-| Caso de uso | Atores | Requisitos |
-|---|---|---|
-| Consultar utentes | Administrador do lar, Técnico | RF2.03, RF2.18 |
-| Registar utente | Administrador do lar | RF2.01, RF2.06 |
-| Editar utente | Administrador do lar | RF2.02 |
-| Ver ficha do utente | Administrador do lar, Técnico | RF2.04, RF2.18 |
-| Desativar ou reativar utente | Administrador do lar | RF2.05 |
-| Consultar medicamentos | Administrador do lar, Técnico | RF2.09, RF2.18 |
-| Registar medicamento | Administrador do lar | RF2.07, RF2.11 |
-| Editar medicamento | Administrador do lar | RF2.08 |
-| Desativar ou reativar medicamento | Administrador do lar | RF2.10 |
-| Importar medicamentos por CSV | Administrador do lar | RF2.12, RF2.13, RF2.14, RF2.15, RF2.16 |
-| Consultar histórico de importações | Administrador do lar | RF2.17 |
+| UC | Caso de uso | Atores | Requisitos |
+|---|---|---|---|
+| UC2.01 | Consultar utentes | Administrador do lar, Técnico | RF2.03, RF2.18 |
+| UC2.02 | Registar utente | Administrador do lar | RF2.01, RF2.06 |
+| UC2.03 | Editar utente | Administrador do lar | RF2.02 |
+| UC2.04 | Ver ficha do utente | Administrador do lar, Técnico | RF2.04, RF2.18 |
+| UC2.05 | Desativar ou reativar utente | Administrador do lar | RF2.05 |
+| UC2.06 | Consultar medicamentos | Administrador do lar, Técnico | RF2.09, RF2.18 |
+| UC2.07 | Registar medicamento | Administrador do lar | RF2.07, RF2.11 |
+| UC2.08 | Editar medicamento | Administrador do lar | RF2.08 |
+| UC2.09 | Desativar ou reativar medicamento | Administrador do lar | RF2.10 |
+| UC2.10 | Importar medicamentos por CSV | Administrador do lar | RF2.12, RF2.13, RF2.14, RF2.15, RF2.16 |
+| UC2.11 | Consultar histórico de importações | Administrador do lar | RF2.17 |
+| UC2.12 | Mudar utente de lar | Administrador geral | RF2.19 |
 
-O Administrador geral é uma especialização do Administrador do lar: faz todos estes casos de uso em qualquer lar. O Administrador do lar e o Técnico só veem os utentes do seu lar.
+O Administrador geral é uma especialização do Administrador do lar: faz todos estes casos de uso em qualquer lar e é o único que faz o UC2.12. O Administrador do lar e o Técnico só veem os utentes do seu lar.
 
 ---
 
-## Consultar utentes
+## UC2.01 Consultar utentes
 
 | | |
 |---|---|
@@ -45,7 +46,7 @@ A partir da lista, o Administrador do lar pode registar, editar, desativar ou re
 - **2a. O lar ainda não tem utentes:** o sistema mostra "Ainda não há utentes registados." e, ao Administrador do lar, o botão "Novo utente".
 - **3a. A pesquisa não encontra nenhum utente:** o sistema mostra "Nenhum utente encontrado." e mantém a pesquisa escrita.
 
-## Registar utente
+## UC2.02 Registar utente
 
 | | |
 |---|---|
@@ -62,9 +63,9 @@ A partir da lista, o Administrador do lar pode registar, editar, desativar ou re
 
 **Fluxos alternativos**
 - **3a. Dados inválidos:** o sistema assinala os campos a corrigir e volta ao passo 2, sem perder o que foi escrito.
-- **4a. O número de utente já existe:** o sistema diz a que utente pertence esse número e volta ao passo 2.
+- **4a. O número de utente já existe:** se o utente for do mesmo lar, o sistema diz o nome dele. Se for de outro lar, só diz que o número já está registado, sem mostrar os dados desse utente (RF1.07). Volta ao passo 2.
 
-## Editar utente
+## UC2.03 Editar utente
 
 | | |
 |---|---|
@@ -74,15 +75,15 @@ A partir da lista, o Administrador do lar pode registar, editar, desativar ou re
 
 **Fluxo principal**
 1. Na lista ou na ficha do utente, o administrador clica em "Editar".
-2. O sistema mostra o formulário com os dados atuais.
+2. O sistema mostra o formulário com os dados atuais. O lar não aparece no formulário (muda-se no UC2.12).
 3. O administrador muda os dados e guarda.
 4. «include» *Validar dados do utente*, incluindo o número de utente repetido.
 5. O sistema grava as alterações e mostra a ficha.
 
 **Fluxos alternativos**
-- **4a. Dados inválidos ou número de utente já usado por outro utente:** o sistema assinala os campos e volta ao passo 3.
+- **4a. Dados inválidos ou número de utente já usado por outro utente:** o sistema assinala os campos e volta ao passo 3. Tal como no UC2.02, só mostra o nome do outro utente se for do mesmo lar.
 
-## Ver ficha do utente
+## UC2.04 Ver ficha do utente
 
 | | |
 |---|---|
@@ -93,13 +94,13 @@ A partir da lista, o Administrador do lar pode registar, editar, desativar ou re
 **Fluxo principal**
 1. Na lista de utentes, o utilizador clica no nome de um utente.
 2. O sistema mostra os dados do utente, o contacto de emergência, as observações e as terapêuticas ativas (Elemento 3).
-3. O Administrador do lar vê também os botões "Editar" e "Desativar" (ou "Reativar"). O Técnico só consulta.
+3. O Administrador do lar vê também os botões "Editar" e "Desativar" (ou "Reativar"). O Administrador geral vê ainda "Mudar de lar". O Técnico só consulta.
 
 **Fluxos alternativos**
 - **1a. O utente é de outro lar (endereço escrito à mão):** o sistema recusa o acesso e volta à lista (RF1.07).
 - **2a. O utente não tem terapêuticas ativas:** o sistema mostra "Sem terapêuticas ativas."
 
-## Desativar ou reativar utente
+## UC2.05 Desativar ou reativar utente
 
 | | |
 |---|---|
@@ -116,7 +117,7 @@ A partir da lista, o Administrador do lar pode registar, editar, desativar ou re
 - **2a. Ao desativar, o utente tem terapêuticas ativas:** o sistema recusa, diz quantas terapêuticas ativas existem e pede para as terminar primeiro.
 - **2b. O administrador cancela:** nada muda.
 
-## Consultar medicamentos
+## UC2.06 Consultar medicamentos
 
 | | |
 |---|---|
@@ -134,7 +135,7 @@ A partir da lista, o Administrador do lar pode registar, editar, desativar ou re
 **Fluxos alternativos**
 - **3a. A pesquisa não encontra nenhum medicamento:** o sistema mostra "Nenhum medicamento encontrado."
 
-## Registar medicamento
+## UC2.07 Registar medicamento
 
 | | |
 |---|---|
@@ -153,7 +154,7 @@ A partir da lista, o Administrador do lar pode registar, editar, desativar ou re
 - **3a. Dados inválidos:** o sistema assinala os campos a corrigir e volta ao passo 2, sem perder o que foi escrito.
 - **4a. O medicamento já existe:** o sistema mostra o medicamento igual e não grava. Se o existente estiver desativado, oferece a opção de o reativar.
 
-## Editar medicamento
+## UC2.08 Editar medicamento
 
 | | |
 |---|---|
@@ -172,7 +173,7 @@ A partir da lista, o Administrador do lar pode registar, editar, desativar ou re
 - **2a. O medicamento já está em alguma terapêutica:** o sistema bloqueia os campos nome, dose, via de toma e forma e explica que, para os mudar, é preciso registar um medicamento novo.
 - **4a. Dados inválidos ou medicamento repetido:** o sistema assinala os campos e volta ao passo 3.
 
-## Desativar ou reativar medicamento
+## UC2.09 Desativar ou reativar medicamento
 
 | | |
 |---|---|
@@ -188,7 +189,7 @@ A partir da lista, o Administrador do lar pode registar, editar, desativar ou re
 **Fluxos alternativos**
 - **2a. O administrador cancela:** nada muda.
 
-## Importar medicamentos por CSV
+## UC2.10 Importar medicamentos por CSV
 
 | | |
 |---|---|
@@ -212,7 +213,7 @@ A partir da lista, o Administrador do lar pode registar, editar, desativar ou re
 - **5b. Uma linha repete um medicamento que já existe (ou outra linha do mesmo ficheiro):** essa linha é ignorada e entra no relatório como repetida.
 - **6a. Nenhuma linha é válida:** o relatório mostra 0 linhas importadas e a lista dos erros.
 
-## Consultar histórico de importações
+## UC2.11 Consultar histórico de importações
 
 | | |
 |---|---|
@@ -227,5 +228,21 @@ A partir da lista, o Administrador do lar pode registar, editar, desativar ou re
 **Fluxos alternativos**
 - **2a. Ainda não houve importações:** o sistema mostra "Ainda não foram feitas importações."
 
+## UC2.12 Mudar utente de lar
 
+| | |
+|---|---|
+| **Ator** | Administrador geral |
+| **Pré-condição** | Sessão iniciada como administrador geral. O utente está ativo. |
+| **Pós-condição** | O utente passa a pertencer ao lar novo, com o mesmo número de utente e todo o histórico. |
 
+**Fluxo principal**
+1. Na ficha do utente, o administrador geral clica em "Mudar de lar".
+2. O sistema mostra o lar atual e a lista dos outros lares ativos.
+3. O administrador geral escolhe o lar novo e confirma.
+4. O sistema muda o lar do utente. As terapêuticas, as tomas e o stock continuam ligados ao utente e passam a ser vistos pelo lar novo.
+5. O sistema mostra a ficha do utente com o lar novo.
+
+**Fluxos alternativos**
+- **2a. Não há outro lar ativo:** o sistema mostra "Não há outro lar para onde mudar o utente."
+- **3a. O administrador geral cancela:** nada muda.

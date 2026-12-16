@@ -5,7 +5,7 @@ Autor: Dinis Wang
 
 ![Diagrama de sequência da importação por CSV](sequencia-importar-csv-dinis.png)
 
-Editável em `sequencia-importar-csv-dinis.drawio`. Corresponde ao caso de uso Importar medicamentos por CSV.
+Editável em `sequencia-importar-csv-dinis.drawio`. Corresponde ao caso de uso UC2.10 Importar medicamentos por CSV.
 
 ## Participantes
 
