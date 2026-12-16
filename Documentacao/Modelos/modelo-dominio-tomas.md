@@ -100,6 +100,9 @@ classDiagram
     }
 
     Lar "1" -- "*" Utente : acolhe
+    Utente "1" -- "0..*" Stock : possui
+    Medicamento "1" -- "0..*" Stock : é guardado em
+    Stock "1" -- "0..*" MovimentoStock : regista
     Utente "1" -- "*" Terapeutica : tem
     Medicamento "1" -- "*" Terapeutica : é prescrito em
     Utilizador "1" -- "*" Terapeutica : cria
@@ -108,9 +111,6 @@ classDiagram
     Utilizador "1" -- "*" Toma : regista
     Utilizador "0..1" -- "*" Toma : valida
     Toma "0..1" -- "0..1" MovimentoStock : origina
-    Stock "1" -- "0..*" MovimentoStock : regista
-    Utente "1" -- "0..*" Stock : possui
-    Medicamento "1" -- "0..*" Stock : é guardado em
 ```
 
 ## Conceitos
