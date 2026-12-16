@@ -29,6 +29,7 @@ classDiagram
         nome
         dose
         viaToma : ViaToma
+        forma
         ativo
     }
     class MovimentoStock {
@@ -83,6 +84,7 @@ classDiagram
         dataCriacao
     }
     class HorarioToma {
+        diaSemana
         hora
     }
     class Toma {
@@ -132,11 +134,14 @@ Prescrição de **um** medicamento a um utente.
 A **dose** (por exemplo 500 mg) e a **via** (`viaToma`) são do Medicamento (Dinis) e não se repetem aqui. A terapêutica só guarda a **quantidade** por toma.
 
 ### HorarioToma
-Horas a que uma terapêutica FIXA é dada todos os dias. Uma terapêutica FIXA tem 1 ou mais; uma SOS não tem nenhum.
+Dias da semana e horas a que uma terapêutica FIXA é dada. Cada horário é um dia da semana e uma hora: "todos os dias às 08:00" são 7 horários (um por dia); "segunda e quinta às 08:00" são 2. Uma terapêutica FIXA tem 1 ou mais; uma SOS não tem nenhum.
 
 | Atributo | Tipo | Notas |
 |---|---|---|
-| hora | hora | única por terapêutica |
+| diaSemana | inteiro | 1 = segunda … 7 = domingo |
+| hora | hora | |
+
+O mesmo diaSemana e hora não se repetem na mesma terapêutica. O plano do dia de uma data usa só os horários com o diaSemana dessa data.
 
 ### Toma
 Registo de uma administração ou não administração. **Só é criada quando o técnico regista a toma**: as tomas pendentes do plano do dia não ficam guardadas, são calculadas a partir das terapêuticas ativas e dos horários.
@@ -160,6 +165,7 @@ Uma toma FIXA não pode ser registada duas vezes para a mesma terapêutica e a m
 - Só se escolhem utentes **ativos** do lar do técnico e medicamentos **ativos**. Os medicamentos são comuns a todos os lares (regra do Dinis).
 - Um utente com terapêuticas ativas não pode ser desativado (regra do Dinis): para o desativar, primeiro terminam-se as terapêuticas.
 - A dataFim, se existir, não pode ser anterior à dataInicio. A quantidade é maior que 0.
+- Uma terapêutica FIXA tem pelo menos uma hora e um dia da semana. No formulário vem marcado "Todos os dias".
 - Não se registam tomas de terapêuticas suspensas, terminadas ou fora do período.
 - Uma toma validada não se altera nem se apaga.
 
@@ -173,15 +179,10 @@ Uma toma FIXA não pode ser registada duas vezes para a mesma terapêutica e a m
   - toma NAO_ADMINISTRADA com outro motivo: não.
 - **Quanto:** `Toma.quantidade`, no Stock do utente para o medicamento da terapêutica.
 - Ao descontar cria-se um **MovimentoStock** de saída, ligado à toma (Toma 0..1 — 0..1 MovimentoStock, "origina"), feito pelo técnico que validou (Utilizador "efetua" do Nuno).
+- O Stock é sempre de um utente, por isso não há "stock do lar" separado: o stock do lar é a soma dos stocks dos utentes do lar.
 - Se o utente não tiver stock, o movimento pode sair do Stock de **outro utente do mesmo lar** (UC4.05 do Nuno). O movimento fica ligado ao Stock de quem cede e à Toma de quem tomou. Neste caso a toma é criada já administrada e validada, porque o stock é descontado nesse momento.
 - O desconto e a validação da toma ficam na mesma transação.
 
-## Diferenças para os outros modelos (para acertar no modelo geral)
-
-- **Dinis:** no modelo dele há uma classe "Medicamento da terapêutica" entre Terapêutica e Medicamento. No meu, cada terapêutica tem **um só medicamento**, por isso a ligação é direta: Medicamento 1 — * Terapêutica ("é prescrito em"). Um utente que toma 3 medicamentos tem 3 terapêuticas. Assim os horários, os limites de SOS e o stock ficam todos por medicamento.
-- **Dinis:** o Medicamento não tem a unidade em que se conta (comprimido, cápsula, ml, gotas, saqueta). Sem ela, o stock e a toma contam em números sem unidade. Proposta: acrescentar `forma` ao Medicamento.
-- **Nuno:** a ligação Toma — MovimentoStock fica 0..1 — 0..1 nos dois modelos. O Stock dele é sempre de um utente, por isso não há "stock do lar" separado: o stock do lar é a soma dos stocks dos utentes do lar.
-
 ## Pedidos ao Gui (scripts de estrutura)
 
-Tabelas novas `terapeutica`, `horario_toma` e `toma`, com os atributos acima em minúsculas e sem acentos (`data_inicio`, `max_tomas_dia`, …), chaves `id_terapeutica`, `id_horario`, `id_toma`, chaves estrangeiras para `utente`, `medicamento` e `utilizador` (`id_utilizador` de quem criou, de quem registou e de quem validou), e `id_toma` (opcional) em `movimento_stock`. Collation `utf8mb4_unicode_ci`.
+Tabelas novas `terapeutica`, `horario_toma` (com `dia_semana`, como já está no ER) e `toma`, com os atributos acima em minúsculas e sem acentos (`data_inicio`, `max_tomas_dia`, …), chaves `id_terapeutica`, `id_horario`, `id_toma`, chaves estrangeiras para `utente`, `medicamento` e `utilizador` (`id_utilizador` de quem criou, de quem registou e de quem validou), e `id_toma` (opcional) em `movimento_stock`. Collation `utf8mb4_unicode_ci`.

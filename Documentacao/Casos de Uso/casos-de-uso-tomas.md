@@ -59,7 +59,7 @@ flowchart LR
 
 **Fluxo principal**
 1. O técnico escolhe "Plano do dia" no menu.
-2. O sistema obtém as terapêuticas fixas ativas do lar do técnico para hoje e, para cada horário, a toma correspondente (se já existir).
+2. O sistema obtém as terapêuticas fixas ativas do lar do técnico com horários marcados para o dia da semana de hoje e, para cada horário, a toma correspondente (se já existir).
 3. O sistema junta as tomas SOS registadas hoje.
 4. O sistema mostra a lista ordenada por hora, com utente, medicamento (com a dose), quantidade, via e estado (pendente, administrada, não administrada, validada, SOS).
 
@@ -84,13 +84,13 @@ flowchart LR
 1. O técnico escolhe "Nova terapêutica" (no menu ou na ficha do utente).
 2. O sistema mostra o formulário com a lista de utentes ativos do lar e de medicamentos ativos (comuns a todos os lares).
 3. O técnico escolhe o utente e o medicamento; o sistema mostra a dose e a via desse medicamento.
-4. O técnico indica a quantidade por toma, o tipo "Fixa", a data de início, a data de fim (opcional) e os horários.
+4. O técnico indica a quantidade por toma, o tipo "Fixa", a data de início, a data de fim (opcional), as horas das tomas e os dias da semana (vem marcado "Todos os dias"; o técnico pode desmarcar e escolher só alguns, por exemplo segunda e quinta).
 5. O técnico carrega em "Guardar".
-6. O sistema valida os dados (RN3.01, RN3.02, pelo menos um horário).
-7. O sistema guarda a terapêutica e os horários e mostra "Terapêutica criada".
+6. O sistema valida os dados (RN3.01, RN3.02, RN3.08: pelo menos uma hora e um dia da semana).
+7. O sistema guarda a terapêutica e um horário por cada dia da semana e hora escolhidos, e mostra "Terapêutica criada".
 
 **Fluxos alternativos**
-- **4a.** O técnico escolhe o tipo "SOS": em vez dos horários, o formulário pede o máximo de tomas por dia e o intervalo mínimo em horas.
+- **4a.** O técnico escolhe o tipo "SOS": em vez das horas e dos dias, o formulário pede o máximo de tomas por dia e o intervalo mínimo em horas.
 - **6a.** Há campos inválidos: o sistema mostra o erro junto a cada campo e não guarda.
 - **6b.** O utente já tem uma terapêutica ativa com o mesmo medicamento: o sistema avisa e pede confirmação antes de guardar.
 
@@ -106,7 +106,7 @@ flowchart LR
 
 **Fluxo principal**
 1. O técnico escolhe um utente na lista de utentes do lar.
-2. O sistema mostra as terapêuticas do utente: medicamento (com a dose e a via), quantidade, tipo, horários, período e estado.
+2. O sistema mostra as terapêuticas do utente: medicamento (com a dose e a via), quantidade, tipo, horários (horas e dias da semana), período e estado.
 3. O técnico pode abrir uma terapêutica para a editar (UC3.04) ou criar uma nova (UC3.02).
 
 **Fluxos alternativos**
@@ -125,7 +125,7 @@ flowchart LR
 **Fluxo principal**
 1. O técnico abre a terapêutica e escolhe "Editar".
 2. O sistema mostra o formulário preenchido.
-3. O técnico altera a quantidade, os horários, a data de fim ou as observações e guarda.
+3. O técnico altera a quantidade, os horários (horas e dias da semana), a data de fim ou as observações e guarda.
 4. O sistema valida e guarda as alterações.
 
 **Fluxos alternativos**

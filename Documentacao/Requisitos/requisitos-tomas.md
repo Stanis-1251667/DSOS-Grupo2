@@ -12,7 +12,7 @@ O técnico de um lar cria as terapêuticas dos utentes desse lar, consulta o pla
 
 | Termo | Significado |
 |---|---|
-| Terapêutica | Prescrição de um medicamento a um utente: quantidade por toma, horários e período (início e fim). Pode ser **fixa** (horários definidos) ou **SOS** (só quando é preciso). Cada terapêutica tem um só medicamento. |
+| Terapêutica | Prescrição de um medicamento a um utente: quantidade por toma, horários (horas e dias da semana) e período (início e fim). Pode ser **fixa** (horários definidos) ou **SOS** (só quando é preciso). Cada terapêutica tem um só medicamento. |
 | Dose / via | Dados do medicamento (Dinis), por exemplo "500 mg" e "oral". Não se repetem na terapêutica. |
 | Quantidade | Quanto se dá em cada toma (por exemplo 1 comprimido, 15 ml). É o que se desconta ao stock. |
 | Toma | Registo de uma administração (ou não administração) de uma terapêutica num dia e hora. |
@@ -27,7 +27,7 @@ O técnico de um lar cria as terapêuticas dos utentes desse lar, consulta o pla
 | ID | Requisito | Prioridade |
 |---|---|---|
 | RF3.01 | O técnico pode criar uma terapêutica para um utente do seu lar, indicando o medicamento, a quantidade por toma, o tipo (fixa ou SOS), a data de início e, opcionalmente, a data de fim e observações. A dose e a via aparecem a partir do medicamento escolhido. | Alta |
-| RF3.02 | Numa terapêutica fixa, o técnico indica um ou mais horários de toma (por exemplo 08:00, 14:00, 20:00). | Alta |
+| RF3.02 | Numa terapêutica fixa, o técnico indica um ou mais horários de toma (por exemplo 08:00, 14:00, 20:00) e os dias da semana em que é dada. Por defeito vem marcado "Todos os dias", mas o técnico pode escolher só alguns (por exemplo, segunda e quinta). | Alta |
 | RF3.03 | Numa terapêutica SOS, o técnico indica o número máximo de tomas por dia e o intervalo mínimo entre tomas (em horas). | Alta |
 | RF3.04 | O técnico pode consultar a lista de terapêuticas de um utente, com o estado de cada uma (ativa, suspensa ou terminada). | Alta |
 | RF3.05 | O técnico pode editar uma terapêutica ativa. As tomas já registadas não são alteradas. | Média |
@@ -38,7 +38,7 @@ O técnico de um lar cria as terapêuticas dos utentes desse lar, consulta o pla
 
 | ID | Requisito | Prioridade |
 |---|---|---|
-| RF3.08 | O técnico pode consultar o plano do dia do seu lar, ordenado por hora, com o utente, o medicamento (com a dose), a quantidade, a via e o estado da toma. | Alta |
+| RF3.08 | O técnico pode consultar o plano do dia do seu lar, com as tomas das terapêuticas fixas marcadas para o dia da semana dessa data (mais as SOS registadas nesse dia), ordenado por hora, com o utente, o medicamento (com a dose), a quantidade, a via e o estado da toma. | Alta |
 | RF3.09 | O plano do dia pode ser filtrado por utente e por estado (pendente, administrada, não administrada, validada). Por defeito mostra o dia de hoje. | Média |
 | RF3.10 | O técnico pode registar uma toma do plano como **administrada**. O sistema guarda a data e hora reais e o técnico que a registou. | Alta |
 | RF3.11 | O técnico pode assinalar uma toma como **não administrada**, escolhendo o motivo (utente recusou, utente ausente, vomitou, dose perdida, indicação clínica, outro) e escrevendo uma observação. | Alta |
@@ -77,11 +77,12 @@ O técnico de um lar cria as terapêuticas dos utentes desse lar, consulta o pla
 - **RN3.05** Uma toma validada não pode ser editada nem apagada.
 - **RN3.06** Um utente com terapêuticas ativas não pode ser desativado (regra do Dinis). Para o desativar, o técnico termina primeiro as terapêuticas.
 - **RN3.07** A quantidade da toma e a quantidade do stock contam na mesma unidade (comprimidos, ml, …).
+- **RN3.08** Uma terapêutica fixa tem pelo menos uma hora e um dia da semana. A mesma terapêutica não pode ter o mesmo dia e a mesma hora repetidos.
 
 ## Dependências
 
 | Com | O quê |
 |---|---|
 | Gui | Sessão e perfil do técnico, lar do técnico; estatística "utentes com mais SOS" conta as tomas com `sos` verdadeiro. |
-| Dinis | Utente (nome, quarto, ativo) e Medicamento (nome, dose, viaToma, ativo), comuns a todos os lares. A terapêutica liga-se diretamente ao Medicamento. |
+| Dinis | Utente (nome, quarto, ativo) e Medicamento (nome, dose, viaToma, forma, ativo), comuns a todos os lares. A terapêutica liga-se diretamente ao Medicamento. |
 | Nuno | Stock por utente e medicamento; validar uma toma cria um MovimentoStock de saída ligado à toma (Toma 0..1 — 0..1 MovimentoStock). |

@@ -75,13 +75,27 @@
             </div>
 
             <div class="cartao">
-                <label>Horários de toma *</label>
+                <label>Horas das tomas *</label>
                 <div class="linha-campos">
-                    <div class="campo"><input type="time" name="horarios[]" value="08:00"></div>
-                    <div class="campo"><input type="time" name="horarios[]" value="20:00"></div>
-                    <div class="campo"><a href="#" class="botao botao-pequeno botao-secundario">+ Adicionar horário</a></div>
+                    <div class="campo"><input type="time" name="horas[]" value="08:00"></div>
+                    <div class="campo"><input type="time" name="horas[]" value="20:00"></div>
+                    <div class="campo"><a href="#" class="botao botao-pequeno botao-secundario">+ Adicionar hora</a></div>
                 </div>
-                <div class="ajuda">Numa terapêutica SOS, em vez dos horários aparecem o máximo de tomas por dia e o intervalo mínimo em horas.</div>
+
+                <label>Dias da semana *</label>
+                <div class="campo">
+                    <input type="checkbox" id="todos" name="todos_os_dias" checked> <strong>Todos os dias</strong>
+                    &nbsp;&nbsp;|&nbsp;&nbsp;
+                    <input type="checkbox" name="dias[]" value="1" checked disabled> Seg
+                    <input type="checkbox" name="dias[]" value="2" checked disabled> Ter
+                    <input type="checkbox" name="dias[]" value="3" checked disabled> Qua
+                    <input type="checkbox" name="dias[]" value="4" checked disabled> Qui
+                    <input type="checkbox" name="dias[]" value="5" checked disabled> Sex
+                    <input type="checkbox" name="dias[]" value="6" checked disabled> Sáb
+                    <input type="checkbox" name="dias[]" value="7" checked disabled> Dom
+                    <div class="ajuda">Desmarque "Todos os dias" para escolher só alguns (por exemplo, segunda e quinta).</div>
+                </div>
+                <div class="ajuda">Numa terapêutica SOS, em vez das horas e dos dias aparecem o máximo de tomas por dia e o intervalo mínimo em horas.</div>
             </div>
 
             <div class="linha-campos">
