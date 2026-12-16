@@ -1,60 +1,75 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mockup 6, Editar medicamento</title>
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <meta charset="UTF-8">
+    <title>Editar medicamento · Rodas &amp; Bengalas</title>
+    <link rel="stylesheet" href="../mockups.css">
 </head>
 <body>
-  <nav class="navbar navbar-inverse navbar-static-top">
-    <div class="container-fluid">
-      <div class="navbar-header"><a class="navbar-brand" href="#">Rodas &amp; Bengalas | Gestão de Terapêuticas</a></div>
-      <ul class="nav navbar-nav navbar-right">
-        <li><a href="#">Ana Silva (Administradora, Lar de Braga)</a></li>
-        <li><a href="#">Sair</a></li>
-      </ul>
-    </div>
-  </nav>
-  <div class="container-fluid">
-    <div class="row">
-      <div class="col-sm-2">
-        <div class="list-group">
-          <a href="#" class="list-group-item">Início</a>
-          <a href="#" class="list-group-item">Contas (técnicos)</a>
-          <a href="#" class="list-group-item">Utentes</a>
-          <a href="#" class="list-group-item active">Medicamentos</a>
-          <a href="#" class="list-group-item">Importar medicamentos (CSV)</a>
-        </div>
-        <div class="list-group">
-          <a href="#" class="list-group-item">Mudar palavra-passe</a>
-          <a href="#" class="list-group-item">Sair</a>
-        </div>
-      </div>
-      <div class="col-sm-10">
-        <ol class="breadcrumb"><li><a href="#">Medicamentos</a></li><li><a href="#">Ben-u-ron</a></li><li class="active">Editar</li></ol>
+    <header>
+        <h1>Rodas &amp; Bengalas · Administração do lar</h1>
+        <div class="utilizador">Lar de Braga · Administrador do lar: Rui Matos · <a href="#">Sair</a></div>
+    </header>
+
+    <nav>
+        <div class="titulo-menu">Lar</div>
+        <a href="#">Início</a>
+        <a href="#">Contas (técnicos)</a>
+        <div class="titulo-menu">Utentes e medicamentos</div>
+        <a href="01-utentes.html">Utentes</a>
+        <a href="04-medicamentos.html" class="atual">Medicamentos</a>
+        <a href="07-importar-csv.html">Importar medicamentos (CSV)</a>
+        <div class="titulo-menu">Conta</div>
+        <a href="#">Mudar palavra-passe</a>
+    </nav>
+
+    <main>
         <h2>Editar medicamento</h2>
-        <div class="alert alert-info">Este medicamento está em 14 terapêuticas. O nome, a dose, a via de toma e a forma não podem ser mudados. Para os mudar, registe um medicamento novo.</div>
-        <form class="panel panel-default">
-          <div class="panel-body">
-            <div class="row">
-              <div class="col-sm-6 form-group"><label class="control-label">Nome *</label><input class="form-control" value="Ben-u-ron" disabled></div>
-              <div class="col-sm-6 form-group"><label class="control-label">Princípio ativo *</label><input class="form-control" value="Paracetamol"></div>
+        <p class="subtitulo">Ben-u-ron · Bene Farmacêutica · 500 mg</p>
+
+        <div class="mensagem mensagem-aviso">&#9888; Este medicamento está em 14 terapêuticas. O nome, a dose, a via de toma e a forma não podem ser mudados. Para os mudar, registe um medicamento novo.</div>
+
+        <form class="cartao" action="#" method="post">
+            <div class="linha-campos">
+                <div class="campo">
+                    <label for="nome">Nome *</label>
+                    <input type="text" id="nome" name="nome" value="Ben-u-ron" size="30" disabled>
+                    <div class="ajuda">Bloqueado, porque já está em terapêuticas.</div>
+                </div>
+                <div class="campo">
+                    <label for="principio">Princípio ativo *</label>
+                    <input type="text" id="principio" name="principio_ativo" value="Paracetamol" size="30">
+                </div>
             </div>
-            <div class="row">
-              <div class="col-sm-6 form-group"><label class="control-label">Marca *</label><input class="form-control" value="Bene Farmacêutica"></div>
-              <div class="col-sm-6 form-group"><label class="control-label">Dose *</label><input class="form-control" value="500 mg" disabled><span class="help-block">Número e unidade: mg, g, mcg, ml, mg/ml ou UI.</span></div>
+            <div class="linha-campos">
+                <div class="campo">
+                    <label for="marca">Marca *</label>
+                    <input type="text" id="marca" name="marca" value="Bene Farmacêutica" size="30">
+                </div>
+                <div class="campo">
+                    <label for="dose">Dose *</label>
+                    <input type="text" id="dose" name="dose" value="500 mg" size="12" disabled>
+                    <div class="ajuda">Bloqueada, porque já está em terapêuticas.</div>
+                </div>
             </div>
-            <div class="row">
-              <div class="col-sm-6 form-group"><label class="control-label">Via de toma *</label><select class="form-control" disabled><option>Oral</option><option>Injetável</option><option>Tópica</option><option>Inalatória</option><option>Outra</option></select></div>
-              <div class="col-sm-6 form-group"><label class="control-label">Forma *</label><select class="form-control" disabled><option>Comprimido</option><option>Cápsula</option><option>Ampola</option><option>ml</option><option>Gota</option><option>Saqueta</option><option>Adesivo</option><option>Outra</option></select><span class="help-block">Unidade em que se conta no stock e nas tomas.</span></div>
+            <div class="linha-campos">
+                <div class="campo">
+                    <label for="via">Via de toma *</label>
+                    <select id="via" name="via_toma" disabled><option>Oral</option><option>Injetável</option><option>Tópica</option><option>Inalatória</option><option>Outra</option></select>
+                </div>
+                <div class="campo">
+                    <label for="forma">Forma *</label>
+                    <select id="forma" name="forma" disabled><option>Comprimido</option><option>Cápsula</option><option>Ampola</option><option>ml</option><option>Gota</option><option>Saqueta</option><option>Adesivo</option><option>Outra</option></select>
+                    <div class="ajuda">Unidade em que se conta no stock e nas tomas.</div>
+                </div>
             </div>
-            <div class="text-right"><a href="#" class="btn btn-default">Cancelar</a> <button type="button" class="btn btn-primary">Guardar alterações</button></div>
-          </div>
+            <div class="acoes">
+                <input type="submit" class="botao" value="Guardar alterações">
+                <a href="04-medicamentos.html" class="botao botao-secundario">Cancelar</a>
+            </div>
         </form>
-        <p class="text-muted small text-right">Mockup Editar medicamento já usado em terapêuticas</p>
-      </div>
-    </div>
-  </div>
+
+        <p class="texto-2">Mockup UC2.08 Editar medicamento já usado em terapêuticas.</p>
+    </main>
 </body>
 </html>

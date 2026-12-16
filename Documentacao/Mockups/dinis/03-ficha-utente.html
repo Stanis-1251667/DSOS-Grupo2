@@ -1,82 +1,59 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mockup 3, Ficha do utente</title>
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <meta charset="UTF-8">
+    <title>Maria Sousa · Rodas &amp; Bengalas</title>
+    <link rel="stylesheet" href="../mockups.css">
 </head>
 <body>
-  <nav class="navbar navbar-inverse navbar-static-top">
-    <div class="container-fluid">
-      <div class="navbar-header"><a class="navbar-brand" href="#">Rodas &amp; Bengalas | Gestão de Terapêuticas</a></div>
-      <ul class="nav navbar-nav navbar-right">
-        <li><a href="#">Ana Silva (Administradora, Lar de Braga)</a></li>
-        <li><a href="#">Sair</a></li>
-      </ul>
-    </div>
-  </nav>
-  <div class="container-fluid">
-    <div class="row">
-      <div class="col-sm-2">
-        <div class="list-group">
-          <a href="#" class="list-group-item">Início</a>
-          <a href="#" class="list-group-item">Contas (técnicos)</a>
-          <a href="#" class="list-group-item active">Utentes</a>
-          <a href="#" class="list-group-item">Medicamentos</a>
-          <a href="#" class="list-group-item">Importar medicamentos (CSV)</a>
-        </div>
-        <div class="list-group">
-          <a href="#" class="list-group-item">Mudar palavra-passe</a>
-          <a href="#" class="list-group-item">Sair</a>
-        </div>
-      </div>
-      <div class="col-sm-10">
-        <ol class="breadcrumb"><li><a href="#">Lar de Braga</a></li><li><a href="#">Utentes</a></li><li class="active">Maria Sousa</li></ol>
-        <h2>Maria Sousa <span class="pull-right"><a href="#" class="btn btn-default">Editar</a> <a href="#" class="btn btn-danger">Desativar</a></span></h2>
-        <div class="alert alert-danger">Não é possível desativar a Maria Sousa porque tem 3 terapêuticas ativas. Termine-as primeiro.</div>
-        <div class="row">
-          <div class="col-sm-6">
-            <div class="panel panel-default">
-              <div class="panel-heading"><strong>Dados</strong></div>
-              <table class="table">
-                <tr><th>Número de utente</th><td>187902556</td></tr>
-                <tr><th>Data de nascimento</th><td>03/04/1935 (91 anos)</td></tr>
-                <tr><th>Quarto</th><td>5</td></tr>
-                <tr><th>Data de entrada</th><td>21/06/2021</td></tr>
-                <tr><th>Estado</th><td><span class="label label-success">Ativo</span></td></tr>
-              </table>
+    <header>
+        <h1>Rodas &amp; Bengalas · Administração do lar</h1>
+        <div class="utilizador">Lar de Braga · Administrador do lar: Rui Matos · <a href="#">Sair</a></div>
+    </header>
+
+    <nav>
+        <div class="titulo-menu">Lar</div>
+        <a href="#">Início</a>
+        <a href="#">Contas (técnicos)</a>
+        <div class="titulo-menu">Utentes e medicamentos</div>
+        <a href="01-utentes.html" class="atual">Utentes</a>
+        <a href="04-medicamentos.html">Medicamentos</a>
+        <a href="07-importar-csv.html">Importar medicamentos (CSV)</a>
+        <div class="titulo-menu">Conta</div>
+        <a href="#">Mudar palavra-passe</a>
+    </nav>
+
+    <main>
+        <h2>Maria Sousa</h2>
+        <p class="subtitulo">Ficha do utente · Lar de Braga</p>
+
+        <div class="mensagem mensagem-erro">&#10007; Não é possível desativar a Maria Sousa porque tem 3 terapêuticas ativas. Termine-as primeiro.</div>
+
+        <div class="cartao">
+            <table>
+                <tr><th>Número de utente</th><td>187902556</td><th>Contacto de emergência</th><td>Paula Sousa (filha)</td></tr>
+                <tr><th>Data de nascimento</th><td>03/04/1935 (91 anos)</td><th>Telefone</th><td>912345678</td></tr>
+                <tr><th>Quarto</th><td>5</td><th>Observações</th><td>Diabética. Dieta sem açúcar.</td></tr>
+                <tr><th>Data de entrada</th><td>21/06/2021</td><th>Estado</th><td><span class="estado estado-administrada">&#10003; Ativo</span></td></tr>
+            </table>
+            <div class="acoes">
+                <a href="#" class="botao">Editar</a>
+                <a href="#" class="botao botao-secundario">Desativar</a>
             </div>
-          </div>
-          <div class="col-sm-6">
-            <div class="panel panel-default">
-              <div class="panel-heading"><strong>Contacto de emergência</strong></div>
-              <table class="table">
-                <tr><th>Nome</th><td>Paula Sousa (filha)</td></tr>
-                <tr><th>Telefone</th><td>912345678</td></tr>
-              </table>
-            </div>
-            <div class="panel panel-default">
-              <div class="panel-heading"><strong>Observações</strong></div>
-              <div class="panel-body">Diabética. Dieta sem açúcar.</div>
-            </div>
-          </div>
         </div>
-        <div class="panel panel-default">
-          <div class="panel-heading"><strong>Terapêuticas ativas</strong> <span class="badge">3</span></div>
-          <table class="table table-striped">
-            <thead><tr><th>Medicamento</th><th>Dose</th><th>Horário</th><th>Dias</th><th>Período</th><th>Tipo</th></tr></thead>
-            <tbody>
-              <tr><td>Metformina</td><td>850 mg, 1 comprimido</td><td>08:00, 20:00</td><td>Todos os dias</td><td>Contínua</td><td></td></tr>
-              <tr><td>Omeprazol Generis</td><td>20 mg, 1 cápsula</td><td>08:00</td><td>Todos os dias</td><td>Contínua</td><td></td></tr>
-              <tr><td>Ben-u-ron</td><td>500 mg, 1 comprimido</td><td>Quando precisar</td><td></td><td>Até 31/12/2026</td><td><span class="label label-info">SOS</span></td></tr>
-            </tbody>
-          </table>
-          <div class="panel-footer small text-muted">As terapêuticas são criadas pelos técnicos (Elemento 3). Aqui só se consultam.</div>
+
+        <h3>Terapêuticas ativas (3)</h3>
+        <div class="cartao">
+            <table>
+                <tr><th>Medicamento</th><th>Dose</th><th>Horário</th><th>Dias</th><th>Período</th><th>Tipo</th></tr>
+                <tr><td>Metformina</td><td>850 mg, 1 comprimido</td><td>08:00, 20:00</td><td>Todos os dias</td><td>Contínua</td><td>Fixa</td></tr>
+                <tr><td>Omeprazol Generis</td><td>20 mg, 1 cápsula</td><td>08:00</td><td>Todos os dias</td><td>Contínua</td><td>Fixa</td></tr>
+                <tr><td>Ben-u-ron</td><td>500 mg, 1 comprimido</td><td>Quando precisar</td><td></td><td>Até 31/12/2026</td><td><span class="estado estado-sos">&#9888; SOS</span></td></tr>
+            </table>
+            <p class="texto-2">As terapêuticas são criadas pelos técnicos (Elemento 3). Aqui só se consultam.</p>
         </div>
-        <p class="text-muted small text-right">Mockup Ver ficha do utente, depois de tentar desativar</p>
-      </div>
-    </div>
-  </div>
+
+        <p class="texto-2">Mockup UC2.04 Ver ficha do utente, depois de tentar desativar (UC2.05).</p>
+    </main>
 </body>
 </html>
