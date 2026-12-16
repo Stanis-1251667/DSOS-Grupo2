@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Nova terapêutica — Rodas &amp; Bengalas</title>
+    <link rel="stylesheet" href="../mockups.css">
+</head>
+<body>
+    <header>
+        <h1>Rodas &amp; Bengalas · Terapêuticas</h1>
+        <div class="utilizador">Lar de Vila Nova de Gaia · Técnico: Ana Silva · <a href="#">Sair</a></div>
+    </header>
+
+    <nav>
+        <div class="titulo-menu">Terapêuticas</div>
+        <a href="plano-do-dia.html">Plano do dia</a>
+        <a href="criar-terapeutica.html" class="atual">Nova terapêutica</a>
+        <a href="registar-sos.html">Registar SOS</a>
+        <a href="#">Utentes e terapêuticas</a>
+        <div class="titulo-menu">Stocks</div>
+        <a href="#">Stock do utente</a>
+        <a href="#">Stock do lar</a>
+        <a href="#">A encomendar</a>
+    </nav>
+
+    <main>
+        <h2>Nova terapêutica</h2>
+        <p class="subtitulo">Os campos com * são obrigatórios.</p>
+
+        <form class="cartao" action="#" method="post">
+            <div class="linha-campos">
+                <div class="campo">
+                    <label for="utente">Utente *</label>
+                    <select id="utente" name="id_utente">
+                        <option>Maria Fernandes (quarto 12)</option>
+                        <option>António Costa (quarto 4)</option>
+                        <option>Joaquim Pereira (quarto 7)</option>
+                        <option>Rosa Almeida (quarto 9)</option>
+                    </select>
+                </div>
+                <div class="campo">
+                    <label for="medicamento">Medicamento *</label>
+                    <select id="medicamento" name="id_medicamento">
+                        <option>Paracetamol · Ben-u-ron · 500 mg</option>
+                        <option>Metformina · Risidon · 850 mg</option>
+                        <option>Omeprazol · Losec · 20 mg</option>
+                        <option>Lactulose · Duphalac · 667 mg/ml</option>
+                    </select>
+                    <div class="ajuda">Só aparecem medicamentos ativos.</div>
+                </div>
+            </div>
+
+            <div class="linha-campos">
+                <div class="campo">
+                    <label for="quantidade">Quantidade por toma *</label>
+                    <input type="text" id="quantidade" name="quantidade" value="1" size="6"> comprimido
+                    <div class="ajuda">É o que se desconta ao stock em cada toma.</div>
+                </div>
+                <div class="campo">
+                    <label>Dose</label>
+                    <input type="text" value="500 mg" size="8" disabled>
+                </div>
+                <div class="campo">
+                    <label>Via</label>
+                    <input type="text" value="Oral" size="8" disabled>
+                    <div class="ajuda">A dose e a via vêm do medicamento.</div>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label>Tipo *</label>
+                <input type="radio" name="tipo" id="fixa" value="fixa" checked> Fixa (horários definidos)
+                &nbsp;&nbsp;
+                <input type="radio" name="tipo" id="sos" value="sos"> SOS (só quando é preciso)
+            </div>
+
+            <div class="cartao">
+                <label>Horas das tomas *</label>
+                <div class="linha-campos">
+                    <div class="campo"><input type="time" name="horas[]" value="08:00"></div>
+                    <div class="campo"><input type="time" name="horas[]" value="20:00"></div>
+                    <div class="campo"><a href="#" class="botao botao-pequeno botao-secundario">+ Adicionar hora</a></div>
+                </div>
+
+                <label>Dias da semana *</label>
+                <div class="campo">
+                    <input type="checkbox" id="todos" name="todos_os_dias" checked> <strong>Todos os dias</strong>
+                    &nbsp;&nbsp;|&nbsp;&nbsp;
+                    <input type="checkbox" name="dias[]" value="1" checked disabled> Seg
+                    <input type="checkbox" name="dias[]" value="2" checked disabled> Ter
+                    <input type="checkbox" name="dias[]" value="3" checked disabled> Qua
+                    <input type="checkbox" name="dias[]" value="4" checked disabled> Qui
+                    <input type="checkbox" name="dias[]" value="5" checked disabled> Sex
+                    <input type="checkbox" name="dias[]" value="6" checked disabled> Sáb
+                    <input type="checkbox" name="dias[]" value="7" checked disabled> Dom
+                    <div class="ajuda">Desmarque "Todos os dias" para escolher só alguns (por exemplo, segunda e quinta).</div>
+                </div>
+                <div class="ajuda">Numa terapêutica SOS, em vez das horas e dos dias aparecem o máximo de tomas por dia e o intervalo mínimo em horas.</div>
+            </div>
+
+            <div class="linha-campos">
+                <div class="campo">
+                    <label for="inicio">Data de início *</label>
+                    <input type="date" id="inicio" name="data_inicio" value="2026-12-15">
+                </div>
+                <div class="campo">
+                    <label for="fim">Data de fim</label>
+                    <input type="date" id="fim" name="data_fim" value="2026-12-10">
+                    <div class="erro">A data de fim não pode ser anterior à data de início.</div>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="observacoes">Observações</label>
+                <textarea id="observacoes" name="observacoes">Dar depois do pequeno-almoço e do jantar.</textarea>
+            </div>
+
+            <div class="mensagem mensagem-aviso">⚠ Esta utente já tem uma terapêutica ativa com Paracetamol 500 mg. Quer guardar mesmo assim?</div>
+
+            <div class="acoes">
+                <input type="submit" class="botao" value="Guardar terapêutica">
+                <a href="plano-do-dia.html" class="botao botao-secundario">Cancelar</a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>
