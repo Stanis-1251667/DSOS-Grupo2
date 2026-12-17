@@ -77,3 +77,10 @@ tr.atraso td { background-color: var(--aviso-fundo); }
 
 .texto-2 { color: var(--cor-texto-2); font-size: 9pt; }
 .acoes { margin-top: 20px; }
+
+/* Stocks */
+.coluna-numero { text-align: right; }
+tr.escolhida td { background-color: var(--cor-ativo); }
+.estado-ok { background-color: var(--ok-fundo); color: var(--ok-texto); }
+.estado-baixo { background-color: var(--aviso-fundo); color: var(--aviso-texto); }
+.estado-esgotado { background-color: var(--erro-fundo); color: var(--erro-texto); }

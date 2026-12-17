@@ -3,35 +3,36 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>A encomendar</title>
-  <link rel="stylesheet" href="elemento4.css">
+  <title>A encomendar — Rodas &amp; Bengalas</title>
+  <link rel="stylesheet" href="../mockups.css">
 </head>
 <body>
   <header>
-    <strong>Rodas &amp; Bengalas</strong>
-    <span>Ana Sousa · Técnica · Lar das Camélias</span>
+    <h1>Rodas &amp; Bengalas · Terapêuticas</h1>
+    <div class="utilizador">Lar de Vila Nova de Gaia · Técnico: Ana Silva · <a href="#">Sair</a></div>
   </header>
   <nav>
-    <a href="#">Plano do dia</a>
-    <a href="#">Terapêuticas</a>
+    <div class="titulo-menu">Terapêuticas</div>
+    <a href="../tomas/plano-do-dia.html">Plano do dia</a>
+    <a href="../tomas/criar-terapeutica.html">Nova terapêutica</a>
+    <a href="../tomas/registar-sos.html">Registar SOS</a>
+    <a href="#">Utentes e terapêuticas</a>
+    <div class="titulo-menu">Stocks</div>
     <a href="stock-utente.html">Stock do utente</a>
     <a href="stock-lar.html">Stock do lar</a>
-    <a href="a-encomendar.html" class="ativo">A encomendar</a>
-    <a href="#">Sair</a>
+    <a href="a-encomendar.html" class="atual">A encomendar</a>
   </nav>
   <main>
-    <h1>A encomendar</h1>
-    <p class="secundario">Medicamentos com quantidade igual ou inferior à mínima</p>
+    <h2>A encomendar</h2>
+    <p class="subtitulo">Medicamentos com quantidade igual ou inferior à mínima</p>
 
     <section class="cartao">
-      <div class="tabela">
       <table>
-        <tr><th>Medicamento</th><th>Utente</th><th class="numero">Quantidade</th><th class="numero">Mínimo</th><th>Estado</th><th>Encomenda</th></tr>
-        <tr><td>Paracetamol 500 mg <span class="estado estado-sos">✚ SOS</span></td><td>Maria Antunes</td><td class="numero">0</td><td class="numero">10</td><td><span class="estado estado-esgotado">✕ Esgotado</span></td><td><button type="button" class="botao">Marcar encomendado</button></td></tr>
-        <tr><td>Furosemida 40 mg</td><td>Maria Antunes</td><td class="numero">5</td><td class="numero">10</td><td><span class="estado estado-baixo">⚠ Stock baixo</span></td><td><button type="button" class="botao">Marcar encomendado</button></td></tr>
-        <tr><td>Metformina 850 mg</td><td>João Ferreira</td><td class="numero">12</td><td class="numero">14</td><td><span class="estado estado-baixo">⚠ Stock baixo</span></td><td>Encomendado a 15/12/2026<br><a href="#">Anular</a></td></tr>
+        <tr><th>Medicamento</th><th>Utente</th><th class="coluna-numero">Quantidade</th><th class="coluna-numero">Mínimo</th><th>Estado</th><th>Encomenda</th></tr>
+        <tr><td>Paracetamol 500 mg <span class="estado estado-sos">✚ SOS</span></td><td>Maria Antunes</td><td class="coluna-numero">0</td><td class="coluna-numero">10</td><td><span class="estado estado-esgotado">✖ Esgotado</span></td><td><button type="button" class="botao botao-pequeno">Marcar encomendado</button></td></tr>
+        <tr><td>Furosemida 40 mg</td><td>Maria Antunes</td><td class="coluna-numero">5</td><td class="coluna-numero">10</td><td><span class="estado estado-baixo">⚠ Stock baixo</span></td><td><button type="button" class="botao botao-pequeno">Marcar encomendado</button></td></tr>
+        <tr><td>Metformina 850 mg</td><td>João Ferreira</td><td class="coluna-numero">12</td><td class="coluna-numero">14</td><td><span class="estado estado-baixo">⚠ Stock baixo</span></td><td>Encomendado a 15/12/2026<br><a href="#" class="botao botao-pequeno botao-secundario">Anular</a></td></tr>
       </table>
-      </div>
     </section>
   </main>
 </body>

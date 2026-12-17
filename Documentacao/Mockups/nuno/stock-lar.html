@@ -3,54 +3,55 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stock do lar</title>
-  <link rel="stylesheet" href="elemento4.css">
+  <title>Stock do lar — Rodas &amp; Bengalas</title>
+  <link rel="stylesheet" href="../mockups.css">
 </head>
 <body>
   <header>
-    <strong>Rodas &amp; Bengalas</strong>
-    <span>Ana Sousa · Técnica · Lar das Camélias</span>
+    <h1>Rodas &amp; Bengalas · Terapêuticas</h1>
+    <div class="utilizador">Lar de Vila Nova de Gaia · Técnico: Ana Silva · <a href="#">Sair</a></div>
   </header>
   <nav>
-    <a href="#">Plano do dia</a>
-    <a href="#">Terapêuticas</a>
+    <div class="titulo-menu">Terapêuticas</div>
+    <a href="../tomas/plano-do-dia.html">Plano do dia</a>
+    <a href="../tomas/criar-terapeutica.html">Nova terapêutica</a>
+    <a href="../tomas/registar-sos.html">Registar SOS</a>
+    <a href="#">Utentes e terapêuticas</a>
+    <div class="titulo-menu">Stocks</div>
     <a href="stock-utente.html">Stock do utente</a>
-    <a href="stock-lar.html" class="ativo">Stock do lar</a>
+    <a href="stock-lar.html" class="atual">Stock do lar</a>
     <a href="a-encomendar.html">A encomendar</a>
-    <a href="#">Sair</a>
   </nav>
   <main>
-    <h1>Stock do lar</h1>
-    <p class="secundario">Lar das Camélias · soma dos stocks de todos os utentes</p>
+    <h2>Stock do lar</h2>
+    <p class="subtitulo">Lar de Vila Nova de Gaia · soma dos stocks de todos os utentes</p>
 
-    <form class="cartao formulario">
-      <div><label for="pesquisa">Nome ou princípio ativo</label><input id="pesquisa" type="search"></div>
-      <button type="button" class="botao">Pesquisar</button>
+    <form class="cartao">
+      <div class="filtros">
+        <div><label for="pesquisa">Nome ou princípio ativo</label><input id="pesquisa" type="search"></div>
+        <div><label>&nbsp;</label><button type="button" class="botao">Pesquisar</button></div>
+      </div>
     </form>
 
     <section class="cartao">
-      <h2>Medicamentos</h2>
-      <div class="tabela">
+      <h3>Medicamentos</h3>
       <table>
-        <tr><th>Medicamento</th><th class="numero">Total no lar</th><th class="numero">Utentes</th><th class="numero">A encomendar</th><th></th></tr>
-        <tr class="escolhida"><td>Paracetamol 500 mg</td><td class="numero">35</td><td class="numero">3</td><td class="numero">1</td><td><a href="#detalhe">Ver por utente</a></td></tr>
-        <tr><td>Furosemida 40 mg</td><td class="numero">33</td><td class="numero">2</td><td class="numero">1</td><td><a href="#detalhe">Ver por utente</a></td></tr>
-        <tr><td>Metformina 850 mg</td><td class="numero">58</td><td class="numero">2</td><td class="numero">1</td><td><a href="#detalhe">Ver por utente</a></td></tr>
-        <tr><td>Ramipril 5 mg</td><td class="numero">22</td><td class="numero">1</td><td class="numero">0</td><td><a href="#detalhe">Ver por utente</a></td></tr>
+        <tr><th>Medicamento</th><th class="coluna-numero">Total no lar</th><th class="coluna-numero">Utentes</th><th class="coluna-numero">A encomendar</th><th></th></tr>
+        <tr class="escolhida"><td>Paracetamol 500 mg</td><td class="coluna-numero">35</td><td class="coluna-numero">3</td><td class="coluna-numero">1</td><td><a href="#detalhe" class="botao botao-pequeno botao-secundario">Ver por utente</a></td></tr>
+        <tr><td>Furosemida 40 mg</td><td class="coluna-numero">33</td><td class="coluna-numero">2</td><td class="coluna-numero">1</td><td><a href="#detalhe" class="botao botao-pequeno botao-secundario">Ver por utente</a></td></tr>
+        <tr><td>Metformina 850 mg</td><td class="coluna-numero">58</td><td class="coluna-numero">2</td><td class="coluna-numero">1</td><td><a href="#detalhe" class="botao botao-pequeno botao-secundario">Ver por utente</a></td></tr>
+        <tr><td>Ramipril 5 mg</td><td class="coluna-numero">22</td><td class="coluna-numero">1</td><td class="coluna-numero">0</td><td><a href="#detalhe" class="botao botao-pequeno botao-secundario">Ver por utente</a></td></tr>
       </table>
-      </div>
     </section>
 
     <section class="cartao" id="detalhe">
-      <h2>Paracetamol 500 mg por utente</h2>
-      <div class="tabela">
+      <h3>Paracetamol 500 mg por utente</h3>
       <table>
-        <tr><th>Utente</th><th class="numero">Quantidade</th><th class="numero">Mínimo</th><th>Estado</th></tr>
-        <tr><td>João Ferreira</td><td class="numero">24</td><td class="numero">10</td><td><span class="estado estado-ok">✓ Em stock</span></td></tr>
-        <tr><td>Alice Rocha</td><td class="numero">11</td><td class="numero">10</td><td><span class="estado estado-ok">✓ Em stock</span></td></tr>
-        <tr><td>Maria Antunes</td><td class="numero">0</td><td class="numero">10</td><td><span class="estado estado-esgotado">✕ Esgotado</span></td></tr>
+        <tr><th>Utente</th><th class="coluna-numero">Quantidade</th><th class="coluna-numero">Mínimo</th><th>Estado</th></tr>
+        <tr><td>João Ferreira</td><td class="coluna-numero">24</td><td class="coluna-numero">10</td><td><span class="estado estado-ok">✔ Em stock</span></td></tr>
+        <tr><td>Alice Rocha</td><td class="coluna-numero">11</td><td class="coluna-numero">10</td><td><span class="estado estado-ok">✔ Em stock</span></td></tr>
+        <tr><td>Maria Antunes</td><td class="coluna-numero">0</td><td class="coluna-numero">10</td><td><span class="estado estado-esgotado">✖ Esgotado</span></td></tr>
       </table>
-      </div>
     </section>
   </main>
 </body>
