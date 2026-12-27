@@ -88,8 +88,10 @@ final class MedicamentoDAL implements IMedicamentoDAL
     public function inserir(Medicamento $medicamento): int
     {
         $this->executar(
-            'INSERT INTO medicamento (nome, principio_ativo, marca, dose, via_toma, forma) VALUES (?, ?, ?, ?, ?, ?)',
+            'INSERT INTO medicamento (id_importacao, nome, principio_ativo, marca, dose, via_toma, forma)
+             VALUES (?, ?, ?, ?, ?, ?, ?)',
             [
+                $medicamento->idImportacao,
                 $medicamento->nome,
                 $medicamento->principioAtivo,
                 $medicamento->marca,
@@ -137,6 +139,7 @@ final class MedicamentoDAL implements IMedicamentoDAL
         $medicamento->viaToma = ViaToma::from($linha['via_toma']);
         $medicamento->forma = Forma::from($linha['forma']);
         $medicamento->ativo = (bool) $linha['ativo'];
+        $medicamento->idImportacao = $linha['id_importacao'];
 
         return $medicamento;
     }
