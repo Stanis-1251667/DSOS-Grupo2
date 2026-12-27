@@ -17,12 +17,28 @@ use PDOStatement;
  */
 final class MedicamentoDAL implements IMedicamentoDAL
 {
-    public function listarAtivos(): array
+    public function pesquisar(string $texto, ?ViaToma $via, ?Forma $forma, ?bool $ativo): array
     {
-        $comando = $this->executar('SELECT * FROM medicamento WHERE ativo = TRUE ORDER BY nome, dose', []);
+        // No LIKE, % e _ têm um significado especial; com \ antes contam como texto normal.
+        $procurado = '%' . addcslashes($texto, '%_\\') . '%';
+        $sql = 'SELECT * FROM medicamento WHERE (nome LIKE ? OR principio_ativo LIKE ?)';
+        $valores = [$procurado, $procurado];
+
+        if ($via !== null) {
+            $sql .= ' AND via_toma = ?';
+            $valores[] = $via->value;
+        }
+        if ($forma !== null) {
+            $sql .= ' AND forma = ?';
+            $valores[] = $forma->value;
+        }
+        if ($ativo !== null) {
+            $sql .= ' AND ativo = ?';
+            $valores[] = (int) $ativo;
+        }
 
         $medicamentos = [];
-        foreach ($comando->fetchAll() as $linha) {
+        foreach ($this->executar($sql . ' ORDER BY nome, dose', $valores)->fetchAll() as $linha) {
             $medicamentos[] = $this->criarMedicamento($linha);
         }
         return $medicamentos;
@@ -61,6 +77,14 @@ final class MedicamentoDAL implements IMedicamentoDAL
         )->fetchColumn();
     }
 
+    public function contarTerapeuticasAtivas(int $idMedicamento): int
+    {
+        return (int) $this->executar(
+            "SELECT COUNT(*) FROM terapeutica WHERE id_medicamento = ? AND estado = 'ATIVA'",
+            [$idMedicamento]
+        )->fetchColumn();
+    }
+
     public function inserir(Medicamento $medicamento): int
     {
         $this->executar(
@@ -94,6 +118,11 @@ final class MedicamentoDAL implements IMedicamentoDAL
                 $medicamento->idMedicamento,
             ]
         );
+    }
+
+    public function mudarEstado(int $idMedicamento, bool $ativo): void
+    {
+        $this->executar('UPDATE medicamento SET ativo = ? WHERE id_medicamento = ?', [(int) $ativo, $idMedicamento]);
     }
 
     /** Passa uma linha da tabela para um objeto Medicamento. */
