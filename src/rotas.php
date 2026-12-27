@@ -4,6 +4,7 @@
 
 use App\Controller\Administracao\ListarMedicamentosController;
 use App\Controller\Administracao\ListarUtentesController;
+use App\Controller\Administracao\MudarEstadoMedicamentoController;
 use App\Controller\Administracao\RegistarMedicamentoController;
 use App\Controller\Administracao\RegistarUtenteController;
 use App\Controller\InicioController;
@@ -16,4 +17,6 @@ return [
     'medicamentos' => [ListarMedicamentosController::class, 'mostrar'],
     'medicamentos/novo' => [RegistarMedicamentoController::class, 'novo'],
     'medicamentos/editar' => [RegistarMedicamentoController::class, 'editar'],
+    'medicamentos/desativar' => [MudarEstadoMedicamentoController::class, 'desativar'],
+    'medicamentos/reativar' => [MudarEstadoMedicamentoController::class, 'reativar'],
 ];

@@ -7,6 +7,7 @@ namespace App\Controller\Administracao;
 use App\BLL\MedicamentoBLL;
 use App\Exception\AcessoRecusadoException;
 use App\Exception\CamposInvalidosException;
+use App\Exception\MedicamentoRepetidoException;
 use App\Exception\ValidacaoException;
 use App\Util\Sessao;
 use App\Util\Vista;
@@ -27,6 +28,7 @@ final class RegistarMedicamentoController
         $valores = [];
         $aviso = '';
         $erros = [];
+        $idReativar = null; // medicamento igual que está desativado
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $valores = array_filter($_POST, 'is_string');
@@ -37,6 +39,11 @@ final class RegistarMedicamentoController
             } catch (CamposInvalidosException $e) {
                 $aviso = $e->getMessage();
                 $erros = $e->getErros();
+            } catch (MedicamentoRepetidoException $e) {
+                $aviso = $e->getMessage();
+                if (!$e->getExistente()->ativo) {
+                    $idReativar = $e->getExistente()->idMedicamento;
+                }
             } catch (ValidacaoException $e) {
                 $aviso = $e->getMessage();
             }
@@ -49,6 +56,7 @@ final class RegistarMedicamentoController
             'aviso'        => $aviso,
             'erros'        => $erros,
             'terapeuticas' => 0,
+            'idReativar'   => $idReativar,
         ]);
     }
 
@@ -99,6 +107,7 @@ final class RegistarMedicamentoController
             'aviso'        => $aviso,
             'erros'        => $erros,
             'terapeuticas' => $bll->contarTerapeuticas($medicamento),
+            'idReativar'   => null,
         ]);
     }
 
