@@ -40,6 +40,10 @@ final class FichaUtenteController
             $mensagem = 'Alterações guardadas.';
         } elseif ($feito === 'lar') {
             $mensagem = 'O utente mudou de lar.';
+        } elseif ($feito === 'desativado') {
+            $mensagem = 'Utente desativado.';
+        } elseif ($feito === 'reativado') {
+            $mensagem = 'Utente reativado.';
         }
 
         Vista::mostrar('administracao/ficha-utente-view', [

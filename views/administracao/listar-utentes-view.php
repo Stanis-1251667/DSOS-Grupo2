@@ -63,6 +63,9 @@ $pesquisou = ($filtros['pesquisa'] ?? '') !== '' || ($filtros['estado'] ?? '') !
                     <a href="index.php?p=utentes/ficha&amp;id=<?= $utente->idUtente ?>" class="botao botao-pequeno botao-secundario">Ver ficha</a>
                     <?php if ($podeGerir && $utente->ativo): ?>
                         <a href="index.php?p=utentes/editar&amp;id=<?= $utente->idUtente ?>" class="botao botao-pequeno botao-secundario">Editar</a>
+                        <a href="index.php?p=utentes/desativar&amp;id=<?= $utente->idUtente ?>" class="botao botao-pequeno botao-secundario">Desativar</a>
+                    <?php elseif ($podeGerir): ?>
+                        <a href="index.php?p=utentes/reativar&amp;id=<?= $utente->idUtente ?>" class="botao botao-pequeno">Reativar</a>
                     <?php endif; ?>
                 </td>
             </tr>
