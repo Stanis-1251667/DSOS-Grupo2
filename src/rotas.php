@@ -3,6 +3,7 @@
 // Ao criar um ecrã novo, junta aqui a rota (ex.: 'stock/ver' => [App\Controller\Stock\VerStockController::class, 'mostrar']).
 
 use App\Controller\Administracao\FichaUtenteController;
+use App\Controller\Administracao\HistoricoImportacoesController;
 use App\Controller\Administracao\ImportarCsvController;
 use App\Controller\Administracao\ListarMedicamentosController;
 use App\Controller\Administracao\ListarUtentesController;
@@ -23,4 +24,5 @@ return [
     'medicamentos/desativar' => [MudarEstadoMedicamentoController::class, 'desativar'],
     'medicamentos/reativar' => [MudarEstadoMedicamentoController::class, 'reativar'],
     'medicamentos/importar' => [ImportarCsvController::class, 'importar'],
+    'medicamentos/importacoes' => [HistoricoImportacoesController::class, 'mostrar'],
 ];

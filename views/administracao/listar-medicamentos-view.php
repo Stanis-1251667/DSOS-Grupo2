@@ -55,6 +55,7 @@ $estados = ['ativos' => 'Ativos', 'desativados' => 'Desativados', 'todos' => 'To
     <p>
         <a href="index.php?p=medicamentos/novo" class="botao">Novo medicamento</a>
         <a href="index.php?p=medicamentos/importar" class="botao botao-secundario">Importar CSV</a>
+        <a href="index.php?p=medicamentos/importacoes" class="botao botao-secundario">Histórico de importações</a>
     </p>
 <?php endif; ?>
 
