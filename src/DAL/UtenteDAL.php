@@ -106,6 +106,19 @@ final class UtenteDAL implements IUtenteDAL
         $this->executar('UPDATE utente SET id_lar = ? WHERE id_utente = ?', [$idLar, $idUtente]);
     }
 
+    public function mudarEstado(int $idUtente, bool $ativo): void
+    {
+        $this->executar('UPDATE utente SET ativo = ? WHERE id_utente = ?', [(int) $ativo, $idUtente]);
+    }
+
+    public function contarTerapeuticasAtivas(int $idUtente): int
+    {
+        return (int) $this->executar(
+            "SELECT COUNT(*) FROM terapeutica WHERE id_utente = ? AND estado = 'ATIVA'",
+            [$idUtente]
+        )->fetchColumn();
+    }
+
     public function listarLaresAtivos(): array
     {
         $lares = [];

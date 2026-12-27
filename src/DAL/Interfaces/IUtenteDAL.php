@@ -26,6 +26,11 @@ interface IUtenteDAL
 
     public function mudarLar(int $idUtente, int $idLar): void;
 
+    /** Desativa ou reativa um utente. */
+    public function mudarEstado(int $idUtente, bool $ativo): void;
+
+    public function contarTerapeuticasAtivas(int $idUtente): int;
+
     /** Lares ativos, no formato id => nome. */
     public function listarLaresAtivos(): array;
 }
