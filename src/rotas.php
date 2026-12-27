@@ -2,6 +2,7 @@
 // Páginas da aplicação: index.php?p=<rota>  ->  [Controlador, método]
 // Ao criar um ecrã novo, junta aqui a rota (ex.: 'stock/ver' => [App\Controller\Stock\VerStockController::class, 'mostrar']).
 
+use App\Controller\Administracao\ImportarCsvController;
 use App\Controller\Administracao\ListarMedicamentosController;
 use App\Controller\Administracao\ListarUtentesController;
 use App\Controller\Administracao\MudarEstadoMedicamentoController;
@@ -19,4 +20,5 @@ return [
     'medicamentos/editar' => [RegistarMedicamentoController::class, 'editar'],
     'medicamentos/desativar' => [MudarEstadoMedicamentoController::class, 'desativar'],
     'medicamentos/reativar' => [MudarEstadoMedicamentoController::class, 'reativar'],
+    'medicamentos/importar' => [ImportarCsvController::class, 'importar'],
 ];
