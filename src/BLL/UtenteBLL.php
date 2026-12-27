@@ -55,7 +55,22 @@ final class UtenteBLL
     /** Utentes ativos do lar do utilizador, ou de todos os lares no administrador geral. */
     public function listar(): array
     {
-        return $this->dal->listarAtivos($this->idLar);
+        return $this->dal->pesquisar('', true, $this->idLar);
+    }
+
+    /**
+     * Utentes que passam nos filtros do ecrã: pesquisa e estado. Se o estado não vier, são só os ativos.
+     * O lar é sempre o do utilizador, exceto no administrador geral, que vê todos.
+     */
+    public function pesquisar(array $filtros): array
+    {
+        $ativo = match ($this->texto($filtros, 'estado')) {
+            'todos' => null,
+            'desativados' => false,
+            default => true,
+        };
+
+        return $this->dal->pesquisar($this->texto($filtros, 'pesquisa'), $ativo, $this->idLar);
     }
 
     /** Devolve null se o utente não existir ou se for de outro lar. */

@@ -8,8 +8,11 @@ use App\Model\Utente;
 
 interface IUtenteDAL
 {
-    /** Utentes ativos de um lar, ou de todos os lares se $idLar for null. */
-    public function listarAtivos(?int $idLar): array;
+    /**
+     * Utentes com o texto no nome ou no número de utente. Um filtro a null não conta.
+     * $ativo: true para os ativos, false para os desativados.
+     */
+    public function pesquisar(string $texto, ?bool $ativo, ?int $idLar): array;
 
     public function procurarPorId(int $idUtente): ?Utente;
 

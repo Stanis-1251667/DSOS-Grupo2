@@ -19,19 +19,26 @@ final class UtenteDAL implements IUtenteDAL
                               FROM utente
                               JOIN lar ON lar.id_lar = utente.id_lar';
 
-    public function listarAtivos(?int $idLar): array
+    public function pesquisar(string $texto, ?bool $ativo, ?int $idLar): array
     {
-        if ($idLar === null) {
-            $comando = $this->executar(self::SELECT . ' WHERE utente.ativo = TRUE ORDER BY utente.nome', []);
-        } else {
-            $comando = $this->executar(
-                self::SELECT . ' WHERE utente.ativo = TRUE AND utente.id_lar = ? ORDER BY utente.nome',
-                [$idLar]
-            );
+        // No LIKE, % e _ têm um significado especial; com \ antes contam como texto normal.
+        $nome = '%' . addcslashes($texto, '%_\\') . '%';
+        // O número de utente está gravado sem espaços, mas pode ser escrito em grupos de 3.
+        $numero = str_replace(' ', '', $nome);
+        $sql = self::SELECT . ' WHERE (utente.nome LIKE ? OR utente.numero_utente LIKE ?)';
+        $valores = [$nome, $numero];
+
+        if ($ativo !== null) {
+            $sql .= ' AND utente.ativo = ?';
+            $valores[] = (int) $ativo;
+        }
+        if ($idLar !== null) {
+            $sql .= ' AND utente.id_lar = ?';
+            $valores[] = $idLar;
         }
 
         $utentes = [];
-        foreach ($comando->fetchAll() as $linha) {
+        foreach ($this->executar($sql . ' ORDER BY utente.nome', $valores)->fetchAll() as $linha) {
             $utentes[] = $this->criarUtente($linha);
         }
         return $utentes;
