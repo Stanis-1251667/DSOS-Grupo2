@@ -33,6 +33,12 @@ final class ImportacaoCsvBLL
         $this->dal = $dal ?? new ImportacaoDAL();
     }
 
+    /** Histórico das importações, comum a todos os lares, tal como os medicamentos. */
+    public function listar(): array
+    {
+        return $this->dal->listar();
+    }
+
     /**
      * Grava as linhas válidas e devolve o relatório.
      * Se o ficheiro não servir, lança ValidacaoException e nada é gravado.
