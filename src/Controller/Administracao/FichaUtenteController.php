@@ -38,13 +38,16 @@ final class FichaUtenteController
             $mensagem = 'Utente registado.';
         } elseif ($feito === 'editado') {
             $mensagem = 'Alterações guardadas.';
+        } elseif ($feito === 'lar') {
+            $mensagem = 'O utente mudou de lar.';
         }
 
         Vista::mostrar('administracao/ficha-utente-view', [
-            'titulo'    => $utente->nome,
-            'utente'    => $utente,
-            'podeGerir' => $bll->podeGerir(),
-            'mensagem'  => $mensagem,
+            'titulo'       => $utente->nome,
+            'utente'       => $utente,
+            'podeGerir'    => $bll->podeGerir(),
+            'podeMudarLar' => $bll->podeMudarLar(),
+            'mensagem'     => $mensagem,
         ]);
     }
 }
