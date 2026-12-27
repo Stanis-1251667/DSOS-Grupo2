@@ -10,7 +10,7 @@ use App\Util\Sessao;
 use App\Util\Vista;
 
 /**
- * Lista dos utentes do lar.
+ * Lista dos utentes do lar, com pesquisa e filtro por estado.
  */
 final class ListarUtentesController
 {
@@ -25,20 +25,12 @@ final class ListarUtentesController
             return;
         }
 
-        $mensagem = '';
-        $feito = $_GET['feito'] ?? '';
-        if ($feito === 'registado') {
-            $mensagem = 'Utente registado.';
-        } elseif ($feito === 'editado') {
-            $mensagem = 'Alterações guardadas.';
-        }
-
         Vista::mostrar('administracao/listar-utentes-view', [
             'titulo'     => 'Utentes',
-            'utentes'    => $bll->listar(),
+            'utentes'    => $bll->pesquisar($_GET),
+            'filtros'    => array_filter($_GET, 'is_string'),
             'mostrarLar' => $utilizador['perfil'] === 'ADMIN_GERAL',
             'podeGerir'  => $bll->podeGerir(),
-            'mensagem'   => $mensagem,
         ]);
     }
 }

@@ -83,7 +83,7 @@ $estados = ['ativos' => 'Ativos', 'desativados' => 'Desativados', 'todos' => 'To
                 <?php if ($medicamento->ativo): ?>
                     <td><span class="estado estado-administrada">&#10003; Ativo</span></td>
                 <?php else: ?>
-                    <td><span class="estado estado-pendente">Desativado</span></td>
+                    <td><span class="estado estado-pendente">&#8211; Desativado</span></td>
                 <?php endif; ?>
                 <?php if ($podeGerir): ?>
                     <td>
