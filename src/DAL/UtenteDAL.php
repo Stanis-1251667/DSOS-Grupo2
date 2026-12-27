@@ -101,6 +101,11 @@ final class UtenteDAL implements IUtenteDAL
         );
     }
 
+    public function mudarLar(int $idUtente, int $idLar): void
+    {
+        $this->executar('UPDATE utente SET id_lar = ? WHERE id_utente = ?', [$idLar, $idUtente]);
+    }
+
     public function listarLaresAtivos(): array
     {
         $lares = [];
