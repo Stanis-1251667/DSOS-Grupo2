@@ -19,6 +19,7 @@ final class Utente
     public ?string $contactoTelefone = null;
     public ?string $observacoes = null;
     public string $dataEntrada;
+    public bool $ativo = true;
     public string $nomeLar = '';
 
     public function idade(): int

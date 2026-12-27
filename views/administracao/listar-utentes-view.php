@@ -8,7 +8,9 @@ use App\Util\Vista; ?>
     <div class="mensagem mensagem-ok">&#10003; <?= Vista::e($mensagem) ?></div>
 <?php endif; ?>
 
-<p><a href="index.php?p=utentes/novo" class="botao">Novo utente</a></p>
+<?php if ($podeGerir): ?>
+    <p><a href="index.php?p=utentes/novo" class="botao">Novo utente</a></p>
+<?php endif; ?>
 
 <?php if (count($utentes) === 0): ?>
     <p>Ainda não há utentes registados.</p>
@@ -21,7 +23,7 @@ use App\Util\Vista; ?>
             <th>Quarto</th>
             <th>Idade</th>
             <th>Data de entrada</th>
-            <th></th>
+            <?php if ($podeGerir): ?><th></th><?php endif; ?>
         </tr>
         <?php foreach ($utentes as $utente): ?>
             <tr>
@@ -31,7 +33,9 @@ use App\Util\Vista; ?>
                 <td><?= Vista::e($utente->quarto ?? '–') ?></td>
                 <td><?= $utente->idade() ?></td>
                 <td><?= Vista::e(date('d/m/Y', strtotime($utente->dataEntrada))) ?></td>
-                <td><a href="index.php?p=utentes/editar&amp;id=<?= $utente->idUtente ?>" class="botao botao-pequeno botao-secundario">Editar</a></td>
+                <?php if ($podeGerir): ?>
+                    <td><a href="index.php?p=utentes/editar&amp;id=<?= $utente->idUtente ?>" class="botao botao-pequeno botao-secundario">Editar</a></td>
+                <?php endif; ?>
             </tr>
         <?php endforeach; ?>
     </table>

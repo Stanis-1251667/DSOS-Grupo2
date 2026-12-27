@@ -13,7 +13,7 @@ use App\Model\Utente;
 
 /**
  * Regras dos utentes. O administrador do lar só mexe nos utentes do seu lar;
- * o administrador geral mexe nos de todos os lares.
+ * o administrador geral mexe nos de todos os lares. O técnico só consulta os do seu lar.
  */
 final class UtenteBLL
 {
@@ -22,21 +22,37 @@ final class UtenteBLL
 
     private IUtenteDAL $dal;
     private bool $adminGeral;
-    private ?int $idLar; // lar do administrador; null no administrador geral
+    private bool $podeGerir; // falso no técnico, que só consulta
+    private ?int $idLar; // lar do utilizador; null no administrador geral
 
     /** @param array|null $utilizador o utilizador da sessão */
     public function __construct(?array $utilizador, ?IUtenteDAL $dal = null)
     {
         $perfil = $utilizador['perfil'] ?? '';
-        if ($perfil !== 'ADMIN_GERAL' && $perfil !== 'ADMIN_LAR') {
-            throw new AcessoRecusadoException('Não tem permissão para gerir utentes.');
+        if ($perfil !== 'ADMIN_GERAL' && $perfil !== 'ADMIN_LAR' && $perfil !== 'TECNICO') {
+            throw new AcessoRecusadoException('Não tem permissão para consultar utentes.');
         }
 
         $this->adminGeral = $perfil === 'ADMIN_GERAL';
+        $this->podeGerir = $perfil !== 'TECNICO';
         $this->idLar = $this->adminGeral ? null : (int) $utilizador['id_lar'];
         $this->dal = $dal ?? new UtenteDAL();
     }
 
+    public function podeGerir(): bool
+    {
+        return $this->podeGerir;
+    }
+
+    /** Lança AcessoRecusadoException se o utilizador só puder consultar. */
+    public function exigirGestao(): void
+    {
+        if (!$this->podeGerir) {
+            throw new AcessoRecusadoException('Não tem permissão para gerir utentes.');
+        }
+    }
+
+    /** Utentes ativos do lar do utilizador, ou de todos os lares no administrador geral. */
     public function listar(): array
     {
         return $this->dal->listarAtivos($this->idLar);
@@ -64,6 +80,7 @@ final class UtenteBLL
     /** Regista um utente com os dados do formulário e devolve o id. */
     public function registar(array $dados): int
     {
+        $this->exigirGestao();
         $utente = new Utente();
         $erros = [];
 
@@ -83,6 +100,7 @@ final class UtenteBLL
     /** O utente fica sempre no lar que já tem, mesmo que o formulário traga outro. */
     public function editar(Utente $utente, array $dados): void
     {
+        $this->exigirGestao();
         $this->preencherEValidar($utente, $dados, []);
         $this->gravar($utente);
     }
@@ -90,7 +108,7 @@ final class UtenteBLL
     /** Passa os dados do formulário para o utente. Se algum campo estiver errado, lança CamposInvalidosException. */
     private function preencherEValidar(Utente $utente, array $dados, array $erros): void
     {
-        $utente->nome = $this->texto($dados, 'nome');
+        $utente->nome = $this->arrumarNome($this->texto($dados, 'nome'));
         $utente->dataNascimento = $this->texto($dados, 'data_nascimento');
         $utente->numeroUtente = str_replace(' ', '', $this->texto($dados, 'numero_utente'));
         $utente->dataEntrada = $this->texto($dados, 'data_entrada');
@@ -109,6 +127,7 @@ final class UtenteBLL
             $erros['quarto'] = 'O quarto tem até 10 letras ou números.';
         }
         if ($utente->contactoNome !== null) {
+            $utente->contactoNome = $this->arrumarNome($utente->contactoNome);
             $erros['contacto_nome'] = $this->validarNome($utente->contactoNome);
         }
         if ($utente->contactoTelefone !== null) {
@@ -197,10 +216,16 @@ final class UtenteBLL
         if ($outro->idLar !== $utente->idLar) {
             return 'Este número de utente já está registado.';
         }
-        if ($outro->quarto === null) {
-            return "Já pertence a $outro->nome.";
+
+        $detalhes = [];
+        if ($outro->quarto !== null) {
+            $detalhes[] = "quarto $outro->quarto";
         }
-        return "Já pertence a $outro->nome (quarto $outro->quarto).";
+        if (!$outro->ativo) {
+            $detalhes[] = 'desativado';
+        }
+        $parenteses = count($detalhes) > 0 ? ' (' . implode(', ', $detalhes) . ')' : '';
+        return "Já pertence a $outro->nome$parenteses.";
     }
 
     /**
@@ -233,7 +258,13 @@ final class UtenteBLL
         return checkdate((int) $mes, (int) $dia, (int) $ano);
     }
 
-    /** Valor de um campo do formulário, sem espaços a mais; '' se não vier. */
+    /** Tira os espaços repetidos e troca o apóstrofo curvo dos telemóveis pelo normal. */
+    private function arrumarNome(string $nome): string
+    {
+        return preg_replace('/ +/', ' ', str_replace('’', "'", $nome));
+    }
+
+    /** Valor de um campo do formulário, sem espaços nas pontas; '' se não vier. */
     private function texto(array $dados, string $campo): string
     {
         $valor = $dados[$campo] ?? '';

@@ -102,7 +102,9 @@ final class RegistarUtenteController
     private function criarBLL(): ?UtenteBLL
     {
         try {
-            return new UtenteBLL(Sessao::utilizador());
+            $bll = new UtenteBLL(Sessao::utilizador());
+            $bll->exigirGestao();
+            return $bll;
         } catch (AcessoRecusadoException $e) {
             http_response_code(403);
             echo Vista::e($e->getMessage());

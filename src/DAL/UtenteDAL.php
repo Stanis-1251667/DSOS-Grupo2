@@ -117,6 +117,7 @@ final class UtenteDAL implements IUtenteDAL
         $utente->contactoTelefone = $linha['contacto_emergencia_telefone'];
         $utente->observacoes = $linha['observacoes'];
         $utente->dataEntrada = $linha['data_entrada'];
+        $utente->ativo = (bool) $linha['ativo'];
         $utente->nomeLar = $linha['nome_lar'];
 
         return $utente;

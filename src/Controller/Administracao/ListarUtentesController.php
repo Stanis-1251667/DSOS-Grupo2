@@ -37,6 +37,7 @@ final class ListarUtentesController
             'titulo'     => 'Utentes',
             'utentes'    => $bll->listar(),
             'mostrarLar' => $utilizador['perfil'] === 'ADMIN_GERAL',
+            'podeGerir'  => $bll->podeGerir(),
             'mensagem'   => $mensagem,
         ]);
     }
