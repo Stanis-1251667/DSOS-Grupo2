@@ -33,6 +33,10 @@ return [
             'tomas/sos' => 'Registar SOS',
             'terapeuticas' => 'Utentes e terapêuticas',
         ],
+        'Consulta' => [
+            'utentes' => 'Utentes',
+            'medicamentos' => 'Medicamentos',
+        ],
         'Stocks' => [
             'stock/utente' => 'Stock do utente',
             'stock/lar' => 'Stock do lar',

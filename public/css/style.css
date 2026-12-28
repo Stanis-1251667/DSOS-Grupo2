@@ -93,4 +93,5 @@ tr.escolhida td { background-color: var(--cor-ativo); }
     nav { width: 180px; }
     nav a, nav .titulo-menu { padding-left: 16px; padding-right: 12px; }
     main { margin-left: 180px; padding: 20px; }
+    .cartao { overflow-x: auto; }
 }

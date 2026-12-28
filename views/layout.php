@@ -7,6 +7,15 @@ $utilizador = Sessao::utilizador();
 $rotaAtual = $_GET['p'] ?? 'inicio';
 $menus = require __DIR__ . '/menu.php';
 $menu = $menus[$utilizador['perfil'] ?? ''] ?? [];
+$opcaoAtual = '';
+foreach ($menu as $paginas) {
+    foreach ($paginas as $rota => $texto) {
+        $pertence = $rotaAtual === $rota || str_starts_with($rotaAtual, $rota . '/');
+        if ($pertence && strlen($rota) > strlen($opcaoAtual)) {
+            $opcaoAtual = $rota;
+        }
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="pt">
@@ -37,7 +46,7 @@ $menu = $menus[$utilizador['perfil'] ?? ''] ?? [];
             <?php foreach ($menu as $grupo => $paginas): ?>
                 <div class="titulo-menu"><?= Vista::e($grupo) ?></div>
                 <?php foreach ($paginas as $rota => $texto): ?>
-                    <a href="index.php?p=<?= Vista::e($rota) ?>" class="<?= $rota === $rotaAtual ? 'atual' : '' ?>"><?= Vista::e($texto) ?></a>
+                    <a href="index.php?p=<?= Vista::e($rota) ?>" class="<?= $rota === $opcaoAtual ? 'atual' : '' ?>"><?= Vista::e($texto) ?></a>
                 <?php endforeach; ?>
             <?php endforeach; ?>
         </nav>
