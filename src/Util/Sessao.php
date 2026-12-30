@@ -45,6 +45,19 @@ final class Sessao
     {
         session_regenerate_id(true);
         $_SESSION['utilizador'] = $utilizador;
+        $_SESSION['token'] = bin2hex(random_bytes(32));
+    }
+
+    /** Código secreto desta sessão, que vai em todos os formulários POST (CSRF, RNF06). */
+    public static function token(): string
+    {
+        return $_SESSION['token'] ?? '';
+    }
+
+    /** Diz se o formulário veio mesmo de uma página nossa, e não de outro site. */
+    public static function tokenValido(mixed $token): bool
+    {
+        return is_string($token) && self::token() !== '' && hash_equals(self::token(), $token);
     }
 
     public static function sair(): void
