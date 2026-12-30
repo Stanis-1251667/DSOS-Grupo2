@@ -76,6 +76,9 @@ $totalAtivos = count(array_filter($lares, fn($lar) => $lar->ativo));
                     <?php endif; ?>
                     <td>
                         <a href="index.php?p=lares/editar&amp;id=<?= $lar->idLar ?>" class="botao botao-pequeno botao-secundario">Editar</a>
+                        <?php if ($lar->ativo && $lar->administrador === null): ?>
+                            <a href="index.php?p=contas/nova&amp;lar=<?= $lar->idLar ?>&amp;perfil=ADMIN_LAR" class="botao botao-pequeno">Criar administrador</a>
+                        <?php endif; ?>
                         <?php if ($lar->ativo): ?>
                             <a href="index.php?p=lares/desativar&amp;id=<?= $lar->idLar ?>" class="botao botao-pequeno botao-secundario">Desativar</a>
                         <?php else: ?>
