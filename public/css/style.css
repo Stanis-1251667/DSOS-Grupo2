@@ -95,7 +95,6 @@ tr.escolhida td { background-color: var(--cor-ativo); }
 /* Estatísticas: quadros lado a lado */
 .quadros { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
 .quadros .cartao { margin-bottom: 0; }
-.quadro-largo { grid-column: 1 / -1; }
 .quadros h3 { margin: 0; }
 .quadros .texto-2 { margin: 4px 0 12px; }
 .grafico { width: 40%; }

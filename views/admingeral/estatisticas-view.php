@@ -46,7 +46,7 @@ $largura = fn(int $valor, array $totais) => max($totais) === 0 ? 0 : round(100 *
 
 <?php if ($estatisticas !== null): ?>
     <div class="quadros">
-        <div class="cartao quadro-largo">
+        <div class="cartao">
             <h3>Utentes ativos por lar</h3>
             <p class="texto-2">Número atual, não depende das datas.</p>
             <?php if ($estatisticas->utentesPorLar === []): ?>
@@ -60,6 +60,31 @@ $largura = fn(int $valor, array $totais) => max($totais) === 0 ? 0 : round(100 *
                             <td><?= Vista::e($lar->nome) ?><?= $lar->ativo ? '' : ' <span class="texto-2">(desativado)</span>' ?></td>
                             <td class="grafico"><div class="barra" style="width: <?= $largura($lar->totalUtentes, $totais) ?>%"></div></td>
                             <td class="coluna-numero"><?= $numero($lar->totalUtentes) ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                </table>
+            <?php endif; ?>
+        </div>
+
+        <div class="cartao">
+            <h3>Tomas não administradas por lar</h3>
+            <p class="texto-2">Das tomas com horário já registadas. Não conta as SOS.</p>
+            <?php if ($estatisticas->tomasPorLar === []): ?>
+                <p>Ainda não há lares.</p>
+            <?php else: ?>
+                <table>
+                    <tr>
+                        <th>Lar</th>
+                        <th class="coluna-numero">Registadas</th>
+                        <th class="coluna-numero">Não administradas</th>
+                        <th class="coluna-numero">%</th>
+                    </tr>
+                    <?php foreach ($estatisticas->tomasPorLar as $tomas): ?>
+                        <tr>
+                            <td><?= Vista::e($tomas->nomeLar) ?><?= $tomas->larAtivo ? '' : ' <span class="texto-2">(desativado)</span>' ?></td>
+                            <td class="coluna-numero"><?= $numero($tomas->registadas) ?></td>
+                            <td class="coluna-numero"><?= $numero($tomas->naoAdministradas) ?></td>
+                            <td class="coluna-numero"><?= $tomas->percentagem() === null ? '–' : number_format($tomas->percentagem(), 1, ',', '') . '%' ?></td>
                         </tr>
                     <?php endforeach; ?>
                 </table>

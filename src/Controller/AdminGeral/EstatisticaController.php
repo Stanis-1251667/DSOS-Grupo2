@@ -9,7 +9,7 @@ use App\Exception\ValidacaoException;
 use App\Util\Vista;
 
 /**
- * Estatísticas de todos os lares: utentes, medicamentos mais usados e tomas SOS.
+ * Estatísticas de todos os lares: utentes, tomas não administradas, tomas SOS e medicamentos mais usados.
  */
 final class EstatisticaController
 {

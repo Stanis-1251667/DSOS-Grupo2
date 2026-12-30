@@ -7,6 +7,7 @@ namespace App\DAL;
 use App\DAL\Interfaces\IEstatisticaDAL;
 use App\Exception\DataAccessException;
 use App\Model\Contagem;
+use App\Model\TomasLar;
 use PDOException;
 
 /**
@@ -50,6 +51,36 @@ final class EstatisticaDAL implements IEstatisticaDAL
         );
     }
 
+    public function tomasPorLar(string $de, string $ate, ?int $idLar): array
+    {
+        // Os filtros das tomas ficam no LEFT JOIN, e não no WHERE, para não perder os lares sem tomas.
+        $sql = "SELECT lar.nome, lar.ativo,
+                       COUNT(toma.id_toma) AS registadas,
+                       COUNT(CASE WHEN toma.estado = 'NAO_ADMINISTRADA' THEN 1 END) AS nao_administradas
+                  FROM lar
+                  LEFT JOIN utente ON utente.id_lar = lar.id_lar
+                  LEFT JOIN terapeutica ON terapeutica.id_utente = utente.id_utente
+                  LEFT JOIN toma ON toma.id_terapeutica = terapeutica.id_terapeutica
+                                AND toma.sos = FALSE AND toma.data_hora_prevista BETWEEN ? AND ?";
+        $valores = ["$de 00:00:00", "$ate 23:59:59"];
+        if ($idLar !== null) {
+            $sql .= ' WHERE lar.id_lar = ?';
+            $valores[] = $idLar;
+        }
+        $sql .= ' GROUP BY lar.id_lar, lar.nome, lar.ativo ORDER BY nao_administradas DESC, lar.nome';
+
+        $lares = [];
+        foreach ($this->executar($sql, $valores) as $linha) {
+            $tomas = new TomasLar();
+            $tomas->nomeLar = $linha['nome'];
+            $tomas->larAtivo = (bool) $linha['ativo'];
+            $tomas->registadas = $linha['registadas'];
+            $tomas->naoAdministradas = $linha['nao_administradas'];
+            $lares[] = $tomas;
+        }
+        return $lares;
+    }
+
     /**
      * Junta os filtros ao SELECT, agrupa e devolve as linhas com o total maior.
      *
@@ -65,16 +96,8 @@ final class EstatisticaDAL implements IEstatisticaDAL
         }
         $sql .= " GROUP BY $agrupar ORDER BY total DESC, nome LIMIT $maximo";
 
-        try {
-            $comando = ConexaoBD::get()->prepare($sql);
-            $comando->execute($valores);
-            $linhas = $comando->fetchAll();
-        } catch (PDOException $e) {
-            throw new DataAccessException('Erro ao calcular as estatísticas.', $e->errorInfo[1] ?? 0, $e);
-        }
-
         $contagens = [];
-        foreach ($linhas as $linha) {
+        foreach ($this->executar($sql, $valores) as $linha) {
             $contagem = new Contagem();
             $contagem->nome = $linha['nome'];
             $contagem->detalhe = $linha['detalhe'];
@@ -82,5 +105,17 @@ final class EstatisticaDAL implements IEstatisticaDAL
             $contagens[] = $contagem;
         }
         return $contagens;
+    }
+
+    /** Corre o SQL com prepared statements e devolve as linhas. */
+    private function executar(string $sql, array $valores): array
+    {
+        try {
+            $comando = ConexaoBD::get()->prepare($sql);
+            $comando->execute($valores);
+            return $comando->fetchAll();
+        } catch (PDOException $e) {
+            throw new DataAccessException('Erro ao calcular as estatísticas.', $e->errorInfo[1] ?? 0, $e);
+        }
     }
 }

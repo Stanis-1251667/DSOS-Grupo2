@@ -15,6 +15,8 @@ final class Estatisticas
 
     /** @var Lar[] do que tem mais utentes ativos para o que tem menos */
     public array $utentesPorLar = [];
+    /** @var TomasLar[] do que tem mais tomas não administradas para o que tem menos */
+    public array $tomasPorLar = [];
     /** @var Contagem[] */
     public array $medicamentosMaisUsados = [];
     /** @var Contagem[] */
