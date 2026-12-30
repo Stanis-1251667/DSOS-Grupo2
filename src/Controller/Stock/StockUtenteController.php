@@ -10,9 +10,6 @@ use App\Exception\ValidacaoException;
 use App\Util\Sessao;
 use App\Util\Vista;
 
-/**
- * Stock e últimos movimentos de um utente, e registo de entradas.
- */
 final class StockUtenteController
 {
     public function mostrar(): void
@@ -76,7 +73,6 @@ final class StockUtenteController
         }
     }
 
-    /** Devolve null, e mostra o erro 403, se o utilizador não puder gerir stocks. */
     private function criarBll(): ?StockBLL
     {
         try {
@@ -88,7 +84,6 @@ final class StockUtenteController
         }
     }
 
-    /** @param array $dados o que foi escrito no formulário, para não se perder quando há um erro */
     private function mostrarPagina(StockBLL $bll, int $idUtente, string $erro = '', array $dados = []): void
     {
         $utentes = $bll->listarUtentes();

@@ -12,9 +12,6 @@ use App\Model\StockLar;
 use PDOException;
 use PDOStatement;
 
-/**
- * Lê e grava os stocks na base de dados.
- */
 final class StockDAL implements IStockDAL
 {
     private const NOME_COM_MARCA = "CONCAT(medicamento.nome, ' (', medicamento.marca, ')')";
@@ -121,7 +118,6 @@ final class StockDAL implements IStockDAL
         $pdo = ConexaoBD::get();
         $pdo->beginTransaction();
         try {
-            // O movimento vai primeiro, porque a diferença precisa da quantidade antiga.
             $this->executar(
                 "INSERT INTO movimento_stock (id_stock, id_utilizador, tipo, quantidade, preco_unitario, motivo)
                  SELECT id_stock, ?, 'ACERTO', ? - quantidade, preco_unitario, ?
@@ -129,7 +125,13 @@ final class StockDAL implements IStockDAL
                   WHERE id_stock = ?",
                 [$idUtilizador, $quantidadeContada, $motivo, $idStock]
             );
-            $this->executar('UPDATE stock SET quantidade = ? WHERE id_stock = ?', [$quantidadeContada, $idStock]);
+            $this->executar(
+                'UPDATE stock
+                    SET quantidade = ?,
+                        data_encomenda = CASE WHEN ? > quantidade_minima THEN NULL ELSE data_encomenda END
+                  WHERE id_stock = ?',
+                [$quantidadeContada, $quantidadeContada, $idStock]
+            );
             $pdo->commit();
         } catch (DataAccessException $e) {
             $pdo->rollBack();
@@ -139,12 +141,17 @@ final class StockDAL implements IStockDAL
 
     public function definirMinimo(int $idStock, float $minimo): void
     {
-        $this->executar('UPDATE stock SET quantidade_minima = ? WHERE id_stock = ?', [$minimo, $idStock]);
+        $this->executar(
+            'UPDATE stock
+                SET quantidade_minima = ?,
+                    data_encomenda = CASE WHEN quantidade > ? THEN NULL ELSE data_encomenda END
+              WHERE id_stock = ?',
+            [$minimo, $minimo, $idStock]
+        );
     }
 
     public function listarStockDoLar(int $idLar, string $texto): array
     {
-        // No LIKE, % e _ têm um significado especial; com \ antes contam como texto normal.
         $procurar = '%' . addcslashes($texto, '%_\\') . '%';
         $comando = $this->executar(
             'SELECT medicamento.id_medicamento, ' . self::NOME_COM_MARCA . ' AS nome_medicamento, medicamento.dose,
@@ -196,7 +203,37 @@ final class StockDAL implements IStockDAL
         return $stocks;
     }
 
-    /** Passa uma linha da tabela para um objeto MovimentoStock. */
+    public function listarAEncomendar(int $idLar): array
+    {
+        $comando = $this->executar(
+            "SELECT stock.*, " . self::NOME_COM_MARCA . " AS nome_medicamento, medicamento.dose,
+                    utente.nome AS nome_utente,
+                    EXISTS (SELECT 1 FROM terapeutica
+                             WHERE terapeutica.id_utente = stock.id_utente
+                               AND terapeutica.id_medicamento = stock.id_medicamento
+                               AND terapeutica.tipo = 'SOS' AND terapeutica.estado = 'ATIVA') AS sos
+               FROM stock
+               JOIN utente ON utente.id_utente = stock.id_utente
+               JOIN medicamento ON medicamento.id_medicamento = stock.id_medicamento
+              WHERE utente.id_lar = ? AND utente.ativo = TRUE
+                AND stock.quantidade <= stock.quantidade_minima
+              ORDER BY stock.data_encomenda IS NOT NULL, medicamento.nome, medicamento.dose, utente.nome",
+            [$idLar]
+        );
+
+        $stocks = [];
+        foreach ($comando->fetchAll() as $linha) {
+            $stocks[] = $this->criarStock($linha);
+        }
+        return $stocks;
+    }
+
+    public function mudarEncomenda(int $idStock, bool $encomendado): void
+    {
+        $data = $encomendado ? date('Y-m-d H:i:s') : null;
+        $this->executar('UPDATE stock SET data_encomenda = ? WHERE id_stock = ?', [$data, $idStock]);
+    }
+
     private function criarMovimento(array $linha): MovimentoStock
     {
         $movimento = new MovimentoStock();
@@ -218,7 +255,6 @@ final class StockDAL implements IStockDAL
         return $movimento;
     }
 
-    /** Passa uma linha da tabela para um objeto Stock. */
     private function criarStock(array $linha): Stock
     {
         $stock = new Stock();
@@ -231,6 +267,7 @@ final class StockDAL implements IStockDAL
         $stock->quantidade = (float) $linha['quantidade'];
         $stock->quantidadeMinima = (float) $linha['quantidade_minima'];
         $stock->dataEncomenda = $linha['data_encomenda'];
+        $stock->sos = (bool) ($linha['sos'] ?? false);
         if ($linha['preco_unitario'] !== null) {
             $stock->precoUnitario = (float) $linha['preco_unitario'];
         }
@@ -238,7 +275,6 @@ final class StockDAL implements IStockDAL
         return $stock;
     }
 
-    /** Corre o SQL com prepared statements. */
     private function executar(string $sql, array $valores): PDOStatement
     {
         try {

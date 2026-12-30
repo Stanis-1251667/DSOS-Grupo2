@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace App\Model;
 
-/**
- * Entrada, saída ou acerto de um stock.
- */
 final class MovimentoStock
 {
     public ?int $idMovimento = null;
