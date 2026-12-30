@@ -30,7 +30,7 @@ Não é preciso o Composer: o `.env` é lido por `src/Util/Env.php` e as classes
 2. Em **Ports**, confirma o Apache na porta 8888 e o MySQL na 8889.
 3. Carrega em **Start** e abre http://localhost:8888.
 
-A página inicial diz se a ligação à base de dados funciona.
+Aparece o login. As contas de teste estão no início do `BD/99_dados_teste.sql`. A conta `admin` tem de escolher uma palavra-passe nova no primeiro login. Se a base de dados não estiver a funcionar, a mensagem aparece ao tentar entrar.
 
 ## Configurar a base de dados (`.env`)
 O `.env` tem as credenciais e **não** vai para o Git.
@@ -77,7 +77,7 @@ Estão na pasta `BD`, numerados pela ordem em que se correm (`NN_descricao.sql`)
 | `src/DAL` | Acesso a dados: a ligação (`ConexaoBD`) e as classes `...DAL` que falam com a base de dados |
 | `src/DAL/Interfaces` | Interfaces da DAL (`I...DAL`) |
 | `src/BLL` | Regras de negócio e validações (classes `...BLL` e `Permissoes`) |
-| `src/Exception` | Exceções da aplicação (`ValidacaoException`, `DataAccessException`) |
+| `src/Exception` | Exceções da aplicação (`ValidacaoException`, `CamposInvalidosException`, `AcessoRecusadoException`, `DataAccessException`) |
 | `src/Controller` | Controladores comuns (`InicioController`, login) |
 | `src/Controller/<Área>` | Controladores de cada área: `AdminGeral`, `Administracao`, `Terapeuticas`, `Stock` |
 | `src/Util` | Classes de apoio (`Env`, `Sessao`, `Vista`) |
@@ -114,7 +114,8 @@ Seguir sempre estas regras nas classes e nos ficheiros novos:
 - Os controladores só falam com a BLL, e a BLL só fala com a base de dados através das interfaces da DAL.
 - SQL sempre com *prepared statements* (`prepare` + `execute`), nunca a juntar valores à query.
 - Nos ecrãs, qualquer valor mostrado passa por `Vista::e(...)`.
-- Para criar uma página nova: controlador + ecrã + linha em `src/rotas.php`.
+- Para criar uma página nova: controlador + ecrã + linha em `src/rotas.php`. Os perfis que a abrem estão em `src/BLL/Permissoes.php`.
+- Um formulário que altera dados usa `method="post"`, escrito assim. O token CSRF é posto e verificado sozinho.
 
 ## Regras de Git
 - Antes de começar: `git checkout main` e `git pull`.

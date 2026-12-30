@@ -7,6 +7,9 @@ $utilizador = Sessao::utilizador();
 $rotaAtual = $_GET['p'] ?? 'inicio';
 $menus = require __DIR__ . '/menu.php';
 $menu = $menus[$utilizador['perfil'] ?? ''] ?? [];
+if (Sessao::temDeMudarPassword()) {
+    $menu = []; // ainda não pode abrir nenhuma página
+}
 $opcaoAtual = '';
 foreach ($menu as $paginas) {
     foreach ($paginas as $rota => $texto) {
