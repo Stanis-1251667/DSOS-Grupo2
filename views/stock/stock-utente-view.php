@@ -76,17 +76,17 @@ $textosTipo = ['ENTRADA' => 'Entrada', 'SAIDA' => 'Saída', 'ACERTO' => 'Acerto'
                     <select id="medicamento" name="medicamento" required>
                         <option value="">Escolha o medicamento</option>
                         <?php foreach ($medicamentos as $id => $nome): ?>
-                            <option value="<?= $id ?>" <?= (string) $id === ($dados['medicamento'] ?? '') ? 'selected' : '' ?>><?= Vista::e($nome) ?></option>
+                            <option value="<?= $id ?>" <?= (string) $id === ($valores['medicamento'] ?? '') ? 'selected' : '' ?>><?= Vista::e($nome) ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
                 <div>
                     <label for="quantidade">Quantidade</label>
-                    <input id="quantidade" name="quantidade" type="number" min="0.01" max="99999" step="0.01" required value="<?= Vista::e($dados['quantidade'] ?? '') ?>">
+                    <input id="quantidade" name="quantidade" type="number" min="0.01" max="99999" step="0.01" required value="<?= Vista::e($valores['quantidade'] ?? '') ?>">
                 </div>
                 <div>
                     <label for="preco">Preço unitário (€)</label>
-                    <input id="preco" name="preco" type="number" min="0" max="99999" step="0.0001" required value="<?= Vista::e($dados['preco'] ?? '') ?>">
+                    <input id="preco" name="preco" type="number" min="0" max="99999" step="0.0001" required value="<?= Vista::e($valores['preco'] ?? '') ?>">
                 </div>
                 <div>
                     <label>&nbsp;</label>
@@ -107,17 +107,17 @@ $textosTipo = ['ENTRADA' => 'Entrada', 'SAIDA' => 'Saída', 'ACERTO' => 'Acerto'
                         <select id="stock" name="stock" required>
                             <option value="">Escolha o medicamento</option>
                             <?php foreach ($stocks as $stock): ?>
-                                <option value="<?= $stock->idStock ?>" <?= (string) $stock->idStock === ($dados['stock'] ?? '') ? 'selected' : '' ?>><?= Vista::e($stock->nomeMedicamento . ' ' . $stock->dose) ?></option>
+                                <option value="<?= $stock->idStock ?>" <?= (string) $stock->idStock === ($valores['stock'] ?? '') ? 'selected' : '' ?>><?= Vista::e($stock->nomeMedicamento . ' ' . $stock->dose) ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
                     <div>
                         <label for="contada">Quantidade contada</label>
-                        <input id="contada" name="contada" type="number" min="0" max="99999" step="0.01" required value="<?= Vista::e($dados['contada'] ?? '') ?>">
+                        <input id="contada" name="contada" type="number" min="0" max="99999" step="0.01" required value="<?= Vista::e($valores['contada'] ?? '') ?>">
                     </div>
                     <div>
                         <label for="motivo">Motivo</label>
-                        <input id="motivo" name="motivo" type="text" maxlength="200" required value="<?= Vista::e($dados['motivo'] ?? '') ?>">
+                        <input id="motivo" name="motivo" type="text" maxlength="200" required value="<?= Vista::e($valores['motivo'] ?? '') ?>">
                     </div>
                     <div>
                         <label>&nbsp;</label>

@@ -122,7 +122,7 @@ final class StockUtenteController
             'stocks'       => $stocks,
             'movimentos'   => $movimentos,
             'medicamentos' => $medicamentos,
-            'dados'        => $dados,
+            'valores'      => $dados,
             'mensagem'     => $mensagem,
             'erro'         => $erro,
         ]);
