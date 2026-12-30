@@ -1,4 +1,4 @@
-// Formulário das terapêuticas: dados do medicamento, horas e dias da semana.
+// Formulário das terapêuticas: dados do medicamento, tipo, horas e dias da semana.
 const medicamento = document.getElementById('id_medicamento');
 const horas = document.getElementById('horas');
 const juntarHora = document.getElementById('juntar-hora');
@@ -14,6 +14,22 @@ function mostrarMedicamento() {
 
 medicamento.addEventListener('change', mostrarMedicamento);
 mostrarMedicamento();
+
+// Uma terapêutica fixa pede os horários; uma SOS pede os limites. O campo escondido fica desligado,
+// para o browser não travar o envio por causa dele.
+const horarios = document.getElementById('horarios');
+const limitesSos = document.getElementById('limites-sos');
+const tipos = [...document.querySelectorAll('input[name="tipo"]')];
+
+function mostrarTipo() {
+  const sos = tipos.find((tipo) => tipo.checked)?.value === 'SOS';
+  horarios.hidden = sos;
+  limitesSos.hidden = !sos;
+  limitesSos.querySelectorAll('input').forEach((campo) => { campo.disabled = !sos; });
+}
+
+tipos.forEach((tipo) => tipo.addEventListener('change', mostrarTipo));
+mostrarTipo();
 
 juntarHora.addEventListener('click', () => {
   const nova = horas.querySelector('.hora').cloneNode(true);

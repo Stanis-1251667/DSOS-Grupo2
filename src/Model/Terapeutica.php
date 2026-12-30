@@ -19,7 +19,9 @@ final class Terapeutica
     public TipoTerapeutica $tipo;
     public string $dataInicio;       // AAAA-MM-DD
     public ?string $dataFim = null;  // null se for contínua
+    public ?int $maxTomasDia = null;       // só em SOS
+    public ?int $intervaloMinHoras = null; // só em SOS
     public ?string $observacoes = null;
-    /** @var HorarioToma[] */
+    /** @var HorarioToma[] vazio numa SOS */
     public array $horarios = [];
 }
