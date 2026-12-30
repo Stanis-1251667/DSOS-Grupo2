@@ -30,7 +30,7 @@ Não é preciso o Composer: o `.env` é lido por `src/Util/Env.php` e as classes
 2. Em **Ports**, confirma o Apache na porta 8888 e o MySQL na 8889.
 3. Carrega em **Start** e abre http://localhost:8888.
 
-A página inicial diz se a ligação à base de dados funciona.
+Aparece o login. As contas de teste estão no início do `BD/99_dados_teste.sql`. Se a base de dados não estiver a funcionar, a mensagem aparece ao tentar entrar.
 
 ## Configurar a base de dados (`.env`)
 O `.env` tem as credenciais e **não** vai para o Git.

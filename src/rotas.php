@@ -5,5 +5,7 @@
 use App\Controller\InicioController;
 
 return [
+    'login' => [App\Controller\LoginController::class, 'entrar'],
+    'sair' => [App\Controller\LoginController::class, 'sair'],
     'inicio' => [InicioController::class, 'mostrar'],
 ];

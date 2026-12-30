@@ -87,6 +87,10 @@ tr.escolhida td { background-color: var(--cor-ativo); }
 
 /* Páginas sem menu (ex.: login) */
 .sem-menu main { margin-left: 0; }
+.login { max-width: 400px; margin: 46px auto 0; }
+.login h2 { margin: 0; text-align: center; }
+.login .subtitulo { margin-top: 4px; text-align: center; }
+.login .campo input, .login .botao { width: 100%; }
 
 /* Tablet */
 @media (max-width: 800px) {
