@@ -11,43 +11,81 @@ use App\Util\Sessao;
 use App\Util\Vista;
 
 /**
- * Stock e últimos movimentos de um utente.
+ * Stock e últimos movimentos de um utente, e registo de entradas.
  */
 final class StockUtenteController
 {
     public function mostrar(): void
     {
-        try {
-            $bll = new StockBLL(Sessao::utilizador());
-        } catch (AcessoRecusadoException $e) {
-            http_response_code(403);
-            echo Vista::e($e->getMessage());
+        $bll = $this->criarBll();
+        if ($bll === null) {
             return;
         }
 
-        $idUtente = (int) ($_GET['utente'] ?? 0);
+        $this->mostrarPagina($bll, (int) ($_GET['utente'] ?? 0));
+    }
+
+    public function registarEntrada(): void
+    {
+        $bll = $this->criarBll();
+        if ($bll === null) {
+            return;
+        }
+
+        $idUtente = (int) ($_POST['utente'] ?? 0);
+        $dados = array_filter($_POST, 'is_string');
+        try {
+            $bll->registarEntrada($idUtente, $dados);
+            header('Location: index.php?p=stock/utente&utente=' . $idUtente . '&feito=entrada');
+        } catch (ValidacaoException $e) {
+            $this->mostrarPagina($bll, $idUtente, $e->getMessage(), $dados);
+        }
+    }
+
+    /** Devolve null, e mostra o erro 403, se o utilizador não puder gerir stocks. */
+    private function criarBll(): ?StockBLL
+    {
+        try {
+            return new StockBLL(Sessao::utilizador());
+        } catch (AcessoRecusadoException $e) {
+            http_response_code(403);
+            echo Vista::e($e->getMessage());
+            return null;
+        }
+    }
+
+    /** @param array $dados o que foi escrito no formulário, para não se perder quando há um erro */
+    private function mostrarPagina(StockBLL $bll, int $idUtente, string $erro = '', array $dados = []): void
+    {
         $utentes = $bll->listarUtentes();
         $stocks = [];
         $movimentos = [];
-        $erro = '';
+        $medicamentos = [];
 
-        if ($idUtente !== 0) {
-            try {
-                $stocks = $bll->listarPorUtente($idUtente);
-                $movimentos = $bll->listarMovimentos($idUtente);
-            } catch (ValidacaoException $e) {
-                $erro = $e->getMessage();
-            }
+        if (isset($utentes[$idUtente])) {
+            $stocks = $bll->listarPorUtente($idUtente);
+            $movimentos = $bll->listarMovimentos($idUtente);
+            $medicamentos = $bll->listarMedicamentos($idUtente);
+        } elseif ($idUtente !== 0) {
+            $erro = 'Utente não encontrado.';
+        }
+
+        $mensagem = '';
+        if (($_GET['feito'] ?? '') === 'entrada') {
+            $mensagem = 'Entrada registada.';
         }
 
         Vista::mostrar('stock/stock-utente-view', [
-            'titulo'     => 'Stock do utente',
-            'utentes'    => $utentes,
-            'idUtente'   => $idUtente,
-            'nomeUtente' => $utentes[$idUtente] ?? '',
-            'stocks'     => $stocks,
-            'movimentos' => $movimentos,
-            'erro'       => $erro,
+            'titulo'       => 'Stock do utente',
+            'utentes'      => $utentes,
+            'idUtente'     => $idUtente,
+            'nomeUtente'   => $utentes[$idUtente] ?? '',
+            'stocks'       => $stocks,
+            'movimentos'   => $movimentos,
+            'medicamentos' => $medicamentos,
+            'dados'        => $dados,
+            'mensagem'     => $mensagem,
+            'erro'         => $erro,
         ]);
     }
 }
