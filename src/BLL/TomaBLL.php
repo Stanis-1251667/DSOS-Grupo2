@@ -22,6 +22,7 @@ final class TomaBLL
     private const MYSQL_VALOR_REPETIDO = 1062;
 
     private ITomaDAL $dal;
+    private StockBLL $stock;
     private int $idLar;
     private int $idUtilizador;
 
@@ -31,6 +32,7 @@ final class TomaBLL
         $this->idLar = (int) $utilizador['id_lar'];
         $this->idUtilizador = (int) $utilizador['id_utilizador'];
         $this->dal = $dal ?? new TomaDAL();
+        $this->stock = new StockBLL($utilizador);
     }
 
     /** Dia pedido no endereço (AAAA-MM-DD). Se não vier ou não for válido, é o de hoje. */
@@ -133,6 +135,56 @@ final class TomaBLL
         $toma->estado = EstadoToma::NAO_ADMINISTRADA;
 
         $this->gravar($toma, $dados, $erros);
+    }
+
+    /** Toma registada que ainda se pode validar. Uma validada fica fechada (RN3.05). */
+    public function obterPorValidar(int $idToma): TomaPlano
+    {
+        $toma = $this->dal->obterRegistada($idToma, $this->idLar);
+        if ($toma === null) {
+            throw new ValidacaoException('Toma não encontrada.');
+        }
+        if ($toma->validada) {
+            throw new ValidacaoException('Esta toma já foi validada.');
+        }
+        if (!$toma->utenteAtivo) {
+            throw new ValidacaoException('Este utente está desativado, por isso a toma não se pode validar.');
+        }
+        $this->marcarSemStock([$toma]);
+        return $toma;
+    }
+
+    /** Só desconta se o medicamento foi gasto: administrada, vomitou ou dose perdida (RF3.13 e RF3.14). */
+    public function desconta(TomaPlano $toma): bool
+    {
+        return $this->stock->medicamentoFoiGasto($toma->estado->value, $toma->motivo);
+    }
+
+    /** Valida a toma e desconta o stock do utente. Se o stock não chegar, não faz nenhum dos dois. */
+    public function validar(TomaPlano $toma): void
+    {
+        $validou = $this->dal->validar($toma->idToma, $this->idUtilizador, function () use ($toma): void {
+            if ($this->desconta($toma)) {
+                $this->stock->descontar($toma->idUtente, $toma->idMedicamento, $toma->quantidade, $toma->idToma);
+            }
+        });
+        if (!$validou) {
+            throw new ValidacaoException('Esta toma já foi validada por outro técnico.');
+        }
+    }
+
+    /**
+     * Assinala as tomas por dar ou por validar em que o stock do utente não chega (RF3.21).
+     *
+     * @param TomaPlano[] $tomas
+     */
+    public function marcarSemStock(array $tomas): void
+    {
+        foreach ($tomas as $toma) {
+            $precisa = $toma->pendente() || (!$toma->validada && $this->desconta($toma));
+            $toma->semStock = $precisa && $toma->utenteAtivo
+                && !$this->stock->temStock($toma->idUtente, $toma->idMedicamento, $toma->quantidade);
+        }
     }
 
     private function gravar(TomaPlano $toma, array $dados, array $erros): void

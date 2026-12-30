@@ -22,6 +22,8 @@ final class TomaPlano
     public string $dataHoraPrevista;
     public int $idUtente;
     public string $nomeUtente;
+    public bool $utenteAtivo = true;
+    public int $idMedicamento;
     public string $nomeMedicamento;
     public string $dose;
     public ViaToma $viaToma;
@@ -35,6 +37,7 @@ final class TomaPlano
     public ?string $dataHoraReal = null;
     public ?string $nomeTecnico = null;
     public bool $validada = false;
+    public bool $semStock = false; // o stock do utente não chega para esta toma
 
     public function pendente(): bool
     {

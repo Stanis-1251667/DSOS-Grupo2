@@ -28,7 +28,21 @@ $linkToma = fn($toma, string $acao) => 'index.php?' . http_build_query([
     'utente' => $idUtente,
     'estado' => $estado,
 ]);
-$mensagens = ['administrada' => 'Toma registada como administrada.', 'nao-administrada' => 'Toma registada como não administrada.'];
+$linkValidar = fn($toma) => 'index.php?' . http_build_query([
+    'p' => 'plano/validar',
+    'toma' => $toma->idToma,
+    'utente' => $idUtente,
+    'estado' => $estado,
+]);
+// Página dos stocks onde se escolhe quem cede (US63).
+$linkStock = fn($toma) => 'index.php?' . http_build_query(['p' => 'stock/usar'] + ($toma->pendente()
+    ? ['terapeutica' => $toma->idTerapeutica, 'prevista' => $toma->dataHoraPrevista]
+    : ['toma' => $toma->idToma]));
+$mensagens = [
+    'administrada' => 'Toma registada como administrada.',
+    'nao-administrada' => 'Toma registada como não administrada.',
+    'validada' => 'Toma validada.',
+];
 ?>
 <h2><?= Vista::e($titulo) ?></h2>
 <p class="subtitulo"><?= $diasSemana[(int) date('N', $momento)] . ', ' . date('d/m/Y', $momento) . ($hoje ? ' · hoje, ' . date('H:i') : '') ?></p>
@@ -126,10 +140,19 @@ $mensagens = ['administrada' => 'Toma registada como administrada.', 'nao-admini
                             <?php endif; ?>
                             <div class="texto-2"><?= Vista::e(implode(' · ', array_filter([$toma->motivoTexto(), $toma->observacoes, date('H:i', strtotime($toma->dataHoraReal)), $toma->nomeTecnico]))) ?></div>
                         <?php endif; ?>
+                        <?php if ($toma->semStock): ?>
+                            <span class="estado estado-atraso">⚠ Sem stock</span>
+                        <?php endif; ?>
                     </td>
                     <td class="acoes-toma">
-                        <?php if ($toma->pendente() && $registar): ?>
+                        <?php if ($toma->semStock): ?>
+                            <a href="<?= Vista::e($linkStock($toma)) ?>" class="botao botao-pequeno">Usar stock de outro utente</a>
+                        <?php elseif ($toma->pendente() && $registar): ?>
                             <a href="<?= Vista::e($linkToma($toma, 'administrar')) ?>" class="botao botao-pequeno">Administrar</a>
+                        <?php elseif (!$toma->pendente() && !$toma->validada && $toma->utenteAtivo): ?>
+                            <a href="<?= Vista::e($linkValidar($toma)) ?>" class="botao botao-pequeno">Validar</a>
+                        <?php endif; ?>
+                        <?php if ($toma->pendente() && $registar): ?>
                             <a href="<?= Vista::e($linkToma($toma, 'nao-administrada')) ?>" class="botao botao-pequeno botao-secundario">Não administrada</a>
                         <?php endif; ?>
                     </td>
