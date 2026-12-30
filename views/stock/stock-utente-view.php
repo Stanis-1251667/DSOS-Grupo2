@@ -7,6 +7,9 @@ $textosEstado = ['ok' => '✔ Em stock', 'baixo' => '⚠ Stock baixo', 'esgotado
 $textosTipo = ['ENTRADA' => 'Entrada', 'SAIDA' => 'Saída', 'ACERTO' => 'Acerto'];
 ?>
 <h2><?= $nomeUtente === '' ? 'Stock do utente' : 'Stock de ' . Vista::e($nomeUtente) ?></h2>
+<?php if ($despesa !== null): ?>
+    <p class="subtitulo">Despesa de <?= Formato::mes($mes) ?>: <strong><?= Formato::euros($despesa->total()) ?></strong></p>
+<?php endif; ?>
 
 <?php if ($mensagem !== ''): ?>
     <div class="mensagem mensagem-ok">✔ <?= Vista::e($mensagem) ?></div>
@@ -127,6 +130,50 @@ $textosTipo = ['ENTRADA' => 'Entrada', 'SAIDA' => 'Saída', 'ACERTO' => 'Acerto'
             </form>
         </section>
     <?php endif; ?>
+
+    <section class="cartao" id="despesa">
+        <h3>Despesa mensal</h3>
+        <form method="get" action="index.php#despesa">
+            <input type="hidden" name="p" value="stock/utente">
+            <input type="hidden" name="utente" value="<?= $idUtente ?>">
+            <div class="filtros">
+                <div>
+                    <label for="mes">Mês</label>
+                    <select id="mes" name="mes">
+                        <?php foreach ($meses as $opcao): ?>
+                            <option value="<?= $opcao ?>" <?= $opcao === $mes ? 'selected' : '' ?>><?= Formato::mes($opcao) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div>
+                    <label>&nbsp;</label>
+                    <button type="submit" class="botao">Ver despesa</button>
+                </div>
+            </div>
+        </form>
+        <table>
+            <tr>
+                <th>Origem</th>
+                <th class="coluna-numero">Valor</th>
+            </tr>
+            <tr>
+                <td>Entradas no stock</td>
+                <td class="coluna-numero"><?= Formato::euros($despesa->entradas) ?></td>
+            </tr>
+            <tr>
+                <td>Usado do stock de outros utentes</td>
+                <td class="coluna-numero">+ <?= Formato::euros($despesa->usado) ?></td>
+            </tr>
+            <tr>
+                <td>Cedido a outros utentes</td>
+                <td class="coluna-numero">− <?= Formato::euros($despesa->cedido) ?></td>
+            </tr>
+            <tr>
+                <td><strong>Total</strong></td>
+                <td class="coluna-numero"><strong><?= Formato::euros($despesa->total()) ?></strong></td>
+            </tr>
+        </table>
+    </section>
 
     <section class="cartao">
         <h3>Últimos movimentos</h3>

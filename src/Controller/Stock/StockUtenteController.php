@@ -90,11 +90,18 @@ final class StockUtenteController
         $stocks = [];
         $movimentos = [];
         $medicamentos = [];
+        $despesa = null;
+        $meses = $bll->listarMeses();
+        $mes = $_GET['mes'] ?? '';
+        if (!in_array($mes, $meses, true)) {
+            $mes = $meses[0];
+        }
 
         if (isset($utentes[$idUtente])) {
             $stocks = $bll->listarPorUtente($idUtente);
             $movimentos = $bll->listarMovimentos($idUtente);
             $medicamentos = $bll->listarMedicamentos($idUtente);
+            $despesa = $bll->calcularDespesa($idUtente, $mes);
         } elseif ($idUtente !== 0) {
             $erro = 'Utente não encontrado.';
         }
@@ -117,6 +124,9 @@ final class StockUtenteController
             'stocks'       => $stocks,
             'movimentos'   => $movimentos,
             'medicamentos' => $medicamentos,
+            'despesa'      => $despesa,
+            'meses'        => $meses,
+            'mes'          => $mes,
             'valores'      => $dados,
             'mensagem'     => $mensagem,
             'erro'         => $erro,

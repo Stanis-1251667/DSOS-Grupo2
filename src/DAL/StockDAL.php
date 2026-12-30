@@ -6,6 +6,7 @@ namespace App\DAL;
 
 use App\DAL\Interfaces\IStockDAL;
 use App\Exception\DataAccessException;
+use App\Model\DespesaMensal;
 use App\Model\MovimentoStock;
 use App\Model\Stock;
 use App\Model\StockLar;
@@ -288,6 +289,33 @@ final class StockDAL implements IStockDAL
         }
 
         return $movimento;
+    }
+
+    public function calcularDespesa(int $idUtente, string $mes): DespesaMensal
+    {
+        $inicio = $mes . '-01';
+        $linha = $this->executar(
+            "SELECT SUM(CASE WHEN movimento_stock.tipo = 'ENTRADA'
+                             THEN movimento_stock.quantidade * movimento_stock.preco_unitario ELSE 0 END) AS entradas,
+                    SUM(CASE WHEN movimento_stock.tipo = 'SAIDA' AND stock.id_utente <> ?
+                             THEN movimento_stock.quantidade * movimento_stock.preco_unitario ELSE 0 END) AS usado,
+                    SUM(CASE WHEN movimento_stock.tipo = 'SAIDA' AND terapeutica.id_utente <> ?
+                             THEN movimento_stock.quantidade * movimento_stock.preco_unitario ELSE 0 END) AS cedido
+               FROM movimento_stock
+               JOIN stock ON stock.id_stock = movimento_stock.id_stock
+               LEFT JOIN toma ON toma.id_toma = movimento_stock.id_toma
+               LEFT JOIN terapeutica ON terapeutica.id_terapeutica = toma.id_terapeutica
+              WHERE (stock.id_utente = ? OR terapeutica.id_utente = ?)
+                AND movimento_stock.data_hora >= ?
+                AND movimento_stock.data_hora < DATE_ADD(?, INTERVAL 1 MONTH)",
+            [$idUtente, $idUtente, $idUtente, $idUtente, $inicio, $inicio]
+        )->fetch();
+
+        $despesa = new DespesaMensal();
+        $despesa->entradas = (float) $linha['entradas'];
+        $despesa->usado = (float) $linha['usado'];
+        $despesa->cedido = (float) $linha['cedido'];
+        return $despesa;
     }
 
     private function criarStock(array $linha): Stock
