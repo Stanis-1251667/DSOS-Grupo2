@@ -102,6 +102,14 @@ tr.escolhida td { background-color: var(--cor-ativo); }
 .barra { height: 14px; background-color: var(--cor-principal); border-radius: 3px; }
 .barra-sos { background-color: var(--sos-texto); }
 
+/* Terapêuticas */
+fieldset.campo { border: none; padding: 0; margin: 0 0 16px; }
+legend { font-weight: bold; padding: 0; margin-bottom: 4px; }
+.opcoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.opcoes label { font-weight: normal; margin: 0; }
+#id_medicamento { max-width: 100%; }
+input:disabled { background-color: var(--cor-fundo); }
+
 /* Tablet */
 @media (max-width: 800px) {
     .quadros { grid-template-columns: 1fr; }

@@ -24,6 +24,7 @@ return [
     'contas/reativar' => [App\Controller\Administracao\ContaController::class, 'reativar'],
     'contas/repor-password' => [App\Controller\Administracao\ContaController::class, 'reporPassword'],
     'estatisticas' => [App\Controller\AdminGeral\EstatisticaController::class, 'mostrar'],
+    'terapeuticas/nova' => [App\Controller\Terapeuticas\TerapeuticaController::class, 'nova'],
     'inicio' => [InicioController::class, 'mostrar'],
     'stock/utente' => [StockUtenteController::class, 'mostrar'],
     'stock/utente/entrada' => [StockUtenteController::class, 'registarEntrada'],
