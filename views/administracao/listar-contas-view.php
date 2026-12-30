@@ -72,10 +72,8 @@ $totalAtivas = count(array_filter($contas, fn($conta) => $conta->ativo));
     <div class="cartao">
         <table>
             <tr>
-                <th>Nome</th>
-                <th>Utilizador</th>
-                <th>Perfil</th>
-                <?php if ($adminGeral): ?><th>Lar</th><?php endif; ?>
+                <th>Nome e utilizador</th>
+                <th><?= $adminGeral ? 'Perfil e lar' : 'Perfil' ?></th>
                 <th>Último login</th>
                 <th>Estado</th>
                 <th></th>
@@ -85,10 +83,12 @@ $totalAtivas = count(array_filter($contas, fn($conta) => $conta->ativo));
                     <td>
                         <?= Vista::e($conta->nome) ?>
                         <?php if ($conta->idUtilizador === $idPropria): ?><span class="texto-2">(a sua conta)</span><?php endif; ?>
+                        <div class="texto-2"><?= Vista::e($conta->nomeUtilizador) ?></div>
                     </td>
-                    <td><?= Vista::e($conta->nomeUtilizador) ?></td>
-                    <td><?= $conta->perfil->texto() ?></td>
-                    <?php if ($adminGeral): ?><td><?= Vista::e($conta->nomeLar ?? '–') ?></td><?php endif; ?>
+                    <td>
+                        <?= $conta->perfil->texto() ?>
+                        <?php if ($adminGeral): ?><div class="texto-2"><?= Vista::e($conta->nomeLar ?? '') ?></div><?php endif; ?>
+                    </td>
                     <td><?= $conta->ultimoLogin === null ? 'Nunca entrou' : date('d/m/Y H:i', strtotime($conta->ultimoLogin)) ?></td>
                     <?php if ($conta->ativo): ?>
                         <td><span class="estado estado-administrada">&#10003; Ativa</span></td>

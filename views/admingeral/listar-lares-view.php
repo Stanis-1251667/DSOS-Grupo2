@@ -50,25 +50,27 @@ $totalAtivos = count(array_filter($lares, fn($lar) => $lar->ativo));
     <div class="cartao">
         <table>
             <tr>
-                <th>Lar</th>
-                <th>Localidade</th>
+                <th>Lar e localidade</th>
                 <th>Administrador</th>
-                <th class="coluna-numero">Técnicos</th>
-                <th class="coluna-numero">Utentes</th>
+                <th>Técnicos e utentes</th>
                 <th>Estado</th>
                 <th></th>
             </tr>
             <?php foreach ($lares as $lar): ?>
                 <tr>
-                    <td><?= Vista::e($lar->nome) ?></td>
-                    <td><?= Vista::e($lar->localidade) ?></td>
+                    <td>
+                        <?= Vista::e($lar->nome) ?>
+                        <div class="texto-2"><?= Vista::e($lar->localidade) ?></div>
+                    </td>
                     <?php if ($lar->administrador !== null): ?>
                         <td><?= Vista::e($lar->administrador) ?></td>
                     <?php else: ?>
                         <td><span class="estado estado-atraso">&#9888; Sem administrador</span></td>
                     <?php endif; ?>
-                    <td class="coluna-numero"><?= $lar->totalTecnicos ?></td>
-                    <td class="coluna-numero"><?= $lar->totalUtentes ?></td>
+                    <td>
+                        <?= $lar->totalTecnicos ?> <?= $lar->totalTecnicos === 1 ? 'técnico' : 'técnicos' ?><br>
+                        <?= $lar->totalUtentes ?> <?= $lar->totalUtentes === 1 ? 'utente' : 'utentes' ?>
+                    </td>
                     <?php if ($lar->ativo): ?>
                         <td><span class="estado estado-administrada">&#10003; Ativo</span></td>
                     <?php else: ?>
