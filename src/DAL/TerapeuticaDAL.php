@@ -71,8 +71,8 @@ final class TerapeuticaDAL implements ITerapeuticaDAL
         try {
             $this->executar(
                 'INSERT INTO terapeutica (id_utente, id_medicamento, id_utilizador, quantidade, tipo,
-                                          data_inicio, data_fim, observacoes)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+                                          data_inicio, data_fim, max_tomas_dia, intervalo_min_horas, observacoes)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
                 [
                     $terapeutica->idUtente,
                     $terapeutica->idMedicamento,
@@ -81,6 +81,8 @@ final class TerapeuticaDAL implements ITerapeuticaDAL
                     $terapeutica->tipo->value,
                     $terapeutica->dataInicio,
                     $terapeutica->dataFim,
+                    $terapeutica->maxTomasDia,
+                    $terapeutica->intervaloMinHoras,
                     $terapeutica->observacoes,
                 ]
             );

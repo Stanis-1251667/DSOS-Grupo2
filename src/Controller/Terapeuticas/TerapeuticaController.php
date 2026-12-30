@@ -26,6 +26,7 @@ final class TerapeuticaController
     {
         $valores = [
             'id_utente'   => $_GET['utente'] ?? '',
+            'tipo'        => 'FIXA',
             'data_inicio' => date('Y-m-d'),
             'horas'       => ['08:00'],
             'dias'        => ['1', '2', '3', '4', '5', '6', '7'],

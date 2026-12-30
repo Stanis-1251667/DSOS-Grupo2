@@ -4,6 +4,7 @@ use App\Util\Vista;
 
 $nomesDias = [1 => 'Seg', 2 => 'Ter', 3 => 'Qua', 4 => 'Qui', 5 => 'Sex', 6 => 'Sáb', 7 => 'Dom'];
 $escolhido = $medicamentos[(int) ($valores['id_medicamento'] ?? 0)] ?? null;
+$sos = ($valores['tipo'] ?? '') === 'SOS';
 ?>
 <h2><?= Vista::e($titulo) ?></h2>
 <p class="subtitulo">Os campos com * são obrigatórios.</p>
@@ -60,29 +61,55 @@ $escolhido = $medicamentos[(int) ($valores['id_medicamento'] ?? 0)] ?? null;
     </div>
 
     <fieldset class="campo">
-        <legend>Horas das tomas *</legend>
-        <div id="horas" class="opcoes">
-            <?php foreach ($horas as $hora): ?>
-                <span class="hora">
-                    <input type="time" name="horas[]" value="<?= Vista::e($hora) ?>" aria-label="Hora da toma">
-                    <button type="button" class="botao botao-pequeno botao-secundario tirar-hora" aria-label="Tirar esta hora">✖</button>
-                </span>
-            <?php endforeach; ?>
-            <button type="button" id="juntar-hora" class="botao botao-pequeno botao-secundario">+ Adicionar hora</button>
+        <legend>Tipo *</legend>
+        <div class="opcoes">
+            <label><input type="radio" name="tipo" value="FIXA" <?= $sos ? '' : 'checked' ?>> Fixa (com horários)</label>
+            <label><input type="radio" name="tipo" value="SOS" <?= $sos ? 'checked' : '' ?>> SOS (só quando é preciso)</label>
         </div>
-        <div class="erro"><?= Vista::e($erros['horas'] ?? '') ?></div>
+        <div class="erro"><?= Vista::e($erros['tipo'] ?? '') ?></div>
     </fieldset>
 
-    <fieldset class="campo">
-        <legend>Dias da semana *</legend>
-        <div id="dias" class="opcoes">
-            <label><input type="checkbox" id="todos-os-dias" <?= count($dias) === 7 ? 'checked' : '' ?>> <strong>Todos os dias</strong></label>
-            <?php foreach ($nomesDias as $dia => $nome): ?>
-                <label><input type="checkbox" name="dias[]" value="<?= $dia ?>" <?= in_array((string) $dia, $dias, true) ? 'checked' : '' ?>> <?= $nome ?></label>
-            <?php endforeach; ?>
+    <div id="limites-sos" <?= $sos ? '' : 'hidden' ?>>
+        <div class="linha-campos">
+            <div class="campo">
+                <label for="max_tomas_dia">Máximo de tomas por dia *</label>
+                <input type="number" id="max_tomas_dia" name="max_tomas_dia" value="<?= Vista::e($valores['max_tomas_dia'] ?? '') ?>" min="1" max="24">
+                <div class="erro"><?= Vista::e($erros['max_tomas_dia'] ?? '') ?></div>
+            </div>
+            <div class="campo">
+                <label for="intervalo_min_horas">Intervalo mínimo entre tomas (horas) *</label>
+                <input type="number" id="intervalo_min_horas" name="intervalo_min_horas" value="<?= Vista::e($valores['intervalo_min_horas'] ?? '') ?>" min="0" max="72">
+                <div class="erro"><?= Vista::e($erros['intervalo_min_horas'] ?? '') ?></div>
+            </div>
         </div>
-        <div class="erro"><?= Vista::e($erros['dias'] ?? '') ?></div>
-    </fieldset>
+    </div>
+
+    <div id="horarios" <?= $sos ? 'hidden' : '' ?>>
+        <fieldset class="campo">
+            <legend>Horas das tomas *</legend>
+            <div id="horas" class="opcoes">
+                <?php foreach ($horas as $hora): ?>
+                    <span class="hora">
+                        <input type="time" name="horas[]" value="<?= Vista::e($hora) ?>" aria-label="Hora da toma">
+                        <button type="button" class="botao botao-pequeno botao-secundario tirar-hora" aria-label="Tirar esta hora">✖</button>
+                    </span>
+                <?php endforeach; ?>
+                <button type="button" id="juntar-hora" class="botao botao-pequeno botao-secundario">+ Adicionar hora</button>
+            </div>
+            <div class="erro"><?= Vista::e($erros['horas'] ?? '') ?></div>
+        </fieldset>
+
+        <fieldset class="campo">
+            <legend>Dias da semana *</legend>
+            <div id="dias" class="opcoes">
+                <label><input type="checkbox" id="todos-os-dias" <?= count($dias) === 7 ? 'checked' : '' ?>> <strong>Todos os dias</strong></label>
+                <?php foreach ($nomesDias as $dia => $nome): ?>
+                    <label><input type="checkbox" name="dias[]" value="<?= $dia ?>" <?= in_array((string) $dia, $dias, true) ? 'checked' : '' ?>> <?= $nome ?></label>
+                <?php endforeach; ?>
+            </div>
+            <div class="erro"><?= Vista::e($erros['dias'] ?? '') ?></div>
+        </fieldset>
+    </div>
 
     <div class="linha-campos">
         <div class="campo">

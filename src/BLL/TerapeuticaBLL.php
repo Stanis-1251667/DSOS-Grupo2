@@ -45,8 +45,14 @@ final class TerapeuticaBLL
     {
         $terapeutica = new Terapeutica();
         $terapeutica->idUtilizador = $this->idUtilizador;
-        $terapeutica->tipo = TipoTerapeutica::FIXA;
         $erros = [];
+
+        $tipo = TipoTerapeutica::tryFrom($this->texto($dados, 'tipo'));
+        if ($tipo === null) {
+            $erros['tipo'] = 'Escolha o tipo.';
+        } else {
+            $terapeutica->tipo = $tipo;
+        }
 
         $terapeutica->idUtente = (int) $this->texto($dados, 'id_utente');
         if (!isset($this->listarUtentes()[$terapeutica->idUtente])) {
@@ -85,10 +91,24 @@ final class TerapeuticaBLL
         }
         $terapeutica->observacoes = $observacoes === '' ? null : $observacoes;
 
-        $horas = $this->lista($dados, 'horas');
-        $dias = $this->lista($dados, 'dias');
-        $erros['horas'] = $this->validarHoras($horas);
-        $erros['dias'] = $this->validarDias($dias);
+        // Uma FIXA tem horários; uma SOS tem limites. Os campos do outro tipo são ignorados.
+        $horas = [];
+        $dias = [];
+        if ($tipo === TipoTerapeutica::FIXA) {
+            $horas = $this->lista($dados, 'horas');
+            $dias = $this->lista($dados, 'dias');
+            $erros['horas'] = $this->validarHoras($horas);
+            $erros['dias'] = $this->validarDias($dias);
+        } elseif ($tipo === TipoTerapeutica::SOS) {
+            $terapeutica->maxTomasDia = $this->inteiro($dados, 'max_tomas_dia', 1, 24);
+            if ($terapeutica->maxTomasDia === null) {
+                $erros['max_tomas_dia'] = 'Indique um número inteiro de 1 a 24.';
+            }
+            $terapeutica->intervaloMinHoras = $this->inteiro($dados, 'intervalo_min_horas', 0, 72);
+            if ($terapeutica->intervaloMinHoras === null) {
+                $erros['intervalo_min_horas'] = 'Indique um número inteiro de 0 a 72.';
+            }
+        }
 
         // Os campos certos ficaram com '' e o array_filter tira-os.
         $erros = array_filter($erros);
@@ -163,6 +183,16 @@ final class TerapeuticaBLL
     {
         $valor = $dados[$campo] ?? '';
         return is_string($valor) && mb_check_encoding($valor, 'UTF-8') ? trim($valor) : '';
+    }
+
+    /** Número inteiro entre $minimo e $maximo; null se não for válido. */
+    private function inteiro(array $dados, string $campo, int $minimo, int $maximo): ?int
+    {
+        $valor = $this->texto($dados, $campo);
+        if (!preg_match('/^[0-9]{1,3}$/D', $valor) || (int) $valor < $minimo || (int) $valor > $maximo) {
+            return null;
+        }
+        return (int) $valor;
     }
 
     /** Valores preenchidos de um campo repetido, como horas[]. */
