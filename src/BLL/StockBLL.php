@@ -8,11 +8,13 @@ use App\DAL\Interfaces\IStockDAL;
 use App\DAL\StockDAL;
 use App\Exception\AcessoRecusadoException;
 use App\Exception\ValidacaoException;
+use App\Model\DespesaMensal;
 use App\Model\Stock;
 
 final class StockBLL
 {
     private const MAXIMO_MOVIMENTOS = 10;
+    private const MESES_DA_DESPESA = 12;
 
     private IStockDAL $dal;
     private int $idLar;
@@ -98,6 +100,24 @@ final class StockBLL
         if (!$this->dal->descontar($idUtente, $idMedicamento, $quantidade, $idToma, $this->idUtilizador)) {
             throw new ValidacaoException('O utente não tem stock suficiente deste medicamento.');
         }
+    }
+
+    public function listarMeses(): array
+    {
+        $meses = [];
+        for ($i = 0; $i < self::MESES_DA_DESPESA; $i++) {
+            $meses[] = date('Y-m', strtotime(date('Y-m-01') . ' -' . $i . ' months'));
+        }
+        return $meses;
+    }
+
+    public function calcularDespesa(int $idUtente, string $mes): DespesaMensal
+    {
+        $this->exigirUtenteDoLar($idUtente);
+        if (!in_array($mes, $this->listarMeses(), true)) {
+            throw new ValidacaoException('Escolha um dos meses da lista.');
+        }
+        return $this->dal->calcularDespesa($idUtente, $mes);
     }
 
     public function registarEntrada(int $idUtente, array $dados): void

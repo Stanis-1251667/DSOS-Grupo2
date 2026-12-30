@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\DAL\Interfaces;
 
+use App\Model\DespesaMensal;
+
 interface IStockDAL
 {
     public function listarPorUtente(int $idUtente): array;
@@ -31,4 +33,6 @@ interface IStockDAL
     public function obterQuantidade(int $idUtente, int $idMedicamento): float;
 
     public function descontar(int $idUtente, int $idMedicamento, float $quantidade, int $idToma, int $idUtilizador): bool;
+
+    public function calcularDespesa(int $idUtente, string $mes): DespesaMensal;
 }
