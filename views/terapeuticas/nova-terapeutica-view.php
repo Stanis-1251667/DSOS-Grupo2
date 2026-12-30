@@ -4,6 +4,7 @@ use App\Util\Vista;
 
 $nomesDias = [1 => 'Seg', 2 => 'Ter', 3 => 'Qua', 4 => 'Qui', 5 => 'Sex', 6 => 'Sáb', 7 => 'Dom'];
 $escolhido = $medicamentos[(int) ($valores['id_medicamento'] ?? 0)] ?? null;
+$fixo = $editar ? 'disabled' : ''; // ao editar, há campos que só se veem
 $sos = ($valores['tipo'] ?? '') === 'SOS';
 ?>
 <h2><?= Vista::e($titulo) ?></h2>
@@ -16,10 +17,14 @@ $sos = ($valores['tipo'] ?? '') === 'SOS';
     <div class="mensagem mensagem-erro">✖ <?= Vista::e($aviso) ?></div>
 <?php endif; ?>
 
-<form class="cartao" action="index.php?p=terapeuticas/nova" method="post">
+<?php if ($editar): ?>
+    <div class="mensagem mensagem-aviso">⚠ As tomas já registadas não mudam. Se mudar os horários, a hora nova também aparece por registar hoje e nos dias anteriores, mesmo que a antiga já tenha sido dada.</div>
+<?php endif; ?>
+
+<form class="cartao" action="<?= Vista::e($destino) ?>" method="post">
     <div class="campo">
         <label for="id_utente">Utente *</label>
-        <select id="id_utente" name="id_utente">
+        <select id="id_utente" name="id_utente" <?= $fixo ?>>
             <option value="">Escolha o utente</option>
             <?php foreach ($utentes as $id => $nome): ?>
                 <option value="<?= $id ?>" <?= ($valores['id_utente'] ?? '') === (string) $id ? 'selected' : '' ?>><?= Vista::e($nome) ?></option>
@@ -29,13 +34,15 @@ $sos = ($valores['tipo'] ?? '') === 'SOS';
     </div>
     <div class="campo">
         <label for="id_medicamento">Medicamento *</label>
-        <select id="id_medicamento" name="id_medicamento">
+        <select id="id_medicamento" name="id_medicamento" <?= $fixo ?>>
             <option value="">Escolha o medicamento</option>
             <?php foreach ($medicamentos as $id => $medicamento): ?>
                 <option value="<?= $id ?>" data-dose="<?= Vista::e($medicamento->dose) ?>" data-via="<?= $medicamento->viaToma->texto() ?>" data-forma="<?= $medicamento->forma->texto() ?>" <?= $medicamento === $escolhido ? 'selected' : '' ?>><?= Vista::e($medicamento->descricao()) ?></option>
             <?php endforeach; ?>
         </select>
-        <div class="ajuda">Só aparecem medicamentos ativos.</div>
+        <?php if (!$editar): ?>
+            <div class="ajuda">Só aparecem medicamentos ativos.</div>
+        <?php endif; ?>
         <div class="erro"><?= Vista::e($erros['id_medicamento'] ?? '') ?></div>
     </div>
 
@@ -63,8 +70,8 @@ $sos = ($valores['tipo'] ?? '') === 'SOS';
     <fieldset class="campo">
         <legend>Tipo *</legend>
         <div class="opcoes">
-            <label><input type="radio" name="tipo" value="FIXA" <?= $sos ? '' : 'checked' ?>> Fixa (com horários)</label>
-            <label><input type="radio" name="tipo" value="SOS" <?= $sos ? 'checked' : '' ?>> SOS (só quando é preciso)</label>
+            <label><input type="radio" name="tipo" value="FIXA" <?= $fixo ?> <?= $sos ? '' : 'checked' ?>> Fixa (com horários)</label>
+            <label><input type="radio" name="tipo" value="SOS" <?= $fixo ?> <?= $sos ? 'checked' : '' ?>> SOS (só quando é preciso)</label>
         </div>
         <div class="erro"><?= Vista::e($erros['tipo'] ?? '') ?></div>
     </fieldset>
@@ -114,7 +121,7 @@ $sos = ($valores['tipo'] ?? '') === 'SOS';
     <div class="linha-campos">
         <div class="campo">
             <label for="data_inicio">Data de início *</label>
-            <input type="date" id="data_inicio" name="data_inicio" value="<?= Vista::e($valores['data_inicio'] ?? '') ?>">
+            <input type="date" id="data_inicio" name="data_inicio" value="<?= Vista::e($valores['data_inicio'] ?? '') ?>" <?= $fixo ?>>
             <div class="erro"><?= Vista::e($erros['data_inicio'] ?? '') ?></div>
         </div>
         <div class="campo">
@@ -138,9 +145,9 @@ $sos = ($valores['tipo'] ?? '') === 'SOS';
         <?php if ($repetida !== ''): ?>
             <button type="submit" class="botao" name="confirmar" value="<?= Vista::e($repetida) ?>">Guardar mesmo assim</button>
         <?php else: ?>
-            <button type="submit" class="botao">Guardar terapêutica</button>
+            <button type="submit" class="botao"><?= $editar ? 'Guardar alterações' : 'Guardar terapêutica' ?></button>
         <?php endif; ?>
-        <a href="index.php?p=inicio" class="botao botao-secundario">Cancelar</a>
+        <a href="<?= Vista::e($voltar) ?>" class="botao botao-secundario">Cancelar</a>
     </div>
 </form>
 <script src="js/terapeutica.js"></script>

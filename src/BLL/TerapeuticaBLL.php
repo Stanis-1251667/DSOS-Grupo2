@@ -7,6 +7,8 @@ namespace App\BLL;
 use App\DAL\Interfaces\ITerapeuticaDAL;
 use App\DAL\TerapeuticaDAL;
 use App\Exception\CamposInvalidosException;
+use App\Exception\ValidacaoException;
+use App\Model\Enums\EstadoTerapeutica;
 use App\Model\Enums\TipoTerapeutica;
 use App\Model\HorarioToma;
 use App\Model\Terapeutica;
@@ -64,6 +66,85 @@ final class TerapeuticaBLL
             $erros['id_medicamento'] = 'Escolha o medicamento.';
         }
 
+        $inicio = $this->texto($dados, 'data_inicio');
+        if (!$this->dataValida($inicio)) {
+            $erros['data_inicio'] = 'Indique a data de início.';
+        }
+        $terapeutica->dataInicio = $inicio;
+
+        $this->lerCampos($terapeutica, $tipo, $dados, $erros);
+        return $terapeutica;
+    }
+
+    /** Diz se o utente já toma este medicamento noutra terapêutica ativa, para o técnico confirmar. */
+    public function jaExisteAtiva(Terapeutica $terapeutica): bool
+    {
+        return $this->dal->existeAtiva($terapeutica->idUtente, $terapeutica->idMedicamento);
+    }
+
+    public function criar(Terapeutica $terapeutica): void
+    {
+        $terapeutica->idTerapeutica = $this->dal->inserir($terapeutica);
+    }
+
+    /** @return Terapeutica[] todas as terapêuticas do utente, incluindo as terminadas */
+    public function listarDoUtente(int $idUtente): array
+    {
+        return $this->dal->listarDoUtente($idUtente, $this->idLar);
+    }
+
+    /** Terapêutica que ainda se pode mudar. Uma terminada fica fechada. */
+    public function obterPorMudar(int $idTerapeutica): Terapeutica
+    {
+        $terapeutica = $this->dal->obter($idTerapeutica, $this->idLar);
+        if ($terapeutica === null) {
+            throw new ValidacaoException('Terapêutica não encontrada.');
+        }
+        if ($terapeutica->estado === EstadoTerapeutica::TERMINADA) {
+            throw new ValidacaoException('Esta terapêutica está terminada e já não se pode mudar.');
+        }
+        return $terapeutica;
+    }
+
+    /** Muda a quantidade, os horários ou os limites, a data de fim e as observações. O resto não muda. */
+    public function alterar(Terapeutica $terapeutica, array $dados): void
+    {
+        $this->lerCampos($terapeutica, $terapeutica->tipo, $dados, []);
+        if (!$this->dal->alterar($terapeutica)) {
+            throw new ValidacaoException('Esta terapêutica foi terminada por outro técnico.');
+        }
+    }
+
+    /** Suspende, retoma ou termina, sempre com um motivo. Terminar põe a data de fim em hoje. */
+    public function mudarEstado(Terapeutica $terapeutica, EstadoTerapeutica $novo, array $dados): void
+    {
+        $motivo = $this->texto($dados, 'motivo');
+        if ($motivo === '' || mb_strlen($motivo) > 200) {
+            throw new CamposInvalidosException(['motivo' => 'Indique o motivo, até 200 caracteres.']);
+        }
+        if (!$terapeutica->estado->podePassarA($novo)) {
+            throw new ValidacaoException('A terapêutica já está nesse estado.');
+        }
+        if ($novo === EstadoTerapeutica::ATIVA && !isset($this->listarMedicamentos()[$terapeutica->idMedicamento])) {
+            throw new ValidacaoException('Este medicamento foi desativado, por isso a terapêutica não se pode retomar.');
+        }
+
+        $dataFim = $terapeutica->dataFim;
+        if ($novo === EstadoTerapeutica::TERMINADA && ($dataFim === null || $dataFim > date('Y-m-d'))) {
+            // Se ainda nem tinha começado, acaba no dia em que ia começar.
+            $dataFim = max($terapeutica->dataInicio, date('Y-m-d'));
+        }
+        if (!$this->dal->mudarEstado($terapeutica, $novo, $motivo, $dataFim)) {
+            throw new ValidacaoException('O estado desta terapêutica foi mudado por outro técnico. Atualize a página.');
+        }
+    }
+
+    /**
+     * Valida e preenche os campos que se podem mudar depois de criada: quantidade, data de fim,
+     * observações e horários ou limites. Junta os erros aos que já houver e lança CamposInvalidosException.
+     */
+    private function lerCampos(Terapeutica $terapeutica, ?TipoTerapeutica $tipo, array $dados, array $erros): void
+    {
         $quantidade = str_replace(',', '.', $this->texto($dados, 'quantidade'));
         if (preg_match('/^[0-9]{1,5}(\.[0-9]{1,2})?$/', $quantidade) && (float) $quantidade > 0) {
             $terapeutica->quantidade = (float) $quantidade;
@@ -71,16 +152,10 @@ final class TerapeuticaBLL
             $erros['quantidade'] = 'Indique um número maior do que 0, até 2 casas decimais.';
         }
 
-        $inicio = $this->texto($dados, 'data_inicio');
-        if (!$this->dataValida($inicio)) {
-            $erros['data_inicio'] = 'Indique a data de início.';
-        }
-        $terapeutica->dataInicio = $inicio;
-
         $fim = $this->texto($dados, 'data_fim');
         if ($fim !== '' && !$this->dataValida($fim)) {
             $erros['data_fim'] = 'A data de fim não é válida.';
-        } elseif ($fim !== '' && !isset($erros['data_inicio']) && $fim < $inicio) {
+        } elseif ($fim !== '' && !isset($erros['data_inicio']) && $fim < $terapeutica->dataInicio) {
             $erros['data_fim'] = 'A data de fim não pode ser anterior à data de início.';
         }
         $terapeutica->dataFim = $fim === '' ? null : $fim;
@@ -116,23 +191,12 @@ final class TerapeuticaBLL
             throw new CamposInvalidosException($erros);
         }
 
+        $terapeutica->horarios = [];
         foreach ($dias as $dia) {
             foreach ($horas as $hora) {
                 $terapeutica->horarios[] = new HorarioToma((int) $dia, $hora);
             }
         }
-        return $terapeutica;
-    }
-
-    /** Diz se o utente já toma este medicamento noutra terapêutica ativa, para o técnico confirmar. */
-    public function jaExisteAtiva(Terapeutica $terapeutica): bool
-    {
-        return $this->dal->existeAtiva($terapeutica->idUtente, $terapeutica->idMedicamento);
-    }
-
-    public function criar(Terapeutica $terapeutica): void
-    {
-        $terapeutica->idTerapeutica = $this->dal->inserir($terapeutica);
     }
 
     // Os métodos validar... devolvem a mensagem de erro, ou '' se o valor estiver certo.
