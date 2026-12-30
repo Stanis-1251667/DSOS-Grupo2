@@ -7,5 +7,6 @@ use App\Controller\InicioController;
 return [
     'login' => [App\Controller\LoginController::class, 'entrar'],
     'sair' => [App\Controller\LoginController::class, 'sair'],
+    'conta/password' => [App\Controller\MudarPasswordController::class, 'mudar'],
     'inicio' => [InicioController::class, 'mostrar'],
 ];

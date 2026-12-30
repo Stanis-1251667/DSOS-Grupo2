@@ -30,7 +30,7 @@ Não é preciso o Composer: o `.env` é lido por `src/Util/Env.php` e as classes
 2. Em **Ports**, confirma o Apache na porta 8888 e o MySQL na 8889.
 3. Carrega em **Start** e abre http://localhost:8888.
 
-Aparece o login. As contas de teste estão no início do `BD/99_dados_teste.sql`. Se a base de dados não estiver a funcionar, a mensagem aparece ao tentar entrar.
+Aparece o login. As contas de teste estão no início do `BD/99_dados_teste.sql`. A conta `admin` tem de escolher uma palavra-passe nova no primeiro login. Se a base de dados não estiver a funcionar, a mensagem aparece ao tentar entrar.
 
 ## Configurar a base de dados (`.env`)
 O `.env` tem as credenciais e **não** vai para o Git.
@@ -72,7 +72,7 @@ Estão na pasta `BD`, numerados pela ordem em que se correm (`NN_descricao.sql`)
 | `src/DAL` | Acesso a dados: a ligação (`ConexaoBD`) e as classes `...DAL` que falam com a base de dados |
 | `src/DAL/Interfaces` | Interfaces da DAL (`I...DAL`) |
 | `src/BLL` | Regras de negócio e validações (classes `...BLL` e `Permissoes`) |
-| `src/Exception` | Exceções da aplicação (`ValidacaoException`, `AcessoRecusadoException`, `DataAccessException`) |
+| `src/Exception` | Exceções da aplicação (`ValidacaoException`, `CamposInvalidosException`, `AcessoRecusadoException`, `DataAccessException`) |
 | `src/Controller` | Controladores comuns (`InicioController`, login) |
 | `src/Controller/<Área>` | Controladores de cada área: `AdminGeral`, `Administracao`, `Terapeuticas`, `Stock` |
 | `src/Util` | Classes de apoio (`Env`, `Sessao`, `Vista`) |
