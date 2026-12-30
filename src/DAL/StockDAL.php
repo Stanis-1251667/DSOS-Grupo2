@@ -125,7 +125,13 @@ final class StockDAL implements IStockDAL
                   WHERE id_stock = ?",
                 [$idUtilizador, $quantidadeContada, $motivo, $idStock]
             );
-            $this->executar('UPDATE stock SET quantidade = ? WHERE id_stock = ?', [$quantidadeContada, $idStock]);
+            $this->executar(
+                'UPDATE stock
+                    SET quantidade = ?,
+                        data_encomenda = CASE WHEN ? > quantidade_minima THEN NULL ELSE data_encomenda END
+                  WHERE id_stock = ?',
+                [$quantidadeContada, $quantidadeContada, $idStock]
+            );
             $pdo->commit();
         } catch (DataAccessException $e) {
             $pdo->rollBack();
@@ -135,7 +141,13 @@ final class StockDAL implements IStockDAL
 
     public function definirMinimo(int $idStock, float $minimo): void
     {
-        $this->executar('UPDATE stock SET quantidade_minima = ? WHERE id_stock = ?', [$minimo, $idStock]);
+        $this->executar(
+            'UPDATE stock
+                SET quantidade_minima = ?,
+                    data_encomenda = CASE WHEN quantidade > ? THEN NULL ELSE data_encomenda END
+              WHERE id_stock = ?',
+            [$minimo, $minimo, $idStock]
+        );
     }
 
     public function listarStockDoLar(int $idLar, string $texto): array
