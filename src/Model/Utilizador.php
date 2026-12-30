@@ -18,6 +18,7 @@ final class Utilizador
     public string $passwordHash;
     public Perfil $perfil;
     public bool $ativo = true;
+    public bool $mudarPassword = true; // tem uma palavra-passe temporária
     public ?string $nomeLar = null;
     public ?bool $larAtivo = null;
 

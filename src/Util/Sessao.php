@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Util;
 
 /**
- * Sessão do utilizador autenticado. Guarda id_utilizador, nome, perfil, id_lar e nome_lar.
+ * Sessão do utilizador autenticado. Guarda id_utilizador, nome, perfil, id_lar, nome_lar e mudar_password.
  */
 final class Sessao
 {
@@ -74,5 +74,11 @@ final class Sessao
     public static function autenticado(): bool
     {
         return self::utilizador() !== null;
+    }
+
+    /** Diz se o utilizador ainda tem uma palavra-passe temporária. */
+    public static function temDeMudarPassword(): bool
+    {
+        return self::utilizador()['mudar_password'] ?? false;
     }
 }

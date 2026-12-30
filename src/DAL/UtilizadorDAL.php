@@ -28,9 +28,24 @@ final class UtilizadorDAL implements IUtilizadorDAL
         return $linha ? $this->criarUtilizador($linha) : null;
     }
 
+    public function obterPorId(int $idUtilizador): ?Utilizador
+    {
+        $linha = $this->executar(self::SELECT . ' WHERE utilizador.id_utilizador = ?', [$idUtilizador])->fetch();
+
+        return $linha ? $this->criarUtilizador($linha) : null;
+    }
+
     public function registarUltimoLogin(int $idUtilizador): void
     {
         $this->executar('UPDATE utilizador SET ultimo_login = NOW() WHERE id_utilizador = ?', [$idUtilizador]);
+    }
+
+    public function mudarPassword(int $idUtilizador, string $passwordHash): void
+    {
+        $this->executar(
+            'UPDATE utilizador SET password_hash = ?, mudar_password = FALSE WHERE id_utilizador = ?',
+            [$passwordHash, $idUtilizador]
+        );
     }
 
     /** Passa uma linha da tabela para um objeto Utilizador. */
@@ -44,6 +59,7 @@ final class UtilizadorDAL implements IUtilizadorDAL
         $utilizador->passwordHash = $linha['password_hash'];
         $utilizador->perfil = Perfil::from($linha['perfil']);
         $utilizador->ativo = (bool) $linha['ativo'];
+        $utilizador->mudarPassword = (bool) $linha['mudar_password'];
         $utilizador->nomeLar = $linha['nome_lar'];
         $utilizador->larAtivo = $linha['lar_ativo'] === null ? null : (bool) $linha['lar_ativo'];
 

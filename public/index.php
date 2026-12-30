@@ -18,6 +18,12 @@ if ($rota !== 'login' && !Sessao::autenticado()) {
     exit;
 }
 
+// Quem tem uma palavra-passe temporária só pode mudá-la ou sair (RF1.03).
+if (Sessao::temDeMudarPassword() && $rota !== 'conta/password' && $rota !== 'sair') {
+    header('Location: index.php?p=conta/password');
+    exit;
+}
+
 if (!is_string($rota) || !isset($rotas[$rota])) {
     http_response_code(404);
     echo 'Página não encontrada.';

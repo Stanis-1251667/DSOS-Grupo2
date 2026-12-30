@@ -31,11 +31,12 @@ final class LoginController
             try {
                 $utilizador = (new AutenticacaoBLL())->autenticar($nomeUtilizador, $this->texto('password'));
                 Sessao::entrar([
-                    'id_utilizador' => $utilizador->idUtilizador,
-                    'nome'          => $utilizador->nome,
-                    'perfil'        => $utilizador->perfil->value,
-                    'id_lar'        => $utilizador->idLar,
-                    'nome_lar'      => $utilizador->nomeLar,
+                    'id_utilizador'  => $utilizador->idUtilizador,
+                    'nome'           => $utilizador->nome,
+                    'perfil'         => $utilizador->perfil->value,
+                    'id_lar'         => $utilizador->idLar,
+                    'nome_lar'       => $utilizador->nomeLar,
+                    'mudar_password' => $utilizador->mudarPassword,
                 ]);
                 header('Location: index.php?p=inicio');
                 return;
