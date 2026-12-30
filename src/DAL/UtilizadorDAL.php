@@ -48,6 +48,74 @@ final class UtilizadorDAL implements IUtilizadorDAL
         );
     }
 
+    public function pesquisar(string $texto, ?int $idLar, ?Perfil $perfil, ?bool $ativo): array
+    {
+        // No LIKE, % e _ têm um significado especial; com \ antes contam como texto normal.
+        $procurar = '%' . addcslashes($texto, '%_\\') . '%';
+        $sql = self::SELECT . ' WHERE (utilizador.nome LIKE ? OR utilizador.nome_utilizador LIKE ?)';
+        $valores = [$procurar, $procurar];
+
+        if ($idLar !== null) {
+            $sql .= ' AND utilizador.id_lar = ?';
+            $valores[] = $idLar;
+        }
+        if ($perfil !== null) {
+            $sql .= ' AND utilizador.perfil = ?';
+            $valores[] = $perfil->value;
+        }
+        if ($ativo !== null) {
+            $sql .= ' AND utilizador.ativo = ?';
+            $valores[] = (int) $ativo;
+        }
+
+        $utilizadores = [];
+        foreach ($this->executar($sql . ' ORDER BY utilizador.nome', $valores)->fetchAll() as $linha) {
+            $utilizadores[] = $this->criarUtilizador($linha);
+        }
+        return $utilizadores;
+    }
+
+    public function obterAdministradorAtivo(int $idLar): ?Utilizador
+    {
+        $linha = $this->executar(
+            self::SELECT . ' WHERE utilizador.id_lar = ? AND utilizador.perfil = ? AND utilizador.ativo = TRUE',
+            [$idLar, Perfil::ADMIN_LAR->value]
+        )->fetch();
+
+        return $linha ? $this->criarUtilizador($linha) : null;
+    }
+
+    public function inserir(Utilizador $utilizador): int
+    {
+        $this->executar(
+            'INSERT INTO utilizador (id_lar, nome, nome_utilizador, email, password_hash, perfil, mudar_password)
+             VALUES (?, ?, ?, ?, ?, ?, TRUE)',
+            [
+                $utilizador->idLar,
+                $utilizador->nome,
+                $utilizador->nomeUtilizador,
+                $utilizador->email,
+                $utilizador->passwordHash,
+                $utilizador->perfil->value,
+            ]
+        );
+
+        return (int) ConexaoBD::get()->lastInsertId();
+    }
+
+    public function atualizar(Utilizador $utilizador): void
+    {
+        $this->executar(
+            'UPDATE utilizador SET nome = ?, email = ? WHERE id_utilizador = ?',
+            [$utilizador->nome, $utilizador->email, $utilizador->idUtilizador]
+        );
+    }
+
+    public function mudarEstado(int $idUtilizador, bool $ativo): void
+    {
+        $this->executar('UPDATE utilizador SET ativo = ? WHERE id_utilizador = ?', [(int) $ativo, $idUtilizador]);
+    }
+
     /** Passa uma linha da tabela para um objeto Utilizador. */
     private function criarUtilizador(array $linha): Utilizador
     {
@@ -56,10 +124,12 @@ final class UtilizadorDAL implements IUtilizadorDAL
         $utilizador->idLar = $linha['id_lar'];
         $utilizador->nome = $linha['nome'];
         $utilizador->nomeUtilizador = $linha['nome_utilizador'];
+        $utilizador->email = $linha['email'];
         $utilizador->passwordHash = $linha['password_hash'];
         $utilizador->perfil = Perfil::from($linha['perfil']);
         $utilizador->ativo = (bool) $linha['ativo'];
         $utilizador->mudarPassword = (bool) $linha['mudar_password'];
+        $utilizador->ultimoLogin = $linha['ultimo_login'];
         $utilizador->nomeLar = $linha['nome_lar'];
         $utilizador->larAtivo = $linha['lar_ativo'] === null ? null : (bool) $linha['lar_ativo'];
 

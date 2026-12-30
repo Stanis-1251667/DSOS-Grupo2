@@ -1,6 +1,7 @@
 <?php
 // Único ponto de entrada: escolhe o controlador pela rota (?p=...).
 
+use App\BLL\AutenticacaoBLL;
 use App\BLL\Permissoes;
 use App\Exception\AcessoRecusadoException;
 use App\Model\Enums\Perfil;
@@ -15,6 +16,13 @@ $rota = $_GET['p'] ?? 'inicio';
 // Sem sessão iniciada só se abre o login.
 if ($rota !== 'login' && !Sessao::autenticado()) {
     header('Location: index.php?p=login' . (Sessao::expirou() ? '&expirou=1' : ''));
+    exit;
+}
+
+// Se a conta ou o lar foram desativados entretanto, a sessão acaba logo.
+if ($rota !== 'login' && !(new AutenticacaoBLL())->podeContinuar(Sessao::utilizador()['id_utilizador'])) {
+    Sessao::sair();
+    header('Location: index.php?p=login&desativada=1');
     exit;
 }
 

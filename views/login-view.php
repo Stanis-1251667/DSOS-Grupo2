@@ -9,6 +9,8 @@ use App\Util\Vista; ?>
         <div class="mensagem mensagem-erro">&#10007; <?= Vista::e($erro) ?></div>
     <?php elseif ($expirou): ?>
         <div class="mensagem mensagem-aviso">&#9888; A sessão terminou após 30 minutos sem atividade. Entre de novo.</div>
+    <?php elseif ($desativada): ?>
+        <div class="mensagem mensagem-aviso">&#9888; A sua conta foi desativada. Fale com o administrador.</div>
     <?php endif; ?>
 
     <div class="campo">

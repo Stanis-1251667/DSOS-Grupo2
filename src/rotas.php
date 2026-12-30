@@ -13,5 +13,10 @@ return [
     'lares/editar' => [App\Controller\AdminGeral\LarController::class, 'editar'],
     'lares/desativar' => [App\Controller\AdminGeral\LarController::class, 'desativar'],
     'lares/reativar' => [App\Controller\AdminGeral\LarController::class, 'reativar'],
+    'contas' => [App\Controller\Administracao\ContaController::class, 'listar'],
+    'contas/nova' => [App\Controller\Administracao\ContaController::class, 'nova'],
+    'contas/editar' => [App\Controller\Administracao\ContaController::class, 'editar'],
+    'contas/desativar' => [App\Controller\Administracao\ContaController::class, 'desativar'],
+    'contas/reativar' => [App\Controller\Administracao\ContaController::class, 'reativar'],
     'inicio' => [InicioController::class, 'mostrar'],
 ];

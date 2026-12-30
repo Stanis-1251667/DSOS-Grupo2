@@ -8,6 +8,7 @@ use App\DAL\Interfaces\IUtilizadorDAL;
 use App\DAL\UtilizadorDAL;
 use App\Exception\AcessoRecusadoException;
 use App\Exception\CamposInvalidosException;
+use App\Exception\DataAccessException;
 use App\Exception\ValidacaoException;
 use App\Model\Utilizador;
 
@@ -42,6 +43,16 @@ final class AutenticacaoBLL
 
         $this->dal->registarUltimoLogin($utilizador->idUtilizador);
         return $utilizador;
+    }
+
+    /** Diz se a conta com sessão aberta ainda pode usar a aplicação: ela ou o lar podem ter sido desativados. */
+    public function podeContinuar(int $idUtilizador): bool
+    {
+        try {
+            return $this->dal->obterPorId($idUtilizador)?->podeEntrar() ?? false;
+        } catch (DataAccessException) {
+            return true; // sem base de dados não se sabe; a página que abrir mostra o erro
+        }
     }
 
     /**
