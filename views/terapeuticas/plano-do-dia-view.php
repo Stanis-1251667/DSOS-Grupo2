@@ -21,9 +21,21 @@ $linkDia = fn(string $mudanca) => 'index.php?' . http_build_query([
     'utente' => $idUtente,
     'estado' => $estado,
 ]);
+$linkToma = fn($toma, string $acao) => 'index.php?' . http_build_query([
+    'p' => "plano/$acao",
+    'terapeutica' => $toma->idTerapeutica,
+    'prevista' => $toma->dataHoraPrevista,
+    'utente' => $idUtente,
+    'estado' => $estado,
+]);
+$mensagens = ['administrada' => 'Toma registada como administrada.', 'nao-administrada' => 'Toma registada como não administrada.'];
 ?>
 <h2><?= Vista::e($titulo) ?></h2>
 <p class="subtitulo"><?= $diasSemana[(int) date('N', $momento)] . ', ' . date('d/m/Y', $momento) . ($hoje ? ' · hoje, ' . date('H:i') : '') ?></p>
+
+<?php if (isset($mensagens[$feito])): ?>
+    <div class="mensagem mensagem-ok">✔ <?= $mensagens[$feito] ?></div>
+<?php endif; ?>
 
 <div class="resumo resumo-plano">
     <?php foreach ($resumo as $nome => $total): ?>
@@ -86,6 +98,7 @@ $linkDia = fn(string $mudanca) => 'index.php?' . http_build_query([
                 <th>Quantidade</th>
                 <th>Via</th>
                 <th>Estado</th>
+                <th>Ações</th>
             </tr>
             <?php foreach ($tomas as $toma): ?>
                 <tr <?= $toma->emAtraso() ? 'class="atraso"' : '' ?>>
@@ -111,7 +124,13 @@ $linkDia = fn(string $mudanca) => 'index.php?' . http_build_query([
                             <?php if ($toma->validada): ?>
                                 <span class="estado estado-validada">✔✔ Validada</span>
                             <?php endif; ?>
-                            <div class="texto-2"><?= Vista::e(implode(' · ', array_filter([$toma->motivoTexto(), date('H:i', strtotime($toma->dataHoraReal)), $toma->nomeTecnico]))) ?></div>
+                            <div class="texto-2"><?= Vista::e(implode(' · ', array_filter([$toma->motivoTexto(), $toma->observacoes, date('H:i', strtotime($toma->dataHoraReal)), $toma->nomeTecnico]))) ?></div>
+                        <?php endif; ?>
+                    </td>
+                    <td class="acoes-toma">
+                        <?php if ($toma->pendente() && $registar): ?>
+                            <a href="<?= Vista::e($linkToma($toma, 'administrar')) ?>" class="botao botao-pequeno">Administrar</a>
+                            <a href="<?= Vista::e($linkToma($toma, 'nao-administrada')) ?>" class="botao botao-pequeno botao-secundario">Não administrada</a>
                         <?php endif; ?>
                     </td>
                 </tr>

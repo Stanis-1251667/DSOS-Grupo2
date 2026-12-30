@@ -30,6 +30,8 @@ final class TomaPlano
     public ?EstadoToma $estado = null; // null se estiver pendente
     public bool $sos = false;
     public ?string $motivo = null;
+    public ?string $observacoes = null;
+    public ?string $indicacoes = null; // observações da terapêutica
     public ?string $dataHoraReal = null;
     public ?string $nomeTecnico = null;
     public bool $validada = false;
