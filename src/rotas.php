@@ -8,4 +8,5 @@ use App\Controller\Stock\StockUtenteController;
 return [
     'inicio' => [InicioController::class, 'mostrar'],
     'stock/utente' => [StockUtenteController::class, 'mostrar'],
+    'stock/utente/entrada' => [StockUtenteController::class, 'registarEntrada'],
 ];

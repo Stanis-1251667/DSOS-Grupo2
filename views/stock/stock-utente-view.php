@@ -8,6 +8,9 @@ $textosTipo = ['ENTRADA' => 'Entrada', 'SAIDA' => 'Saída', 'ACERTO' => 'Acerto'
 ?>
 <h2><?= $nomeUtente === '' ? 'Stock do utente' : 'Stock de ' . Vista::e($nomeUtente) ?></h2>
 
+<?php if ($mensagem !== ''): ?>
+    <div class="mensagem mensagem-ok">✔ <?= Vista::e($mensagem) ?></div>
+<?php endif; ?>
 <?php if ($erro !== ''): ?>
     <div class="mensagem mensagem-erro">✖ <?= Vista::e($erro) ?></div>
 <?php endif; ?>
@@ -54,6 +57,36 @@ $textosTipo = ['ENTRADA' => 'Entrada', 'SAIDA' => 'Saída', 'ACERTO' => 'Acerto'
                 <?php endforeach; ?>
             </table>
         <?php endif; ?>
+    </section>
+
+    <section class="cartao">
+        <h3>Registar entrada</h3>
+        <form method="post" action="index.php?p=stock/utente/entrada">
+            <input type="hidden" name="utente" value="<?= $idUtente ?>">
+            <div class="filtros">
+                <div>
+                    <label for="medicamento">Medicamento</label>
+                    <select id="medicamento" name="medicamento" required>
+                        <option value="">Escolha o medicamento</option>
+                        <?php foreach ($medicamentos as $id => $nome): ?>
+                            <option value="<?= $id ?>" <?= (string) $id === ($dados['medicamento'] ?? '') ? 'selected' : '' ?>><?= Vista::e($nome) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div>
+                    <label for="quantidade">Quantidade</label>
+                    <input id="quantidade" name="quantidade" type="number" min="0.01" max="99999" step="0.01" required value="<?= Vista::e($dados['quantidade'] ?? '') ?>">
+                </div>
+                <div>
+                    <label for="preco">Preço unitário (€)</label>
+                    <input id="preco" name="preco" type="number" min="0" max="99999" step="0.0001" required value="<?= Vista::e($dados['preco'] ?? '') ?>">
+                </div>
+                <div>
+                    <label>&nbsp;</label>
+                    <button type="submit" class="botao">Registar entrada</button>
+                </div>
+            </div>
+        </form>
     </section>
 
     <section class="cartao">

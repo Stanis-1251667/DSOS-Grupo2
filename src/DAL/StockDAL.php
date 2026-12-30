@@ -70,6 +70,49 @@ final class StockDAL implements IStockDAL
         return $movimentos;
     }
 
+    public function listarMedicamentos(int $idUtente): array
+    {
+        $comando = $this->executar(
+            'SELECT id_medicamento, nome, dose
+               FROM medicamento
+              WHERE ativo = TRUE
+                 OR id_medicamento IN (SELECT id_medicamento FROM stock WHERE id_utente = ?)
+              ORDER BY nome, dose',
+            [$idUtente]
+        );
+
+        $medicamentos = [];
+        foreach ($comando->fetchAll() as $linha) {
+            $medicamentos[$linha['id_medicamento']] = $linha['nome'] . ' ' . $linha['dose'];
+        }
+        return $medicamentos;
+    }
+
+    public function registarEntrada(int $idUtente, int $idMedicamento, float $quantidade, float $preco, int $idUtilizador): void
+    {
+        $pdo = ConexaoBD::get();
+        $pdo->beginTransaction();
+        try {
+            $this->executar(
+                'INSERT INTO stock (id_utente, id_medicamento, quantidade, preco_unitario)
+                 VALUES (?, ?, ?, ?)
+                 ON DUPLICATE KEY UPDATE quantidade = quantidade + ?, preco_unitario = ?, data_encomenda = NULL',
+                [$idUtente, $idMedicamento, $quantidade, $preco, $quantidade, $preco]
+            );
+            $this->executar(
+                "INSERT INTO movimento_stock (id_stock, id_utilizador, tipo, quantidade, preco_unitario)
+                 SELECT id_stock, ?, 'ENTRADA', ?, ?
+                   FROM stock
+                  WHERE id_utente = ? AND id_medicamento = ?",
+                [$idUtilizador, $quantidade, $preco, $idUtente, $idMedicamento]
+            );
+            $pdo->commit();
+        } catch (DataAccessException $e) {
+            $pdo->rollBack();
+            throw $e;
+        }
+    }
+
     /** Passa uma linha da tabela para um objeto MovimentoStock. */
     private function criarMovimento(array $linha): MovimentoStock
     {

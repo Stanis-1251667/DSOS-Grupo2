@@ -18,6 +18,7 @@ final class StockBLL
 
     private IStockDAL $dal;
     private int $idLar;
+    private int $idUtilizador;
 
     /** @param array|null $utilizador o utilizador da sessão */
     public function __construct(?array $utilizador, ?IStockDAL $dal = null)
@@ -27,6 +28,7 @@ final class StockBLL
         }
 
         $this->idLar = (int) $utilizador['id_lar'];
+        $this->idUtilizador = (int) $utilizador['id_utilizador'];
         $this->dal = $dal ?? new StockDAL();
     }
 
@@ -46,6 +48,43 @@ final class StockBLL
     {
         $this->exigirUtenteDoLar($idUtente);
         return $this->dal->listarMovimentos($idUtente, self::MAXIMO_MOVIMENTOS);
+    }
+    public function listarMedicamentos(int $idUtente): array
+    {
+        $this->exigirUtenteDoLar($idUtente);
+        return $this->dal->listarMedicamentos($idUtente);
+    }
+
+    /** Regista os medicamentos que chegaram para um utente, com os dados do formulário. */
+    public function registarEntrada(int $idUtente, array $dados): void
+    {
+        $medicamentos = $this->listarMedicamentos($idUtente);
+        $idMedicamento = (int) ($dados['medicamento'] ?? 0);
+        if (!isset($medicamentos[$idMedicamento])) {
+            throw new ValidacaoException('Escolha o medicamento.');
+        }
+
+        $quantidade = $this->lerNumero($dados['quantidade'] ?? '', 2);
+        if ($quantidade === null || $quantidade <= 0) {
+            throw new ValidacaoException('A quantidade tem de ser um número maior do que 0, até 2 casas decimais.');
+        }
+
+        $preco = $this->lerNumero($dados['preco'] ?? '', 4);
+        if ($preco === null) {
+            throw new ValidacaoException('O preço tem de ser um número que não seja negativo, até 4 casas decimais.');
+        }
+
+        $this->dal->registarEntrada($idUtente, $idMedicamento, $quantidade, $preco, $this->idUtilizador);
+    }
+
+    /** Passa o texto do formulário para número. Devolve null se não for válido ou for negativo. */
+    private function lerNumero(string $texto, int $casasDecimais): ?float
+    {
+        $texto = str_replace(',', '.', trim($texto));
+        if (!preg_match('/^[0-9]{1,5}(\.[0-9]{1,' . $casasDecimais . '})?$/', $texto)) {
+            return null;
+        }
+        return (float) $texto;
     }
 
     /** Impede que se veja o stock de outro lar ao mudar o id no endereço. */
