@@ -8,5 +8,10 @@ return [
     'login' => [App\Controller\LoginController::class, 'entrar'],
     'sair' => [App\Controller\LoginController::class, 'sair'],
     'conta/password' => [App\Controller\MudarPasswordController::class, 'mudar'],
+    'lares' => [App\Controller\AdminGeral\LarController::class, 'listar'],
+    'lares/novo' => [App\Controller\AdminGeral\LarController::class, 'novo'],
+    'lares/editar' => [App\Controller\AdminGeral\LarController::class, 'editar'],
+    'lares/desativar' => [App\Controller\AdminGeral\LarController::class, 'desativar'],
+    'lares/reativar' => [App\Controller\AdminGeral\LarController::class, 'reativar'],
     'inicio' => [InicioController::class, 'mostrar'],
 ];
