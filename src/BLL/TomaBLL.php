@@ -23,6 +23,7 @@ use DateTimeImmutable;
 final class TomaBLL
 {
     private const MYSQL_VALOR_REPETIDO = 1062;
+    private const DIAS_HISTORICO = 7;
     private const DIAS_SOS = 4; // chega para o maior intervalo mínimo, que é de 72 horas
 
     private ITomaDAL $dal;
@@ -58,6 +59,30 @@ final class TomaBLL
             [$a->dataHoraPrevista, $a->nomeUtente, $a->nomeMedicamento]
             <=> [$b->dataHoraPrevista, $b->nomeUtente, $b->nomeMedicamento]);
         return $tomas;
+    }
+
+    /**
+     * Datas do histórico pedidas no endereço. Sem datas válidas, são os últimos 7 dias.
+     *
+     * @return string[] primeiro e último dia (AAAA-MM-DD)
+     */
+    public function lerPeriodo(mixed $de, mixed $ate): array
+    {
+        $ate = $this->lerDia($ate);
+        $inicio = $this->lerDia($de);
+        if ($inicio !== $de) {
+            $inicio = date('Y-m-d', strtotime($ate . ' -' . (self::DIAS_HISTORICO - 1) . ' days'));
+        }
+        return [$inicio, $ate];
+    }
+
+    /** @return TomaPlano[] tomas registadas do utente entre os dois dias, das mais recentes para as mais antigas */
+    public function historico(int $idUtente, string $de, string $ate): array
+    {
+        if ($de > $ate) {
+            throw new ValidacaoException('A primeira data não pode ser depois da segunda.');
+        }
+        return $this->dal->listarHistorico($idUtente, $this->idLar, $de, $ate);
     }
 
     /** Fica só com as tomas do utente e do estado escolhidos. 0 e '' não filtram. */

@@ -24,12 +24,14 @@ final class TomaDAL implements ITomaDAL
     private const SELECT_REGISTADAS =
         'SELECT toma.*, terapeutica.observacoes AS indicacoes, terapeutica.id_medicamento, utente.id_utente,
                 utente.nome AS nome_utente, utente.ativo AS utente_ativo, medicamento.nome AS nome_medicamento,
-                medicamento.dose, medicamento.via_toma, medicamento.forma, utilizador.nome AS nome_tecnico
+                medicamento.dose, medicamento.via_toma, medicamento.forma, utilizador.nome AS nome_tecnico,
+                validador.nome AS nome_validador
            FROM toma
            JOIN terapeutica ON terapeutica.id_terapeutica = toma.id_terapeutica
            JOIN utente ON utente.id_utente = terapeutica.id_utente
            JOIN medicamento ON medicamento.id_medicamento = terapeutica.id_medicamento
            JOIN utilizador ON utilizador.id_utilizador = toma.id_utilizador_registo
+           LEFT JOIN utilizador AS validador ON validador.id_utilizador = toma.id_utilizador_validacao
           WHERE utente.id_lar = ?';
 
     public function listarRegistadas(int $idLar, string $dia): array
@@ -45,6 +47,18 @@ final class TomaDAL implements ITomaDAL
             $tomas[] = $this->criarRegistada($linha);
         }
         return $tomas;
+    }
+
+    public function listarHistorico(int $idUtente, int $idLar, string $de, string $ate): array
+    {
+        $comando = $this->executar(
+            self::SELECT_REGISTADAS
+            . ' AND utente.id_utente = ?
+                AND toma.data_hora_prevista >= ? AND toma.data_hora_prevista < DATE_ADD(?, INTERVAL 1 DAY)
+              ORDER BY toma.data_hora_prevista DESC, medicamento.nome',
+            [$idLar, $idUtente, $de, $ate]
+        );
+        return array_map($this->criarRegistada(...), $comando->fetchAll());
     }
 
     public function obterRegistada(int $idToma, int $idLar): ?TomaPlano
@@ -203,6 +217,7 @@ final class TomaDAL implements ITomaDAL
         $toma->dataHoraReal = $linha['data_hora_real'];
         $toma->nomeTecnico = $linha['nome_tecnico'];
         $toma->validada = (bool) $linha['validada'];
+        $toma->nomeValidador = $linha['nome_validador'];
         return $toma;
     }
 

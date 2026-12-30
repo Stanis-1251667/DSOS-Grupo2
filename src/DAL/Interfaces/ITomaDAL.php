@@ -15,6 +15,9 @@ interface ITomaDAL
     /** @return TomaPlano[] tomas marcadas para o dia (AAAA-MM-DD) que ainda não foram registadas */
     public function listarPendentes(int $idLar, string $dia): array;
 
+    /** @return TomaPlano[] tomas registadas de um utente do lar entre dois dias, das mais recentes para as mais antigas */
+    public function listarHistorico(int $idUtente, int $idLar, string $de, string $ate): array;
+
     /** Toma já registada de um utente do lar; null se não existir. */
     public function obterRegistada(int $idToma, int $idLar): ?TomaPlano;
 

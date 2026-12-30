@@ -98,6 +98,7 @@ $mensagens = [
             <a href="index.php?p=plano" class="botao botao-pequeno botao-secundario">Hoje</a>
         <?php endif; ?>
         <a href="<?= Vista::e($linkDia('+1 day')) ?>" class="botao botao-pequeno botao-secundario">Dia seguinte ›</a>
+        <a href="index.php?p=tomas/historico<?= $idUtente === 0 ? '' : '&amp;utente=' . $idUtente ?>" class="botao botao-pequeno botao-secundario">Histórico de tomas</a>
     </p>
 
     <?php if ($vazio): ?>
@@ -118,7 +119,7 @@ $mensagens = [
             <?php foreach ($tomas as $toma): ?>
                 <tr <?= $toma->emAtraso() ? 'class="atraso"' : '' ?>>
                     <td><?= date('H:i', strtotime($toma->dataHoraPrevista)) ?></td>
-                    <td><?= Vista::e($toma->nomeUtente) ?></td>
+                    <td><a href="index.php?p=tomas/historico&amp;utente=<?= $toma->idUtente ?>" title="Ver o histórico de tomas"><?= Vista::e($toma->nomeUtente) ?></a></td>
                     <td><?= Vista::e($toma->nomeMedicamento . ' ' . $toma->dose) ?></td>
                     <td><?= Vista::e($toma->quantidadeTexto()) ?></td>
                     <td><?= $toma->viaToma->texto() ?></td>

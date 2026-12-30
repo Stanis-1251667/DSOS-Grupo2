@@ -37,6 +37,7 @@ final class TomaPlano
     public ?string $dataHoraReal = null;
     public ?string $nomeTecnico = null;
     public bool $validada = false;
+    public ?string $nomeValidador = null; // técnico que a validou
     public bool $semStock = false; // o stock do utente não chega para esta toma
 
     public function pendente(): bool
