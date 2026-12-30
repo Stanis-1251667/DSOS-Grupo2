@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace App\DAL\Interfaces;
 
-/**
- * Acesso aos stocks guardados.
- */
 interface IStockDAL
 {
     public function listarPorUtente(int $idUtente): array;
@@ -26,4 +23,8 @@ interface IStockDAL
     public function listarStockDoLar(int $idLar, string $texto): array;
 
     public function listarPorMedicamento(int $idLar, int $idMedicamento): array;
+
+    public function listarAEncomendar(int $idLar): array;
+
+    public function mudarEncomenda(int $idStock, bool $encomendado): void;
 }

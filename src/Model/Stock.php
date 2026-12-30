@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace App\Model;
 
-/**
- * Quantidade que um utente tem de um medicamento.
- */
 final class Stock
 {
     public ?int $idStock = null;
@@ -19,6 +16,7 @@ final class Stock
     public float $quantidadeMinima = 0;
     public ?float $precoUnitario = null;
     public ?string $dataEncomenda = null;
+    public bool $sos = false;
 
     public function estado(): string
     {

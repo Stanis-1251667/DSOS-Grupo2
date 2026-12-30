@@ -65,7 +65,10 @@
                      <td><a href="index.php?p=stock/utente&amp;utente=<?= $stock->idUtente ?>"><?= Vista::e($stock->nomeUtente) ?></a></td>
                      <td class="coluna-numero"><?= Formato::quantidade($stock->quantidade) ?></td>
                      <td class="coluna-numero"><?= Formato::quantidade($stock->quantidadeMinima) ?></td>
-                     <td><span class="estado estado-<?= $stock->estado() ?>"><?= $textosEstado[$stock->estado()] ?></span></td>
+                     <td>
+                        <span class="estado estado-<?= $stock->estado() ?>"><?= $textosEstado[$stock->estado()] ?></span>
+                        <?php if ($stock->estado() !== 'ok' && $stock->dataEncomenda !== null): ?>Encomendado<?php endif; ?>
+                    </td>
                  </tr>
              <?php endforeach; ?>
          </table>

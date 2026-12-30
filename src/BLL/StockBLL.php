@@ -10,9 +10,6 @@ use App\Exception\AcessoRecusadoException;
 use App\Exception\ValidacaoException;
 use App\Model\Stock;
 
-/**
- * Regras dos stocks. Só os técnicos os gerem, e apenas os dos utentes do seu lar.
- */
 final class StockBLL
 {
     private const MAXIMO_MOVIMENTOS = 10;
@@ -21,7 +18,6 @@ final class StockBLL
     private int $idLar;
     private int $idUtilizador;
 
-    /** @param array|null $utilizador o utilizador da sessão */
     public function __construct(?array $utilizador, ?IStockDAL $dal = null)
     {
         if ($utilizador === null || $utilizador['perfil'] !== 'TECNICO') {
@@ -33,7 +29,6 @@ final class StockBLL
         $this->dal = $dal ?? new StockDAL();
     }
 
-    /** Utentes ativos do lar do técnico, no formato id => nome. */
     public function listarUtentes(): array
     {
         return $this->dal->listarUtentes($this->idLar);
@@ -50,6 +45,7 @@ final class StockBLL
         $this->exigirUtenteDoLar($idUtente);
         return $this->dal->listarMovimentos($idUtente, self::MAXIMO_MOVIMENTOS);
     }
+
     public function listarMedicamentos(int $idUtente): array
     {
         $this->exigirUtenteDoLar($idUtente);
@@ -66,7 +62,22 @@ final class StockBLL
         return $this->dal->listarPorMedicamento($this->idLar, $idMedicamento);
     }
 
-    /** Regista os medicamentos que chegaram para um utente, com os dados do formulário. */
+    public function listarAEncomendar(): array
+    {
+        return $this->dal->listarAEncomendar($this->idLar);
+    }
+
+    public function mudarEncomenda(int $idStock, bool $encomendado): void
+    {
+        foreach ($this->listarAEncomendar() as $stock) {
+            if ($stock->idStock === $idStock) {
+                $this->dal->mudarEncomenda($idStock, $encomendado);
+                return;
+            }
+        }
+        throw new ValidacaoException('Este medicamento já não está na lista a encomendar.');
+    }
+
     public function registarEntrada(int $idUtente, array $dados): void
     {
         $medicamentos = $this->listarMedicamentos($idUtente);
@@ -88,7 +99,6 @@ final class StockBLL
         $this->dal->registarEntrada($idUtente, $idMedicamento, $quantidade, $preco, $this->idUtilizador);
     }
 
-    /** Corrige a quantidade de um stock para a que o técnico contou no armário. */
     public function acertar(int $idUtente, array $dados): void
     {
         $stock = $this->procurarStock($idUtente, (int) ($dados['stock'] ?? 0));
@@ -109,7 +119,6 @@ final class StockBLL
         $this->dal->acertar($stock->idStock, $contada, $motivo, $this->idUtilizador);
     }
 
-    /** Quando a quantidade chega ao mínimo, o medicamento aparece na lista a encomendar. */
     public function definirMinimo(int $idUtente, array $dados): void
     {
         $stock = $this->procurarStock($idUtente, (int) ($dados['stock'] ?? 0));
@@ -132,7 +141,6 @@ final class StockBLL
         throw new ValidacaoException('Escolha o medicamento.');
     }
 
-    /** Passa o texto do formulário para número. Devolve null se não for válido ou for negativo. */
     private function lerNumero(string $texto, int $casasDecimais): ?float
     {
         $texto = str_replace(',', '.', trim($texto));
@@ -142,7 +150,6 @@ final class StockBLL
         return (float) $texto;
     }
 
-    /** Impede que se veja o stock de outro lar ao mudar o id no endereço. */
     private function exigirUtenteDoLar(int $idUtente): void
     {
         $utentes = $this->listarUtentes();

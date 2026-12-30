@@ -8,9 +8,6 @@ use App\BLL\StockBLL;
 use App\Util\Sessao;
 use App\Util\Vista;
 
-/**
- * Stock geral do lar e a quantidade que pertence a cada utente.
- */
 final class StockLarController
 {
     public function mostrar(): void
