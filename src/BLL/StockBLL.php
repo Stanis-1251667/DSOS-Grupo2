@@ -56,6 +56,16 @@ final class StockBLL
         return $this->dal->listarMedicamentos($idUtente);
     }
 
+    public function listarStockDoLar(string $texto): array
+    {
+        return $this->dal->listarStockDoLar($this->idLar, $texto);
+    }
+
+    public function listarPorMedicamento(int $idMedicamento): array
+    {
+        return $this->dal->listarPorMedicamento($this->idLar, $idMedicamento);
+    }
+
     /** Regista os medicamentos que chegaram para um utente, com os dados do formulário. */
     public function registarEntrada(int $idUtente, array $dados): void
     {

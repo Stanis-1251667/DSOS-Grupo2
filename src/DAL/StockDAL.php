@@ -8,6 +8,7 @@ use App\DAL\Interfaces\IStockDAL;
 use App\Exception\DataAccessException;
 use App\Model\MovimentoStock;
 use App\Model\Stock;
+use App\Model\StockLar;
 use PDOException;
 use PDOStatement;
 
@@ -16,10 +17,12 @@ use PDOStatement;
  */
 final class StockDAL implements IStockDAL
 {
+    private const NOME_COM_MARCA = "CONCAT(medicamento.nome, ' (', medicamento.marca, ')')";
+
     public function listarPorUtente(int $idUtente): array
     {
         $comando = $this->executar(
-            'SELECT stock.*, medicamento.nome AS nome_medicamento, medicamento.dose
+            'SELECT stock.*, ' . self::NOME_COM_MARCA . ' AS nome_medicamento, medicamento.dose
                FROM stock
                JOIN medicamento ON medicamento.id_medicamento = stock.id_medicamento
               WHERE stock.id_utente = ?
@@ -51,7 +54,7 @@ final class StockDAL implements IStockDAL
     public function listarMovimentos(int $idUtente, int $maximo): array
     {
         $comando = $this->executar(
-            'SELECT movimento_stock.*, medicamento.nome AS nome_medicamento, medicamento.dose,
+            'SELECT movimento_stock.*, ' . self::NOME_COM_MARCA . ' AS nome_medicamento, medicamento.dose,
                     utilizador.nome AS nome_tecnico
                FROM movimento_stock
                JOIN stock ON stock.id_stock = movimento_stock.id_stock
@@ -73,7 +76,7 @@ final class StockDAL implements IStockDAL
     public function listarMedicamentos(int $idUtente): array
     {
         $comando = $this->executar(
-            'SELECT id_medicamento, nome, dose
+            'SELECT id_medicamento, ' . self::NOME_COM_MARCA . ' AS nome, dose
                FROM medicamento
               WHERE ativo = TRUE
                  OR id_medicamento IN (SELECT id_medicamento FROM stock WHERE id_utente = ?)
@@ -139,6 +142,60 @@ final class StockDAL implements IStockDAL
         $this->executar('UPDATE stock SET quantidade_minima = ? WHERE id_stock = ?', [$minimo, $idStock]);
     }
 
+    public function listarStockDoLar(int $idLar, string $texto): array
+    {
+        // No LIKE, % e _ têm um significado especial; com \ antes contam como texto normal.
+        $procurar = '%' . addcslashes($texto, '%_\\') . '%';
+        $comando = $this->executar(
+            'SELECT medicamento.id_medicamento, ' . self::NOME_COM_MARCA . ' AS nome_medicamento, medicamento.dose,
+                    SUM(stock.quantidade) AS quantidade_total,
+                    COUNT(*) AS total_utentes,
+                    COUNT(CASE WHEN stock.quantidade <= stock.quantidade_minima
+                                AND stock.data_encomenda IS NULL THEN 1 END) AS total_a_encomendar
+               FROM stock
+               JOIN utente ON utente.id_utente = stock.id_utente
+               JOIN medicamento ON medicamento.id_medicamento = stock.id_medicamento
+              WHERE utente.id_lar = ? AND utente.ativo = TRUE
+                AND (medicamento.nome LIKE ? OR medicamento.principio_ativo LIKE ?)
+              GROUP BY medicamento.id_medicamento
+              ORDER BY medicamento.nome, medicamento.dose',
+            [$idLar, $procurar, $procurar]
+        );
+
+        $totais = [];
+        foreach ($comando->fetchAll() as $linha) {
+            $total = new StockLar();
+            $total->idMedicamento = $linha['id_medicamento'];
+            $total->nomeMedicamento = $linha['nome_medicamento'];
+            $total->dose = $linha['dose'];
+            $total->quantidadeTotal = (float) $linha['quantidade_total'];
+            $total->totalUtentes = $linha['total_utentes'];
+            $total->totalAEncomendar = $linha['total_a_encomendar'];
+            $totais[] = $total;
+        }
+        return $totais;
+    }
+
+    public function listarPorMedicamento(int $idLar, int $idMedicamento): array
+    {
+        $comando = $this->executar(
+            'SELECT stock.*, ' . self::NOME_COM_MARCA . ' AS nome_medicamento, medicamento.dose,
+                    utente.nome AS nome_utente
+               FROM stock
+               JOIN utente ON utente.id_utente = stock.id_utente
+               JOIN medicamento ON medicamento.id_medicamento = stock.id_medicamento
+              WHERE utente.id_lar = ? AND utente.ativo = TRUE AND stock.id_medicamento = ?
+              ORDER BY stock.quantidade DESC, utente.nome',
+            [$idLar, $idMedicamento]
+        );
+
+        $stocks = [];
+        foreach ($comando->fetchAll() as $linha) {
+            $stocks[] = $this->criarStock($linha);
+        }
+        return $stocks;
+    }
+
     /** Passa uma linha da tabela para um objeto MovimentoStock. */
     private function criarMovimento(array $linha): MovimentoStock
     {
@@ -167,6 +224,7 @@ final class StockDAL implements IStockDAL
         $stock = new Stock();
         $stock->idStock = $linha['id_stock'];
         $stock->idUtente = $linha['id_utente'];
+        $stock->nomeUtente = $linha['nome_utente'] ?? '';
         $stock->idMedicamento = $linha['id_medicamento'];
         $stock->nomeMedicamento = $linha['nome_medicamento'];
         $stock->dose = $linha['dose'];
