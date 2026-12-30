@@ -22,4 +22,8 @@ interface IStockDAL
     public function acertar(int $idStock, float $quantidadeContada, string $motivo, int $idUtilizador): void;
 
     public function definirMinimo(int $idStock, float $minimo): void;
+
+    public function listarStockDoLar(int $idLar, string $texto): array;
+
+    public function listarPorMedicamento(int $idLar, int $idMedicamento): array;
 }

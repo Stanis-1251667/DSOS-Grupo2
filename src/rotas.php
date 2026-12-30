@@ -3,6 +3,7 @@
 // Ao criar um ecrã novo, junta aqui a rota (ex.: 'stock/ver' => [App\Controller\Stock\VerStockController::class, 'mostrar']).
 
 use App\Controller\InicioController;
+use App\Controller\Stock\StockLarController;
 use App\Controller\Stock\StockUtenteController;
 
 return [
@@ -19,4 +20,5 @@ return [
     'stock/utente/entrada' => [StockUtenteController::class, 'registarEntrada'],
     'stock/utente/acerto' => [StockUtenteController::class, 'acertar'],
     'stock/utente/minimo' => [StockUtenteController::class, 'definirMinimo'],
+    'stock/lar' => [StockLarController::class, 'mostrar'],
 ];

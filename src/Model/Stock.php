@@ -9,15 +9,16 @@ namespace App\Model;
  */
 final class Stock
 {
-    public ?int $idStock = null; // null enquanto não está gravado
+    public ?int $idStock = null;
     public int $idUtente;
+    public string $nomeUtente = '';
     public int $idMedicamento;
     public string $nomeMedicamento;
     public string $dose;
     public float $quantidade = 0;
     public float $quantidadeMinima = 0;
-    public ?float $precoUnitario = null; // o da última entrada
-    public ?string $dataEncomenda = null; // null se não está encomendado
+    public ?float $precoUnitario = null;
+    public ?string $dataEncomenda = null;
 
     public function estado(): string
     {
