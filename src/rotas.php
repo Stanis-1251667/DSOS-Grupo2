@@ -3,7 +3,9 @@
 // Ao criar um ecrã novo, junta aqui a rota (ex.: 'stock/ver' => [App\Controller\Stock\VerStockController::class, 'mostrar']).
 
 use App\Controller\InicioController;
+use App\Controller\Stock\StockUtenteController;
 
 return [
     'inicio' => [InicioController::class, 'mostrar'],
+    'stock/utente' => [StockUtenteController::class, 'mostrar'],
 ];
