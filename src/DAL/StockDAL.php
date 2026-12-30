@@ -222,6 +222,41 @@ final class StockDAL implements IStockDAL
         $this->executar('UPDATE stock SET data_encomenda = ? WHERE id_stock = ?', [$data, $idStock]);
     }
 
+    public function obterQuantidade(int $idUtente, int $idMedicamento): float
+    {
+        $comando = $this->executar(
+            'SELECT quantidade FROM stock WHERE id_utente = ? AND id_medicamento = ?',
+            [$idUtente, $idMedicamento]
+        );
+        return (float) $comando->fetchColumn();
+    }
+
+    public function descontar(int $idUtente, int $idMedicamento, float $quantidade, int $idToma, int $idUtilizador): bool
+    {
+        if (!ConexaoBD::get()->inTransaction()) {
+            throw new DataAccessException('O stock só pode ser descontado dentro da transação que valida a toma.');
+        }
+
+        $comando = $this->executar(
+            'UPDATE stock
+                SET quantidade = quantidade - ?
+              WHERE id_utente = ? AND id_medicamento = ? AND quantidade >= ?',
+            [$quantidade, $idUtente, $idMedicamento, $quantidade]
+        );
+        if ($comando->rowCount() === 0) {
+            return false;
+        }
+
+        $this->executar(
+            "INSERT INTO movimento_stock (id_stock, id_toma, id_utilizador, tipo, quantidade, preco_unitario)
+             SELECT id_stock, ?, ?, 'SAIDA', ?, preco_unitario
+               FROM stock
+              WHERE id_utente = ? AND id_medicamento = ?",
+            [$idToma, $idUtilizador, $quantidade, $idUtente, $idMedicamento]
+        );
+        return true;
+    }
+
     private function criarMovimento(array $linha): MovimentoStock
     {
         $movimento = new MovimentoStock();
