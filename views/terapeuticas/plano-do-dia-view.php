@@ -1,0 +1,121 @@
+<?php
+
+use App\Model\Enums\EstadoToma;
+use App\Util\Vista;
+
+$diasSemana = [1 => 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado', 'Domingo'];
+$estados = [
+    '' => 'Todos',
+    'pendente' => 'Pendente',
+    'atraso' => 'Em atraso',
+    'administrada' => 'Administrada',
+    'nao-administrada' => 'Não administrada',
+    'validada' => 'Validada',
+    'sos' => 'SOS',
+];
+$momento = strtotime($dia);
+$hoje = $dia === date('Y-m-d');
+$linkDia = fn(string $mudanca) => 'index.php?' . http_build_query([
+    'p' => 'plano',
+    'dia' => date('Y-m-d', strtotime("$dia $mudanca")),
+    'utente' => $idUtente,
+    'estado' => $estado,
+]);
+?>
+<h2><?= Vista::e($titulo) ?></h2>
+<p class="subtitulo"><?= $diasSemana[(int) date('N', $momento)] . ', ' . date('d/m/Y', $momento) . ($hoje ? ' · hoje, ' . date('H:i') : '') ?></p>
+
+<div class="resumo resumo-plano">
+    <?php foreach ($resumo as $nome => $total): ?>
+        <div class="cartao">
+            <div class="numero"><?= $total ?></div><?= $nome ?>
+        </div>
+    <?php endforeach; ?>
+</div>
+
+<div class="cartao plano">
+    <form method="get" action="index.php">
+        <input type="hidden" name="p" value="plano">
+        <div class="filtros">
+            <div>
+                <label for="dia">Data</label>
+                <input type="date" id="dia" name="dia" value="<?= $dia ?>">
+            </div>
+            <div>
+                <label for="utente">Utente</label>
+                <select id="utente" name="utente">
+                    <option value="0">Todos</option>
+                    <?php foreach ($utentes as $id => $nome): ?>
+                        <option value="<?= $id ?>" <?= $id === $idUtente ? 'selected' : '' ?>><?= Vista::e($nome) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <div>
+                <label for="estado">Estado</label>
+                <select id="estado" name="estado">
+                    <?php foreach ($estados as $valor => $texto): ?>
+                        <option value="<?= $valor ?>" <?= $valor === $estado ? 'selected' : '' ?>><?= $texto ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <div>
+                <label>&nbsp;</label>
+                <button type="submit" class="botao">Filtrar</button>
+            </div>
+        </div>
+    </form>
+
+    <p>
+        <a href="<?= Vista::e($linkDia('-1 day')) ?>" class="botao botao-pequeno botao-secundario">‹ Dia anterior</a>
+        <?php if (!$hoje): ?>
+            <a href="index.php?p=plano" class="botao botao-pequeno botao-secundario">Hoje</a>
+        <?php endif; ?>
+        <a href="<?= Vista::e($linkDia('+1 day')) ?>" class="botao botao-pequeno botao-secundario">Dia seguinte ›</a>
+    </p>
+
+    <?php if ($vazio): ?>
+        <p>Não há tomas previstas para este dia.</p>
+    <?php elseif ($tomas === []): ?>
+        <p>Nenhuma toma deste dia corresponde aos filtros.</p>
+    <?php else: ?>
+        <table>
+            <tr>
+                <th>Hora</th>
+                <th>Utente</th>
+                <th>Medicamento</th>
+                <th>Quantidade</th>
+                <th>Via</th>
+                <th>Estado</th>
+            </tr>
+            <?php foreach ($tomas as $toma): ?>
+                <tr <?= $toma->emAtraso() ? 'class="atraso"' : '' ?>>
+                    <td><?= date('H:i', strtotime($toma->dataHoraPrevista)) ?></td>
+                    <td><?= Vista::e($toma->nomeUtente) ?></td>
+                    <td><?= Vista::e($toma->nomeMedicamento . ' ' . $toma->dose) ?></td>
+                    <td><?= Vista::e($toma->quantidadeTexto()) ?></td>
+                    <td><?= $toma->viaToma->texto() ?></td>
+                    <td>
+                        <?php if ($toma->emAtraso()): ?>
+                            <span class="estado estado-atraso">⚠ Em atraso</span>
+                        <?php elseif ($toma->pendente()): ?>
+                            <span class="estado estado-pendente">○ Pendente</span>
+                        <?php else: ?>
+                            <?php if ($toma->sos): ?>
+                                <span class="estado estado-sos">✚ SOS</span>
+                            <?php endif; ?>
+                            <?php if ($toma->estado === EstadoToma::ADMINISTRADA): ?>
+                                <span class="estado estado-administrada">✔ Administrada</span>
+                            <?php else: ?>
+                                <span class="estado estado-nao-administrada">✖ Não administrada</span>
+                            <?php endif; ?>
+                            <?php if ($toma->validada): ?>
+                                <span class="estado estado-validada">✔✔ Validada</span>
+                            <?php endif; ?>
+                            <div class="texto-2"><?= Vista::e(implode(' · ', array_filter([$toma->motivoTexto(), date('H:i', strtotime($toma->dataHoraReal)), $toma->nomeTecnico]))) ?></div>
+                        <?php endif; ?>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+        </table>
+    <?php endif; ?>
+</div>
