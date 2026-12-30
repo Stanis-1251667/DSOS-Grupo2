@@ -9,7 +9,9 @@ use App\Exception\DataAccessException;
 use App\Model\Enums\EstadoToma;
 use App\Model\Enums\Forma;
 use App\Model\Enums\ViaToma;
+use App\Model\TerapeuticaSos;
 use App\Model\TomaPlano;
+use PDO;
 use PDOException;
 use PDOStatement;
 use Throwable;
@@ -102,6 +104,66 @@ final class TomaDAL implements ITomaDAL
             ]
         );
         return (int) ConexaoBD::get()->lastInsertId();
+    }
+
+    public function listarTerapeuticasSos(int $idLar, int $idUtente): array
+    {
+        $comando = $this->executar(
+            "SELECT terapeutica.id_terapeutica, terapeutica.quantidade, terapeutica.observacoes AS indicacoes,
+                    terapeutica.data_inicio, terapeutica.max_tomas_dia, terapeutica.intervalo_min_horas,
+                    NOW() AS data_hora_prevista, utente.id_utente, utente.nome AS nome_utente,
+                    terapeutica.id_medicamento, medicamento.nome AS nome_medicamento,
+                    medicamento.dose, medicamento.via_toma, medicamento.forma
+               FROM terapeutica
+               JOIN utente ON utente.id_utente = terapeutica.id_utente
+               JOIN medicamento ON medicamento.id_medicamento = terapeutica.id_medicamento
+              WHERE utente.id_lar = ? AND utente.id_utente = ? AND utente.ativo = TRUE
+                AND terapeutica.tipo = 'SOS' AND terapeutica.estado = 'ATIVA'
+                AND terapeutica.data_inicio <= CURDATE()
+                AND (terapeutica.data_fim IS NULL OR terapeutica.data_fim >= CURDATE())
+              ORDER BY medicamento.nome, medicamento.dose",
+            [$idLar, $idUtente]
+        );
+
+        $terapeuticas = [];
+        foreach ($comando->fetchAll() as $linha) {
+            $terapeutica = new TerapeuticaSos();
+            $terapeutica->toma = $this->criarToma($linha);
+            $terapeutica->toma->sos = true;
+            $terapeutica->dataInicio = $linha['data_inicio'];
+            $terapeutica->maxTomasDia = $linha['max_tomas_dia'];
+            $terapeutica->intervaloMinHoras = $linha['intervalo_min_horas'];
+            $terapeuticas[$linha['id_terapeutica']] = $terapeutica;
+        }
+        return $terapeuticas;
+    }
+
+    public function listarHorasSos(int $idTerapeutica, string $desde): array
+    {
+        return $this->executar(
+            'SELECT data_hora_real FROM toma WHERE id_terapeutica = ? AND sos = TRUE AND data_hora_real >= ?',
+            [$idTerapeutica, $desde]
+        )->fetchAll(PDO::FETCH_COLUMN);
+    }
+
+    public function inserirSos(TomaPlano $toma, int $idUtilizador, callable $verificar): int
+    {
+        $pdo = ConexaoBD::get();
+        $pdo->beginTransaction();
+        try {
+            // Quem chegar a seguir espera aqui e já conta com esta toma.
+            $this->executar(
+                'SELECT id_terapeutica FROM terapeutica WHERE id_terapeutica = ? FOR UPDATE',
+                [$toma->idTerapeutica]
+            )->fetchAll();
+            $verificar();
+            $idToma = $this->inserir($toma, $idUtilizador);
+            $pdo->commit();
+            return $idToma;
+        } catch (Throwable $e) {
+            $pdo->rollBack();
+            throw $e;
+        }
     }
 
     public function validar(int $idToma, int $idUtilizador, callable $descontar): bool

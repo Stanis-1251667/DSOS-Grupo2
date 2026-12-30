@@ -42,6 +42,7 @@ $mensagens = [
     'administrada' => 'Toma registada como administrada.',
     'nao-administrada' => 'Toma registada como não administrada.',
     'validada' => 'Toma validada.',
+    'sos' => 'Toma SOS registada. Falta validá-la.',
 ];
 ?>
 <h2><?= Vista::e($titulo) ?></h2>

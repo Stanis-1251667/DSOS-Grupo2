@@ -11,7 +11,10 @@ use App\Exception\DataAccessException;
 use App\Exception\ValidacaoException;
 use App\Model\Enums\EstadoToma;
 use App\Model\Enums\MotivoNaoAdministrada;
+use App\Model\Enums\MotivoSos;
+use App\Model\TerapeuticaSos;
 use App\Model\TomaPlano;
+use App\Util\Formato;
 use DateTimeImmutable;
 
 /**
@@ -20,6 +23,7 @@ use DateTimeImmutable;
 final class TomaBLL
 {
     private const MYSQL_VALOR_REPETIDO = 1062;
+    private const DIAS_SOS = 4; // chega para o maior intervalo mínimo, que é de 72 horas
 
     private ITomaDAL $dal;
     private StockBLL $stock;
@@ -137,6 +141,78 @@ final class TomaBLL
         $this->gravar($toma, $dados, $erros);
     }
 
+    /** @return TerapeuticaSos[] terapêuticas SOS ativas do utente, com o id como chave */
+    public function listarTerapeuticasSos(int $idUtente): array
+    {
+        $terapeuticas = $this->dal->listarTerapeuticasSos($this->idLar, $idUtente);
+        foreach ($terapeuticas as $terapeutica) {
+            $this->lerHorasSos($terapeutica, date('Y-m-d H:i:s'));
+        }
+        return $terapeuticas;
+    }
+
+    /** Regista uma toma SOS já dada. Fica administrada e por validar, como as outras. */
+    public function registarSos(int $idUtente, array $dados): TomaPlano
+    {
+        $terapeutica = $this->dal->listarTerapeuticasSos($this->idLar, $idUtente)[(int) $this->texto($dados, 'id_terapeutica')] ?? null;
+        if ($terapeutica === null) {
+            throw new CamposInvalidosException(['id_terapeutica' => 'Escolha a terapêutica SOS.']);
+        }
+        $toma = $terapeutica->toma;
+        $erros = [];
+
+        $quantidade = str_replace(',', '.', $this->texto($dados, 'quantidade'));
+        if (preg_match('/^[0-9]{1,5}(\.[0-9]{1,2})?$/D', $quantidade) && (float) $quantidade > 0) {
+            $toma->quantidade = (float) $quantidade;
+        } else {
+            $erros['quantidade'] = 'Indique um número maior do que 0, até 2 casas decimais.';
+        }
+
+        $motivo = MotivoSos::tryFrom($this->texto($dados, 'motivo'));
+        if ($motivo === null) {
+            $erros['motivo'] = 'Escolha o motivo.';
+        } elseif ($motivo === MotivoSos::OUTRO && $this->texto($dados, 'observacoes') === '') {
+            $erros['observacoes'] = 'Explique o motivo nas observações.';
+        }
+
+        $real = $this->lerDataHora($this->texto($dados, 'data_hora_real'));
+        if ($real === null) {
+            $erros['data_hora_real'] = 'Indique a data e a hora em que foi dada.';
+        } elseif ($real > date('Y-m-d H:i:s')) {
+            $erros['data_hora_real'] = 'A hora não pode ser no futuro.';
+        } elseif (substr($real, 0, 10) < $terapeutica->dataInicio) {
+            $erros['data_hora_real'] = 'A terapêutica ainda não tinha começado nessa data.';
+        }
+
+        $toma->motivo = $motivo?->value;
+        $toma->dataHoraReal = $real;
+        $toma->dataHoraPrevista = $real ?? '';
+        $toma->estado = EstadoToma::ADMINISTRADA;
+
+        $this->gravar($toma, $dados, $erros, fn() => $this->verificarLimites($terapeutica, $real));
+        return $toma;
+    }
+
+    /** Recusa a toma se passar o máximo do dia ou o intervalo mínimo, e diz quando pode ser (RF3.18). */
+    private function verificarLimites(TerapeuticaSos $terapeutica, string $momento): void
+    {
+        $this->lerHorasSos($terapeutica, $momento);
+        $proxima = $terapeutica->proximaHora($momento);
+        if ($proxima === $momento) {
+            return;
+        }
+        $motivo = $terapeutica->tomasNoDia(substr($momento, 0, 10)) >= $terapeutica->maxTomasDia
+            ? "Já chegou ao máximo de tomas por dia ({$terapeutica->maxTomasDia})."
+            : "Ainda não passou o intervalo mínimo entre tomas ({$terapeutica->intervaloMinHoras} h).";
+        throw new ValidacaoException("$motivo Pode tomar a partir de " . Formato::dataHora($proxima) . '.');
+    }
+
+    private function lerHorasSos(TerapeuticaSos $terapeutica, string $momento): void
+    {
+        $desde = date('Y-m-d', strtotime($momento . ' -' . self::DIAS_SOS . ' days'));
+        $terapeutica->horas = $this->dal->listarHorasSos($terapeutica->toma->idTerapeutica, $desde);
+    }
+
     /** Toma registada que ainda se pode validar. Uma validada fica fechada (RN3.05). */
     public function obterPorValidar(int $idToma): TomaPlano
     {
@@ -187,7 +263,8 @@ final class TomaBLL
         }
     }
 
-    private function gravar(TomaPlano $toma, array $dados, array $erros): void
+    /** @param ?callable $limitesSos só numa SOS: verifica os limites antes de gravar */
+    private function gravar(TomaPlano $toma, array $dados, array $erros, ?callable $limitesSos = null): void
     {
         $observacoes = $this->texto($dados, 'observacoes');
         if (mb_strlen($observacoes) > 500) {
@@ -199,11 +276,15 @@ final class TomaBLL
             throw new CamposInvalidosException($erros);
         }
         try {
-            $toma->idToma = $this->dal->inserir($toma, $this->idUtilizador);
+            $toma->idToma = $limitesSos === null
+                ? $this->dal->inserir($toma, $this->idUtilizador)
+                : $this->dal->inserirSos($toma, $this->idUtilizador, $limitesSos);
         } catch (DataAccessException $e) {
             // Dois técnicos registaram a mesma toma ao mesmo tempo: a base de dados recusa a segunda.
             if ($e->getCode() === self::MYSQL_VALOR_REPETIDO) {
-                throw new ValidacaoException('Esta toma já foi registada por outro técnico.');
+                throw new ValidacaoException($toma->sos
+                    ? 'Já há uma toma SOS desta terapêutica registada a essa hora.'
+                    : 'Esta toma já foi registada por outro técnico.');
             }
             throw $e;
         }

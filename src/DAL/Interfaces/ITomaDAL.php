@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\DAL\Interfaces;
 
+use App\Model\TerapeuticaSos;
 use App\Model\TomaPlano;
 
 interface ITomaDAL
@@ -19,6 +20,18 @@ interface ITomaDAL
 
     /** Grava uma toma e devolve o id. A base de dados recusa a mesma toma duas vezes (código 1062). */
     public function inserir(TomaPlano $toma, int $idUtilizador): int;
+
+    /** @return TerapeuticaSos[] terapêuticas SOS ativas hoje de um utente ativo do lar, com o id como chave */
+    public function listarTerapeuticasSos(int $idLar, int $idUtente): array;
+
+    /** @return string[] datas e horas das tomas SOS da terapêutica desde $desde */
+    public function listarHorasSos(int $idTerapeutica, string $desde): array;
+
+    /**
+     * Corre $verificar e, se não lançar uma exceção, grava a toma SOS. Entretanto mais ninguém regista
+     * uma toma da mesma terapêutica, para dois técnicos juntos não passarem o máximo.
+     */
+    public function inserirSos(TomaPlano $toma, int $idUtilizador, callable $verificar): int;
 
     /**
      * Marca a toma como validada e corre $descontar na mesma transação: ou ficam os dois feitos, ou nenhum.

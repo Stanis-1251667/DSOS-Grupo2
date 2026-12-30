@@ -28,6 +28,7 @@ return [
     'plano/administrar' => [App\Controller\Terapeuticas\RegistarTomaController::class, 'administrar'],
     'plano/nao-administrada' => [App\Controller\Terapeuticas\RegistarTomaController::class, 'naoAdministrar'],
     'plano/validar' => [App\Controller\Terapeuticas\ValidarTomaController::class, 'validar'],
+    'tomas/sos' => [App\Controller\Terapeuticas\TomaSosController::class, 'registar'],
     'terapeuticas/nova' => [App\Controller\Terapeuticas\TerapeuticaController::class, 'nova'],
     'inicio' => [InicioController::class, 'mostrar'],
     'stock/utente' => [StockUtenteController::class, 'mostrar'],
