@@ -1,0 +1,125 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\DAL;
+
+use App\DAL\Interfaces\IStockDAL;
+use App\Exception\DataAccessException;
+use App\Model\MovimentoStock;
+use App\Model\Stock;
+use PDOException;
+use PDOStatement;
+
+/**
+ * Lê e grava os stocks na base de dados.
+ */
+final class StockDAL implements IStockDAL
+{
+    public function listarPorUtente(int $idUtente): array
+    {
+        $comando = $this->executar(
+            'SELECT stock.*, medicamento.nome AS nome_medicamento, medicamento.dose
+               FROM stock
+               JOIN medicamento ON medicamento.id_medicamento = stock.id_medicamento
+              WHERE stock.id_utente = ?
+              ORDER BY medicamento.nome, medicamento.dose',
+            [$idUtente]
+        );
+
+        $stocks = [];
+        foreach ($comando->fetchAll() as $linha) {
+            $stocks[] = $this->criarStock($linha);
+        }
+        return $stocks;
+    }
+
+    public function listarUtentes(int $idLar): array
+    {
+        $comando = $this->executar(
+            'SELECT id_utente, nome FROM utente WHERE id_lar = ? AND ativo = TRUE ORDER BY nome',
+            [$idLar]
+        );
+
+        $utentes = [];
+        foreach ($comando->fetchAll() as $linha) {
+            $utentes[$linha['id_utente']] = $linha['nome'];
+        }
+        return $utentes;
+    }
+
+    public function listarMovimentos(int $idUtente, int $maximo): array
+    {
+        $comando = $this->executar(
+            'SELECT movimento_stock.*, medicamento.nome AS nome_medicamento, medicamento.dose,
+                    utilizador.nome AS nome_tecnico
+               FROM movimento_stock
+               JOIN stock ON stock.id_stock = movimento_stock.id_stock
+               JOIN medicamento ON medicamento.id_medicamento = stock.id_medicamento
+               JOIN utilizador ON utilizador.id_utilizador = movimento_stock.id_utilizador
+              WHERE stock.id_utente = ?
+              ORDER BY movimento_stock.data_hora DESC, movimento_stock.id_movimento DESC
+              LIMIT ?',
+            [$idUtente, $maximo]
+        );
+
+        $movimentos = [];
+        foreach ($comando->fetchAll() as $linha) {
+            $movimentos[] = $this->criarMovimento($linha);
+        }
+        return $movimentos;
+    }
+
+    /** Passa uma linha da tabela para um objeto MovimentoStock. */
+    private function criarMovimento(array $linha): MovimentoStock
+    {
+        $movimento = new MovimentoStock();
+        $movimento->idMovimento = $linha['id_movimento'];
+        $movimento->idStock = $linha['id_stock'];
+        $movimento->idToma = $linha['id_toma'];
+        $movimento->idUtilizador = $linha['id_utilizador'];
+        $movimento->tipo = $linha['tipo'];
+        $movimento->quantidade = (float) $linha['quantidade'];
+        $movimento->dataHora = $linha['data_hora'];
+        $movimento->motivo = $linha['motivo'];
+        $movimento->nomeMedicamento = $linha['nome_medicamento'];
+        $movimento->dose = $linha['dose'];
+        $movimento->nomeTecnico = $linha['nome_tecnico'];
+        if ($linha['preco_unitario'] !== null) {
+            $movimento->precoUnitario = (float) $linha['preco_unitario'];
+        }
+
+        return $movimento;
+    }
+
+    /** Passa uma linha da tabela para um objeto Stock. */
+    private function criarStock(array $linha): Stock
+    {
+        $stock = new Stock();
+        $stock->idStock = $linha['id_stock'];
+        $stock->idUtente = $linha['id_utente'];
+        $stock->idMedicamento = $linha['id_medicamento'];
+        $stock->nomeMedicamento = $linha['nome_medicamento'];
+        $stock->dose = $linha['dose'];
+        $stock->quantidade = (float) $linha['quantidade'];
+        $stock->quantidadeMinima = (float) $linha['quantidade_minima'];
+        $stock->dataEncomenda = $linha['data_encomenda'];
+        if ($linha['preco_unitario'] !== null) {
+            $stock->precoUnitario = (float) $linha['preco_unitario'];
+        }
+
+        return $stock;
+    }
+
+    /** Corre o SQL com prepared statements. */
+    private function executar(string $sql, array $valores): PDOStatement
+    {
+        try {
+            $comando = ConexaoBD::get()->prepare($sql);
+            $comando->execute($valores);
+            return $comando;
+        } catch (PDOException $e) {
+            throw new DataAccessException('Erro ao aceder aos stocks.', $e->errorInfo[1] ?? 0, $e);
+        }
+    }
+}
