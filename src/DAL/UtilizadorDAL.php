@@ -48,6 +48,14 @@ final class UtilizadorDAL implements IUtilizadorDAL
         );
     }
 
+    public function reporPassword(int $idUtilizador, string $passwordHash): void
+    {
+        $this->executar(
+            'UPDATE utilizador SET password_hash = ?, mudar_password = TRUE WHERE id_utilizador = ?',
+            [$passwordHash, $idUtilizador]
+        );
+    }
+
     public function pesquisar(string $texto, ?int $idLar, ?Perfil $perfil, ?bool $ativo): array
     {
         // No LIKE, % e _ têm um significado especial; com \ antes contam como texto normal.

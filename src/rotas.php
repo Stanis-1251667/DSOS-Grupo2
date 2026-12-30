@@ -19,6 +19,7 @@ return [
     'contas/editar' => [App\Controller\Administracao\ContaController::class, 'editar'],
     'contas/desativar' => [App\Controller\Administracao\ContaController::class, 'desativar'],
     'contas/reativar' => [App\Controller\Administracao\ContaController::class, 'reativar'],
+    'contas/repor-password' => [App\Controller\Administracao\ContaController::class, 'reporPassword'],
     'inicio' => [InicioController::class, 'mostrar'],
     'stock/utente' => [StockUtenteController::class, 'mostrar'],
     'stock/utente/entrada' => [StockUtenteController::class, 'registarEntrada'],

@@ -99,6 +99,7 @@ $totalAtivas = count(array_filter($contas, fn($conta) => $conta->ativo));
                         <?php if ($conta->ativo): ?>
                             <a href="index.php?p=contas/editar&amp;id=<?= $conta->idUtilizador ?>" class="botao botao-pequeno botao-secundario">Editar</a>
                             <?php if ($conta->idUtilizador !== $idPropria): ?>
+                                <a href="index.php?p=contas/repor-password&amp;id=<?= $conta->idUtilizador ?>" class="botao botao-pequeno botao-secundario">Repor palavra-passe</a>
                                 <a href="index.php?p=contas/desativar&amp;id=<?= $conta->idUtilizador ?>" class="botao botao-pequeno botao-secundario">Desativar</a>
                             <?php endif; ?>
                         <?php else: ?>

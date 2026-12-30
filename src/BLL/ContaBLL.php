@@ -14,7 +14,7 @@ use App\Model\Lar;
 use App\Model\Utilizador;
 
 /**
- * Regras das contas (UC1.04 a UC1.07 e UC1.13). O administrador do lar só vê as do seu lar e só cria técnicos;
+ * Regras das contas (UC1.04 a UC1.08 e UC1.13). O administrador do lar só vê as do seu lar e só cria técnicos;
  * o administrador geral gere as de todos os lares e é o único que cria administradores do lar.
  */
 final class ContaBLL
@@ -149,6 +149,27 @@ final class ContaBLL
                     "O $conta->nomeLar já tem um administrador ativo: $atual->nome. Desative primeiro essa conta."
                 );
             }
+        }
+    }
+
+    /** Troca a palavra-passe por uma temporária e devolve-a. Tal como ao criar a conta, só se pode ver esta vez. */
+    public function reporPassword(Utilizador $conta): string
+    {
+        $this->verificarReporPassword($conta);
+
+        $password = $this->gerarPassword();
+        $this->dal->reporPassword($conta->idUtilizador, password_hash($password, PASSWORD_BCRYPT));
+        return $password;
+    }
+
+    /** Lança ValidacaoException se a palavra-passe da conta não puder ser reposta. */
+    public function verificarReporPassword(Utilizador $conta): void
+    {
+        if ($this->ePropria($conta)) {
+            throw new ValidacaoException('Para mudar a sua, use a página "Mudar palavra-passe" do menu.');
+        }
+        if (!$conta->ativo) {
+            throw new ValidacaoException('Esta conta está desativada. Reative-a primeiro.');
         }
     }
 
