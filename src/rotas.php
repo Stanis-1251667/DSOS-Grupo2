@@ -23,6 +23,8 @@ return [
     'contas/repor-password' => [App\Controller\Administracao\ContaController::class, 'reporPassword'],
     'estatisticas' => [App\Controller\AdminGeral\EstatisticaController::class, 'mostrar'],
     'plano' => [App\Controller\Terapeuticas\PlanoController::class, 'mostrar'],
+    'plano/administrar' => [App\Controller\Terapeuticas\RegistarTomaController::class, 'administrar'],
+    'plano/nao-administrada' => [App\Controller\Terapeuticas\RegistarTomaController::class, 'naoAdministrar'],
     'terapeuticas/nova' => [App\Controller\Terapeuticas\TerapeuticaController::class, 'nova'],
     'inicio' => [InicioController::class, 'mostrar'],
     'stock/utente' => [StockUtenteController::class, 'mostrar'],

@@ -14,14 +14,14 @@ use PDOException;
 use PDOStatement;
 
 /**
- * Lê as tomas na base de dados.
+ * Lê e grava as tomas na base de dados.
  */
 final class TomaDAL implements ITomaDAL
 {
     public function listarRegistadas(int $idLar, string $dia): array
     {
         $comando = $this->executar(
-            'SELECT toma.*, utente.id_utente, utente.nome AS nome_utente, medicamento.nome AS nome_medicamento,
+            'SELECT toma.*, terapeutica.observacoes AS indicacoes, utente.id_utente, utente.nome AS nome_utente, medicamento.nome AS nome_medicamento,
                     medicamento.dose, medicamento.via_toma, medicamento.forma, utilizador.nome AS nome_tecnico
                FROM toma
                JOIN terapeutica ON terapeutica.id_terapeutica = toma.id_terapeutica
@@ -40,6 +40,7 @@ final class TomaDAL implements ITomaDAL
             $toma->estado = EstadoToma::from($linha['estado']);
             $toma->sos = (bool) $linha['sos'];
             $toma->motivo = $linha['motivo'];
+            $toma->observacoes = $linha['observacoes'];
             $toma->dataHoraReal = $linha['data_hora_real'];
             $toma->nomeTecnico = $linha['nome_tecnico'];
             $toma->validada = (bool) $linha['validada'];
@@ -52,7 +53,7 @@ final class TomaDAL implements ITomaDAL
     {
         // WEEKDAY() começa em 0 na segunda-feira, por isso soma-se 1.
         $comando = $this->executar(
-            "SELECT terapeutica.id_terapeutica, terapeutica.quantidade,
+            "SELECT terapeutica.id_terapeutica, terapeutica.quantidade, terapeutica.observacoes AS indicacoes,
                     TIMESTAMP(?, horario_toma.hora) AS data_hora_prevista,
                     utente.id_utente, utente.nome AS nome_utente, medicamento.nome AS nome_medicamento,
                     medicamento.dose, medicamento.via_toma, medicamento.forma
@@ -78,6 +79,27 @@ final class TomaDAL implements ITomaDAL
         return $tomas;
     }
 
+    public function inserir(TomaPlano $toma, int $idUtilizador): int
+    {
+        $this->executar(
+            'INSERT INTO toma (id_terapeutica, id_utilizador_registo, data_hora_prevista, data_hora_real, quantidade,
+                               estado, sos, motivo, observacoes)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+            [
+                $toma->idTerapeutica,
+                $idUtilizador,
+                $toma->dataHoraPrevista,
+                $toma->dataHoraReal,
+                $toma->quantidade,
+                $toma->estado->value,
+                (int) $toma->sos,
+                $toma->motivo,
+                $toma->observacoes,
+            ]
+        );
+        return (int) ConexaoBD::get()->lastInsertId();
+    }
+
     private function criarToma(array $linha): TomaPlano
     {
         $toma = new TomaPlano();
@@ -90,6 +112,7 @@ final class TomaDAL implements ITomaDAL
         $toma->viaToma = ViaToma::from($linha['via_toma']);
         $toma->forma = Forma::from($linha['forma']);
         $toma->quantidade = (float) $linha['quantidade'];
+        $toma->indicacoes = $linha['indicacoes'];
         return $toma;
     }
 

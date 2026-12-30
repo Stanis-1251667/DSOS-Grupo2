@@ -32,6 +32,8 @@ final class PlanoController
             'resumo'   => $bll->resumir($tomas),
             'tomas'    => $bll->filtrar($tomas, $idUtente, $estado),
             'vazio'    => $tomas === [],
+            'registar' => $bll->podeRegistar($dia),
+            'feito'    => $filtros['feito'] ?? '',
         ]);
     }
 }
