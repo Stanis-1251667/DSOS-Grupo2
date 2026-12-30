@@ -12,7 +12,7 @@ use App\Util\Sessao;
 use App\Util\Vista;
 
 /**
- * Gestão das contas: listar, criar, editar, desativar e reativar.
+ * Gestão das contas: listar, criar, editar, desativar, reativar e repor a palavra-passe.
  */
 final class ContaController
 {
@@ -105,6 +105,39 @@ final class ContaController
             'valores' => $valores,
             'aviso'   => $aviso,
             'erros'   => $erros,
+        ]);
+    }
+
+    /** Em GET pede a confirmação; em POST gera a palavra-passe temporária e mostra-a. */
+    public function reporPassword(): void
+    {
+        $conta = $this->obterConta();
+        if ($conta === null) {
+            return;
+        }
+
+        $aviso = '';
+        try {
+            if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+                $password = $this->bll->reporPassword($conta);
+                // Tal como na conta nova: sem redirecionar nem guardar, para só se ver uma vez.
+                Vista::mostrar('administracao/password-temporaria-view', [
+                    'titulo'   => 'Palavra-passe reposta',
+                    'conta'    => $conta,
+                    'password' => $password,
+                ]);
+                return;
+            }
+            // Avisa logo que não é possível, em vez de só depois da confirmação.
+            $this->bll->verificarReporPassword($conta);
+        } catch (ValidacaoException $e) {
+            $aviso = $e->getMessage();
+        }
+
+        Vista::mostrar('administracao/repor-password-view', [
+            'titulo' => 'Repor palavra-passe',
+            'conta'  => $conta,
+            'aviso'  => $aviso,
         ]);
     }
 

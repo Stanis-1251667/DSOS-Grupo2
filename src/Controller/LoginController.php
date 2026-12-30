@@ -54,6 +54,7 @@ final class LoginController
             'erro'           => $erro,
             'expirou'        => $erro === '' && isset($_GET['expirou']),
             'desativada'     => $erro === '' && isset($_GET['desativada']),
+            'reposta'        => $erro === '' && isset($_GET['reposta']),
         ]);
     }
 

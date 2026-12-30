@@ -19,10 +19,11 @@ if ($rota !== 'login' && !Sessao::autenticado()) {
     exit;
 }
 
-// Se a conta ou o lar foram desativados entretanto, a sessão acaba logo.
-if ($rota !== 'login' && !(new AutenticacaoBLL())->podeContinuar(Sessao::utilizador()['id_utilizador'])) {
+// Se a conta ou o lar foram desativados, ou a palavra-passe foi reposta, a sessão acaba logo.
+$motivo = $rota === 'login' ? '' : (new AutenticacaoBLL())->motivoParaSair(Sessao::utilizador());
+if ($motivo !== '') {
     Sessao::sair();
-    header('Location: index.php?p=login&desativada=1');
+    header("Location: index.php?p=login&$motivo=1");
     exit;
 }
 

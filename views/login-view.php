@@ -11,6 +11,8 @@ use App\Util\Vista; ?>
         <div class="mensagem mensagem-aviso">&#9888; A sessão terminou após 30 minutos sem atividade. Entre de novo.</div>
     <?php elseif ($desativada): ?>
         <div class="mensagem mensagem-aviso">&#9888; A sua conta foi desativada. Fale com o administrador.</div>
+    <?php elseif ($reposta): ?>
+        <div class="mensagem mensagem-aviso">&#9888; A sua palavra-passe foi reposta. Entre com a temporária que o administrador lhe der.</div>
     <?php endif; ?>
 
     <div class="campo">

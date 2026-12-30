@@ -45,14 +45,24 @@ final class AutenticacaoBLL
         return $utilizador;
     }
 
-    /** Diz se a conta com sessão aberta ainda pode usar a aplicação: ela ou o lar podem ter sido desativados. */
-    public function podeContinuar(int $idUtilizador): bool
+    /**
+     * Diz porque é que uma sessão aberta tem de acabar, ou '' se puder continuar:
+     * 'desativada' (a conta ou o lar) ou 'reposta' (um administrador repôs a palavra-passe).
+     *
+     * @param array $sessao o utilizador da sessão
+     */
+    public function motivoParaSair(array $sessao): string
     {
         try {
-            return $this->dal->obterPorId($idUtilizador)?->podeEntrar() ?? false;
+            $utilizador = $this->dal->obterPorId($sessao['id_utilizador']);
         } catch (DataAccessException) {
-            return true; // sem base de dados não se sabe; a página que abrir mostra o erro
+            return ''; // sem base de dados não se sabe; a página que abrir mostra o erro
         }
+        if ($utilizador === null || !$utilizador->podeEntrar()) {
+            return 'desativada';
+        }
+        // Sem isto, quem estivesse com a sessão aberta escolhia a palavra-passe nova sem saber a temporária.
+        return $utilizador->mudarPassword && !$sessao['mudar_password'] ? 'reposta' : '';
     }
 
     /**

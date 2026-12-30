@@ -20,6 +20,9 @@ interface IUtilizadorDAL
     /** Grava a palavra-passe escolhida pela pessoa, que deixa de ser temporária. */
     public function mudarPassword(int $idUtilizador, string $passwordHash): void;
 
+    /** Grava uma palavra-passe temporária, que a pessoa tem de mudar no próximo login. */
+    public function reporPassword(int $idUtilizador, string $passwordHash): void;
+
     /**
      * Contas por ordem do nome. Um filtro a null não conta.
      *
