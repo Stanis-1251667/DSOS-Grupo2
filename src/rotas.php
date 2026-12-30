@@ -6,6 +6,7 @@ use App\Controller\InicioController;
 use App\Controller\Stock\EncomendaController;
 use App\Controller\Stock\StockLarController;
 use App\Controller\Stock\StockUtenteController;
+use App\Controller\Stock\UsarStockController;
 
 return [
     'login' => [App\Controller\LoginController::class, 'entrar'],
@@ -32,4 +33,6 @@ return [
     'stock/encomendar' => [EncomendaController::class, 'mostrar'],
     'stock/encomendar/marcar' => [EncomendaController::class, 'marcar'],
     'stock/encomendar/anular' => [EncomendaController::class, 'anular'],
+    'stock/usar' => [UsarStockController::class, 'mostrar'],
+    'stock/usar/confirmar' => [UsarStockController::class, 'confirmar'],
 ];

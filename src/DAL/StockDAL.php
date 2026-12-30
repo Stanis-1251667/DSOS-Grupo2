@@ -10,6 +10,7 @@ use App\Model\DespesaMensal;
 use App\Model\MovimentoStock;
 use App\Model\Stock;
 use App\Model\StockLar;
+use App\Model\TomaSemStock;
 use PDOException;
 use PDOStatement;
 
@@ -316,6 +317,110 @@ final class StockDAL implements IStockDAL
         $despesa->usado = (float) $linha['usado'];
         $despesa->cedido = (float) $linha['cedido'];
         return $despesa;
+    }
+
+    public function obterToma(int $idToma, int $idLar): ?TomaSemStock
+    {
+        $linha = $this->executar(
+            'SELECT toma.*, terapeutica.id_utente, terapeutica.id_medicamento, utente.nome AS nome_utente,
+                    ' . self::NOME_COM_MARCA . ' AS nome_medicamento, medicamento.dose
+               FROM toma
+               JOIN terapeutica ON terapeutica.id_terapeutica = toma.id_terapeutica
+               JOIN utente ON utente.id_utente = terapeutica.id_utente
+               JOIN medicamento ON medicamento.id_medicamento = terapeutica.id_medicamento
+              WHERE toma.id_toma = ? AND utente.id_lar = ? AND utente.ativo = TRUE',
+            [$idToma, $idLar]
+        )->fetch();
+        if ($linha === false) {
+            return null;
+        }
+
+        $toma = $this->criarToma($linha);
+        $toma->idToma = $linha['id_toma'];
+        $toma->dataHoraPrevista = $linha['data_hora_prevista'];
+        $toma->sos = (bool) $linha['sos'];
+        $toma->estado = $linha['estado'];
+        $toma->motivo = $linha['motivo'];
+        $toma->validada = (bool) $linha['validada'];
+        return $toma;
+    }
+
+    public function obterTomaPendente(int $idTerapeutica, string $prevista, int $idLar): ?TomaSemStock
+    {
+        $linha = $this->executar(
+            "SELECT terapeutica.*, utente.nome AS nome_utente,
+                    " . self::NOME_COM_MARCA . " AS nome_medicamento, medicamento.dose
+               FROM terapeutica
+               JOIN utente ON utente.id_utente = terapeutica.id_utente
+               JOIN medicamento ON medicamento.id_medicamento = terapeutica.id_medicamento
+               JOIN horario_toma ON horario_toma.id_terapeutica = terapeutica.id_terapeutica
+              WHERE terapeutica.id_terapeutica = ? AND utente.id_lar = ? AND utente.ativo = TRUE
+                AND terapeutica.tipo = 'FIXA' AND terapeutica.estado = 'ATIVA'
+                AND terapeutica.data_inicio <= DATE(?)
+                AND (terapeutica.data_fim IS NULL OR terapeutica.data_fim >= DATE(?))
+                AND horario_toma.dia_semana = WEEKDAY(?) + 1 AND horario_toma.hora = TIME(?)
+                AND NOT EXISTS (SELECT 1 FROM toma
+                                 WHERE toma.id_terapeutica = terapeutica.id_terapeutica
+                                   AND toma.data_hora_prevista = ?)",
+            [$idTerapeutica, $idLar, $prevista, $prevista, $prevista, $prevista, $prevista]
+        )->fetch();
+        if ($linha === false) {
+            return null;
+        }
+
+        $toma = $this->criarToma($linha);
+        $toma->dataHoraPrevista = $prevista;
+        return $toma;
+    }
+
+    public function usarStock(TomaSemStock $toma, int $idUtenteQueCede, int $idUtilizador): bool
+    {
+        $pdo = ConexaoBD::get();
+        $pdo->beginTransaction();
+        try {
+            $idToma = $toma->idToma;
+            $gravada = true;
+            if ($idToma === null) {
+                $this->executar(
+                    "INSERT INTO toma (id_terapeutica, id_utilizador_registo, id_utilizador_validacao, data_hora_prevista,
+                                       data_hora_real, quantidade, estado, validada, data_hora_validacao)
+                     VALUES (?, ?, ?, ?, NOW(), ?, 'ADMINISTRADA', TRUE, NOW())",
+                    [$toma->idTerapeutica, $idUtilizador, $idUtilizador, $toma->dataHoraPrevista, $toma->quantidade]
+                );
+                $idToma = (int) $pdo->lastInsertId();
+            } else {
+                $comando = $this->executar(
+                    'UPDATE toma
+                        SET validada = TRUE, id_utilizador_validacao = ?, data_hora_validacao = NOW()
+                      WHERE id_toma = ? AND validada = FALSE AND estado = ? AND quantidade = ?',
+                    [$idUtilizador, $idToma, $toma->estado, $toma->quantidade]
+                );
+                $gravada = $comando->rowCount() === 1;
+            }
+
+            if (!$gravada || !$this->descontar($idUtenteQueCede, $toma->idMedicamento, $toma->quantidade, $idToma, $idUtilizador)) {
+                $pdo->rollBack();
+                return false;
+            }
+            $pdo->commit();
+            return true;
+        } catch (DataAccessException $e) {
+            $pdo->rollBack();
+            throw $e;
+        }
+    }
+
+    private function criarToma(array $linha): TomaSemStock
+    {
+        $toma = new TomaSemStock();
+        $toma->idTerapeutica = $linha['id_terapeutica'];
+        $toma->idUtente = $linha['id_utente'];
+        $toma->nomeUtente = $linha['nome_utente'];
+        $toma->idMedicamento = $linha['id_medicamento'];
+        $toma->nomeMedicamento = $linha['nome_medicamento'];
+        $toma->dose = $linha['dose'];
+        $toma->quantidade = (float) $linha['quantidade'];
+        return $toma;
     }
 
     private function criarStock(array $linha): Stock

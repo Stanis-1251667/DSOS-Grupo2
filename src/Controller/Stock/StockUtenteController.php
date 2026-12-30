@@ -114,6 +114,8 @@ final class StockUtenteController
             $mensagem = 'Stock acertado.';
         } elseif ($feito === 'minimo') {
             $mensagem = 'Mínimo guardado.';
+        } elseif ($feito === 'usado') {
+            $mensagem = 'Toma validada com o stock de outro utente.';
         }
 
         Vista::mostrar('stock/stock-utente-view', [

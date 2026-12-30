@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\DAL\Interfaces;
 
 use App\Model\DespesaMensal;
+use App\Model\TomaSemStock;
 
 interface IStockDAL
 {
@@ -35,4 +36,10 @@ interface IStockDAL
     public function descontar(int $idUtente, int $idMedicamento, float $quantidade, int $idToma, int $idUtilizador): bool;
 
     public function calcularDespesa(int $idUtente, string $mes): DespesaMensal;
+
+    public function obterToma(int $idToma, int $idLar): ?TomaSemStock;
+
+    public function obterTomaPendente(int $idTerapeutica, string $prevista, int $idLar): ?TomaSemStock;
+
+    public function usarStock(TomaSemStock $toma, int $idUtenteQueCede, int $idUtilizador): bool;
 }
