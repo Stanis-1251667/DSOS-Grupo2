@@ -50,6 +50,7 @@ final class EstatisticaBLL
         $de = $estatisticas->de;
         $ate = $estatisticas->ate;
         $estatisticas->utentesPorLar = $estatisticas->lar === null ? $this->ordenarPorUtentes($lares) : [$estatisticas->lar];
+        $estatisticas->tomasPorLar = $this->dal->tomasPorLar($de, $ate, $idLar);
         $estatisticas->medicamentosMaisUsados = $this->dal->medicamentosMaisUsados($de, $ate, $idLar, self::MAXIMO_TOP);
         $estatisticas->utentesComMaisSos = $this->dal->utentesComMaisSos($de, $ate, $idLar, self::MAXIMO_TOP);
 
