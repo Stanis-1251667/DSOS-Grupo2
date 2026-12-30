@@ -18,4 +18,8 @@ interface IStockDAL
     public function listarMedicamentos(int $idUtente): array;
 
     public function registarEntrada(int $idUtente, int $idMedicamento, float $quantidade, float $preco, int $idUtilizador): void;
+
+    public function acertar(int $idStock, float $quantidadeContada, string $motivo, int $idUtilizador): void;
+
+    public function definirMinimo(int $idStock, float $minimo): void;
 }

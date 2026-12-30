@@ -42,6 +42,40 @@ final class StockUtenteController
         }
     }
 
+    public function acertar(): void
+    {
+        $bll = $this->criarBll();
+        if ($bll === null) {
+            return;
+        }
+
+        $idUtente = (int) ($_POST['utente'] ?? 0);
+        $dados = array_filter($_POST, 'is_string');
+        try {
+            $bll->acertar($idUtente, $dados);
+            header('Location: index.php?p=stock/utente&utente=' . $idUtente . '&feito=acerto');
+        } catch (ValidacaoException $e) {
+            $this->mostrarPagina($bll, $idUtente, $e->getMessage(), $dados);
+        }
+    }
+
+    public function definirMinimo(): void
+    {
+        $bll = $this->criarBll();
+        if ($bll === null) {
+            return;
+        }
+
+        $idUtente = (int) ($_POST['utente'] ?? 0);
+        $dados = array_filter($_POST, 'is_string');
+        try {
+            $bll->definirMinimo($idUtente, $dados);
+            header('Location: index.php?p=stock/utente&utente=' . $idUtente . '&feito=minimo');
+        } catch (ValidacaoException $e) {
+            $this->mostrarPagina($bll, $idUtente, $e->getMessage());
+        }
+    }
+
     /** Devolve null, e mostra o erro 403, se o utilizador não puder gerir stocks. */
     private function criarBll(): ?StockBLL
     {
@@ -71,8 +105,13 @@ final class StockUtenteController
         }
 
         $mensagem = '';
-        if (($_GET['feito'] ?? '') === 'entrada') {
+        $feito = $_GET['feito'] ?? '';
+        if ($feito === 'entrada') {
             $mensagem = 'Entrada registada.';
+        } elseif ($feito === 'acerto') {
+            $mensagem = 'Stock acertado.';
+        } elseif ($feito === 'minimo') {
+            $mensagem = 'Mínimo guardado.';
         }
 
         Vista::mostrar('stock/stock-utente-view', [

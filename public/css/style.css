@@ -80,6 +80,7 @@ tr.atraso td { background-color: var(--aviso-fundo); }
 
 /* Stocks */
 .coluna-numero { text-align: right; }
+.campo-curto { width: 80px; }
 tr.escolhida td { background-color: var(--cor-ativo); }
 .estado-ok { background-color: var(--ok-fundo); color: var(--ok-texto); }
 .estado-baixo { background-color: var(--aviso-fundo); color: var(--aviso-texto); }

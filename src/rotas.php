@@ -9,4 +9,6 @@ return [
     'inicio' => [InicioController::class, 'mostrar'],
     'stock/utente' => [StockUtenteController::class, 'mostrar'],
     'stock/utente/entrada' => [StockUtenteController::class, 'registarEntrada'],
+    'stock/utente/acerto' => [StockUtenteController::class, 'acertar'],
+    'stock/utente/minimo' => [StockUtenteController::class, 'definirMinimo'],
 ];

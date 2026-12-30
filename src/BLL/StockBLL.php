@@ -8,6 +8,7 @@ use App\DAL\Interfaces\IStockDAL;
 use App\DAL\StockDAL;
 use App\Exception\AcessoRecusadoException;
 use App\Exception\ValidacaoException;
+use App\Model\Stock;
 
 /**
  * Regras dos stocks. Só os técnicos os gerem, e apenas os dos utentes do seu lar.
@@ -75,6 +76,50 @@ final class StockBLL
         }
 
         $this->dal->registarEntrada($idUtente, $idMedicamento, $quantidade, $preco, $this->idUtilizador);
+    }
+
+    /** Corrige a quantidade de um stock para a que o técnico contou no armário. */
+    public function acertar(int $idUtente, array $dados): void
+    {
+        $stock = $this->procurarStock($idUtente, (int) ($dados['stock'] ?? 0));
+
+        $contada = $this->lerNumero($dados['contada'] ?? '', 2);
+        if ($contada === null) {
+            throw new ValidacaoException('A quantidade contada tem de ser um número que não seja negativo, até 2 casas decimais.');
+        }
+        if ($contada === $stock->quantidade) {
+            throw new ValidacaoException('A quantidade contada é igual à do stock. Não há nada a acertar.');
+        }
+
+        $motivo = trim($dados['motivo'] ?? '');
+        if ($motivo === '' || mb_strlen($motivo) > 200) {
+            throw new ValidacaoException('Indique o motivo do acerto, até 200 caracteres.');
+        }
+
+        $this->dal->acertar($stock->idStock, $contada, $motivo, $this->idUtilizador);
+    }
+
+    /** Quando a quantidade chega ao mínimo, o medicamento aparece na lista a encomendar. */
+    public function definirMinimo(int $idUtente, array $dados): void
+    {
+        $stock = $this->procurarStock($idUtente, (int) ($dados['stock'] ?? 0));
+
+        $minimo = $this->lerNumero($dados['minimo'] ?? '', 2);
+        if ($minimo === null) {
+            throw new ValidacaoException('O mínimo tem de ser um número que não seja negativo, até 2 casas decimais.');
+        }
+
+        $this->dal->definirMinimo($stock->idStock, $minimo);
+    }
+
+    private function procurarStock(int $idUtente, int $idStock): Stock
+    {
+        foreach ($this->listarPorUtente($idUtente) as $stock) {
+            if ($stock->idStock === $idStock) {
+                return $stock;
+            }
+        }
+        throw new ValidacaoException('Escolha o medicamento.');
     }
 
     /** Passa o texto do formulário para número. Devolve null se não for válido ou for negativo. */
