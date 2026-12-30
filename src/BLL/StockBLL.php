@@ -7,14 +7,17 @@ namespace App\BLL;
 use App\DAL\Interfaces\IStockDAL;
 use App\DAL\StockDAL;
 use App\Exception\AcessoRecusadoException;
+use App\Exception\DataAccessException;
 use App\Exception\ValidacaoException;
 use App\Model\DespesaMensal;
 use App\Model\Stock;
+use App\Model\TomaSemStock;
 
 final class StockBLL
 {
     private const MAXIMO_MOVIMENTOS = 10;
     private const MESES_DA_DESPESA = 12;
+    private const MYSQL_VALOR_REPETIDO = 1062;
 
     private IStockDAL $dal;
     private int $idLar;
@@ -102,6 +105,67 @@ final class StockBLL
         }
     }
 
+    public function obterTomaSemStock(array $pedido): TomaSemStock
+    {
+        $idToma = (int) ($pedido['toma'] ?? 0);
+        if ($idToma !== 0) {
+            $toma = $this->dal->obterToma($idToma, $this->idLar);
+        } else {
+            $prevista = $this->lerDataHora($pedido['prevista'] ?? '');
+            $toma = $this->dal->obterTomaPendente((int) ($pedido['terapeutica'] ?? 0), $prevista, $this->idLar);
+        }
+
+        if ($toma === null) {
+            throw new ValidacaoException('Toma não encontrada ou já registada.');
+        }
+        if ($toma->validada) {
+            throw new ValidacaoException('Esta toma já foi validada.');
+        }
+        if (!$this->medicamentoFoiGasto($toma->estado, $toma->motivo)) {
+            throw new ValidacaoException('Nesta toma o medicamento não foi gasto, por isso não desconta stock.');
+        }
+        if ($this->temStock($toma->idUtente, $toma->idMedicamento, $toma->quantidade)) {
+            throw new ValidacaoException($toma->nomeUtente . ' tem stock suficiente. Não é preciso usar o de outro utente.');
+        }
+        return $toma;
+    }
+
+    public function listarQuemPodeCeder(TomaSemStock $toma): array
+    {
+        $stocks = [];
+        foreach ($this->listarPorMedicamento($toma->idMedicamento) as $stock) {
+            if ($stock->idUtente !== $toma->idUtente && $stock->quantidade >= $toma->quantidade) {
+                $stocks[] = $stock;
+            }
+        }
+        return $stocks;
+    }
+
+    public function usarStock(TomaSemStock $toma, int $idStock): void
+    {
+        $escolhido = null;
+        foreach ($this->listarQuemPodeCeder($toma) as $stock) {
+            if ($stock->idStock === $idStock) {
+                $escolhido = $stock;
+            }
+        }
+        if ($escolhido === null) {
+            throw new ValidacaoException('O stock escolhido já não chega. Escolha outro utente.');
+        }
+
+        try {
+            $gravado = $this->dal->usarStock($toma, $escolhido->idUtente, $this->idUtilizador);
+        } catch (DataAccessException $e) {
+            if ($e->getCode() === self::MYSQL_VALOR_REPETIDO) {
+                throw new ValidacaoException('Esta toma já foi registada por outro técnico.');
+            }
+            throw $e;
+        }
+        if (!$gravado) {
+            throw new ValidacaoException('O stock ou a toma mudaram entretanto. Nada foi gravado, escolha outra vez.');
+        }
+    }
+
     public function listarMeses(): array
     {
         $meses = [];
@@ -181,6 +245,18 @@ final class StockBLL
             }
         }
         throw new ValidacaoException('Escolha o medicamento.');
+    }
+
+    private function lerDataHora(mixed $texto): string
+    {
+        $momento = is_string($texto) ? strtotime($texto) : false;
+        if ($momento === false || date('Y-m-d H:i:s', $momento) !== $texto) {
+            throw new ValidacaoException('Toma não encontrada.');
+        }
+        if (date('Y-m-d', $momento) > date('Y-m-d')) {
+            throw new ValidacaoException('Esta toma ainda não é para hoje.');
+        }
+        return $texto;
     }
 
     private function lerNumero(string $texto, int $casasDecimais): ?float
