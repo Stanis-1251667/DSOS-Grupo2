@@ -19,5 +19,6 @@ return [
     'contas/desativar' => [App\Controller\Administracao\ContaController::class, 'desativar'],
     'contas/reativar' => [App\Controller\Administracao\ContaController::class, 'reativar'],
     'contas/repor-password' => [App\Controller\Administracao\ContaController::class, 'reporPassword'],
+    'estatisticas' => [App\Controller\AdminGeral\EstatisticaController::class, 'mostrar'],
     'inicio' => [InicioController::class, 'mostrar'],
 ];

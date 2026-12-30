@@ -92,8 +92,19 @@ tr.escolhida td { background-color: var(--cor-ativo); }
 .login .subtitulo { margin-top: 4px; text-align: center; }
 .login .campo input, .login .botao { width: 100%; }
 
+/* Estatísticas: quadros lado a lado */
+.quadros { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.quadros .cartao { margin-bottom: 0; }
+.quadro-largo { grid-column: 1 / -1; }
+.quadros h3 { margin: 0; }
+.quadros .texto-2 { margin: 4px 0 12px; }
+.grafico { width: 40%; }
+.barra { height: 14px; background-color: var(--cor-principal); border-radius: 3px; }
+.barra-sos { background-color: var(--sos-texto); }
+
 /* Tablet */
 @media (max-width: 800px) {
+    .quadros { grid-template-columns: 1fr; }
     nav { width: 180px; }
     nav a, nav .titulo-menu { padding-left: 16px; padding-right: 12px; }
     main { margin-left: 180px; padding: 20px; }
