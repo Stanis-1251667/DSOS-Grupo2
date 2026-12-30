@@ -4,6 +4,7 @@
 use App\BLL\AutenticacaoBLL;
 use App\BLL\Permissoes;
 use App\Exception\AcessoRecusadoException;
+use App\Exception\DataAccessException;
 use App\Model\Enums\Perfil;
 use App\Util\Sessao;
 use App\Util\Vista;
@@ -57,4 +58,9 @@ try {
 } catch (AcessoRecusadoException $e) {
     http_response_code(403);
     Vista::mostrar('acesso-recusado-view', ['titulo' => 'Acesso recusado', 'mensagem' => $e->getMessage()]);
+} catch (DataAccessException | PDOException $e) {
+    // O detalhe fica só no registo de erros do PHP.
+    error_log($e->getMessage() . ' ' . $e->getPrevious()?->getMessage());
+    http_response_code(500);
+    Vista::mostrar('erro-view', ['titulo' => 'Erro']);
 }

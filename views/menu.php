@@ -10,7 +10,6 @@ $utentesMedicamentos = [
 return [
     'ADMIN_GERAL' => [
         'Administração geral' => [
-            'inicio' => 'Início',
             'lares' => 'Lares',
             'contas' => 'Contas',
             'estatisticas' => 'Estatísticas',
@@ -20,7 +19,6 @@ return [
     ],
     'ADMIN_LAR' => [
         'Lar' => [
-            'inicio' => 'Início',
             'contas' => 'Contas (técnicos)',
         ],
         'Utentes e medicamentos' => $utentesMedicamentos,
