@@ -6,6 +6,7 @@ namespace App\DAL;
 
 use App\DAL\Interfaces\IStockDAL;
 use App\Exception\DataAccessException;
+use App\Model\MovimentoStock;
 use App\Model\Stock;
 use PDOException;
 use PDOStatement;
@@ -31,6 +32,64 @@ final class StockDAL implements IStockDAL
             $stocks[] = $this->criarStock($linha);
         }
         return $stocks;
+    }
+
+    public function listarUtentes(int $idLar): array
+    {
+        $comando = $this->executar(
+            'SELECT id_utente, nome FROM utente WHERE id_lar = ? AND ativo = TRUE ORDER BY nome',
+            [$idLar]
+        );
+
+        $utentes = [];
+        foreach ($comando->fetchAll() as $linha) {
+            $utentes[$linha['id_utente']] = $linha['nome'];
+        }
+        return $utentes;
+    }
+
+    public function listarMovimentos(int $idUtente, int $maximo): array
+    {
+        $comando = $this->executar(
+            'SELECT movimento_stock.*, medicamento.nome AS nome_medicamento, medicamento.dose,
+                    utilizador.nome AS nome_tecnico
+               FROM movimento_stock
+               JOIN stock ON stock.id_stock = movimento_stock.id_stock
+               JOIN medicamento ON medicamento.id_medicamento = stock.id_medicamento
+               JOIN utilizador ON utilizador.id_utilizador = movimento_stock.id_utilizador
+              WHERE stock.id_utente = ?
+              ORDER BY movimento_stock.data_hora DESC, movimento_stock.id_movimento DESC
+              LIMIT ?',
+            [$idUtente, $maximo]
+        );
+
+        $movimentos = [];
+        foreach ($comando->fetchAll() as $linha) {
+            $movimentos[] = $this->criarMovimento($linha);
+        }
+        return $movimentos;
+    }
+
+    /** Passa uma linha da tabela para um objeto MovimentoStock. */
+    private function criarMovimento(array $linha): MovimentoStock
+    {
+        $movimento = new MovimentoStock();
+        $movimento->idMovimento = $linha['id_movimento'];
+        $movimento->idStock = $linha['id_stock'];
+        $movimento->idToma = $linha['id_toma'];
+        $movimento->idUtilizador = $linha['id_utilizador'];
+        $movimento->tipo = $linha['tipo'];
+        $movimento->quantidade = (float) $linha['quantidade'];
+        $movimento->dataHora = $linha['data_hora'];
+        $movimento->motivo = $linha['motivo'];
+        $movimento->nomeMedicamento = $linha['nome_medicamento'];
+        $movimento->dose = $linha['dose'];
+        $movimento->nomeTecnico = $linha['nome_tecnico'];
+        if ($linha['preco_unitario'] !== null) {
+            $movimento->precoUnitario = (float) $linha['preco_unitario'];
+        }
+
+        return $movimento;
     }
 
     /** Passa uma linha da tabela para um objeto Stock. */

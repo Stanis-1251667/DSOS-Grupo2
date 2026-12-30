@@ -10,4 +10,8 @@ namespace App\DAL\Interfaces;
 interface IStockDAL
 {
     public function listarPorUtente(int $idUtente): array;
+
+    public function listarUtentes(int $idLar): array;
+
+    public function listarMovimentos(int $idUtente, int $maximo): array;
 }
