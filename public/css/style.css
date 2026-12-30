@@ -109,6 +109,10 @@ legend { font-weight: bold; padding: 0; margin-bottom: 4px; }
 .opcoes label { font-weight: normal; margin: 0; }
 #id_medicamento { max-width: 100%; }
 input:disabled { background-color: var(--cor-fundo); }
+.resumo-plano { display: flex; gap: 12px; }
+.resumo-plano .cartao { float: none; flex: 1; width: auto; margin: 0; }
+.plano .filtros { display: flex; flex-wrap: wrap; gap: 12px 16px; }
+.plano .filtros div { float: none; margin: 0; }
 
 /* Tablet */
 @media (max-width: 800px) {
@@ -119,4 +123,10 @@ input:disabled { background-color: var(--cor-fundo); }
     .cartao { overflow-x: auto; }
     th, td { padding: 10px 6px; }
     .estado-atraso { white-space: normal; }
+    .resumo-plano { gap: 8px; }
+    .resumo-plano .cartao { padding: 10px; font-size: 9pt; }
+    .plano { padding: 12px; }
+    .plano table { font-size: 10pt; }
+    .plano th, .plano td { padding: 8px 4px; }
+    .plano .estado { padding: 3px 8px; font-size: 8pt; }
 }
