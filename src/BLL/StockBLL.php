@@ -78,6 +78,28 @@ final class StockBLL
         throw new ValidacaoException('Este medicamento já não está na lista a encomendar.');
     }
 
+    public function medicamentoFoiGasto(string $estado, ?string $motivo): bool
+    {
+        return $estado === 'ADMINISTRADA' || $motivo === 'VOMITOU' || $motivo === 'DOSE_PERDIDA';
+    }
+
+    public function temStock(int $idUtente, int $idMedicamento, float $quantidade): bool
+    {
+        $this->exigirUtenteDoLar($idUtente);
+        return $this->dal->obterQuantidade($idUtente, $idMedicamento) >= $quantidade;
+    }
+
+    public function descontar(int $idUtente, int $idMedicamento, float $quantidade, int $idToma): void
+    {
+        $this->exigirUtenteDoLar($idUtente);
+        if ($quantidade <= 0) {
+            throw new ValidacaoException('A quantidade da toma tem de ser maior do que 0.');
+        }
+        if (!$this->dal->descontar($idUtente, $idMedicamento, $quantidade, $idToma, $this->idUtilizador)) {
+            throw new ValidacaoException('O utente não tem stock suficiente deste medicamento.');
+        }
+    }
+
     public function registarEntrada(int $idUtente, array $dados): void
     {
         $medicamentos = $this->listarMedicamentos($idUtente);

@@ -27,4 +27,8 @@ interface IStockDAL
     public function listarAEncomendar(int $idLar): array;
 
     public function mudarEncomenda(int $idStock, bool $encomendado): void;
+
+    public function obterQuantidade(int $idUtente, int $idMedicamento): float;
+
+    public function descontar(int $idUtente, int $idMedicamento, float $quantidade, int $idToma, int $idUtilizador): bool;
 }
