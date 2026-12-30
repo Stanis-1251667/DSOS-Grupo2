@@ -113,6 +113,32 @@ final class StockDAL implements IStockDAL
         }
     }
 
+    public function acertar(int $idStock, float $quantidadeContada, string $motivo, int $idUtilizador): void
+    {
+        $pdo = ConexaoBD::get();
+        $pdo->beginTransaction();
+        try {
+            // O movimento vai primeiro, porque a diferença precisa da quantidade antiga.
+            $this->executar(
+                "INSERT INTO movimento_stock (id_stock, id_utilizador, tipo, quantidade, preco_unitario, motivo)
+                 SELECT id_stock, ?, 'ACERTO', ? - quantidade, preco_unitario, ?
+                   FROM stock
+                  WHERE id_stock = ?",
+                [$idUtilizador, $quantidadeContada, $motivo, $idStock]
+            );
+            $this->executar('UPDATE stock SET quantidade = ? WHERE id_stock = ?', [$quantidadeContada, $idStock]);
+            $pdo->commit();
+        } catch (DataAccessException $e) {
+            $pdo->rollBack();
+            throw $e;
+        }
+    }
+
+    public function definirMinimo(int $idStock, float $minimo): void
+    {
+        $this->executar('UPDATE stock SET quantidade_minima = ? WHERE id_stock = ?', [$minimo, $idStock]);
+    }
+
     /** Passa uma linha da tabela para um objeto MovimentoStock. */
     private function criarMovimento(array $linha): MovimentoStock
     {
