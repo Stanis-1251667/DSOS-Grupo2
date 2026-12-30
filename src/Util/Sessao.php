@@ -5,15 +5,40 @@ declare(strict_types=1);
 namespace App\Util;
 
 /**
- * Sessão do utilizador autenticado (id, nome, perfil e lar).
+ * Sessão do utilizador autenticado. Guarda id_utilizador, nome, perfil, id_lar e nome_lar.
  */
 final class Sessao
 {
+    private const MAXIMO_SEM_ATIVIDADE = 30 * 60; // em segundos
+
+    private static bool $expirou = false;
+
+    /** Abre a sessão e termina-a se o utilizador esteve demasiado tempo sem abrir nenhuma página. */
     public static function iniciar(): void
     {
         if (session_status() === PHP_SESSION_NONE) {
-            session_start();
+            session_start([
+                // Por omissão o PHP pode apagar as sessões ao fim de 24 minutos, antes do nosso limite.
+                'gc_maxlifetime'  => 2 * self::MAXIMO_SEM_ATIVIDADE,
+                'use_strict_mode' => true,
+                'cookie_httponly' => true,
+                'cookie_samesite' => 'Lax',
+            ]);
         }
+
+        $ultimaAtividade = $_SESSION['ultima_atividade'] ?? 0;
+        if (self::autenticado() && time() - $ultimaAtividade > self::MAXIMO_SEM_ATIVIDADE) {
+            $_SESSION = [];
+            session_regenerate_id(true);
+            self::$expirou = true;
+        }
+        $_SESSION['ultima_atividade'] = time();
+    }
+
+    /** Diz se a sessão acabou de terminar, neste pedido, por falta de atividade. */
+    public static function expirou(): bool
+    {
+        return self::$expirou;
     }
 
     public static function entrar(array $utilizador): void
