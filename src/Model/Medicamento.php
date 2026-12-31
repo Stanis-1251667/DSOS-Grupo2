@@ -20,6 +20,7 @@ final class Medicamento
     public ViaToma $viaToma;
     public Forma $forma;
     public bool $ativo = true;
+    public ?int $idImportacao = null; // importação CSV que o criou; null se foi registado à mão
 
     /** Ex.: Brufen, Abbott, 400 mg, oral, comprimido */
     public function descricao(): string

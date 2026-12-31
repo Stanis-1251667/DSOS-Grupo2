@@ -99,11 +99,15 @@ final class MedicamentoBLL
         $this->dal->mudarEstado($medicamento->idMedicamento, $ativo);
     }
 
-    /** Regista um medicamento com os dados do formulário e devolve o id. */
-    public function registar(array $dados): int
+    /**
+     * Regista um medicamento com os dados do formulário, ou de uma linha do CSV, e devolve o id.
+     * $idImportacao só vem quando o medicamento é criado por uma importação.
+     */
+    public function registar(array $dados, ?int $idImportacao = null): int
     {
         $this->exigirGestao();
         $medicamento = new Medicamento();
+        $medicamento->idImportacao = $idImportacao;
         $erros = $this->preencherPrincipioEMarca($medicamento, $dados);
         $erros += $this->preencherNomeDoseViaEForma($medicamento, $dados);
 
@@ -169,7 +173,7 @@ final class MedicamentoBLL
         if ($medicamento->dose === '') {
             $erros['dose'] = 'Indique a dose.';
         } elseif (!preg_match('/^[0-9]{1,7}(,[0-9]{1,4})? (mg\/ml|mg|g|mcg|ml|UI)$/', $medicamento->dose)) {
-            $erros['dose'] = 'Escreva um número e uma unidade, por exemplo 500 mg ou 0,5 mg.';
+            $erros['dose'] = 'A dose tem de ter um número e uma unidade, por exemplo 500 mg ou 0,5 mg.';
         } elseif (preg_match('/^[0,]+ /', $medicamento->dose)) {
             $erros['dose'] = 'A dose tem de ser maior do que 0.';
         }

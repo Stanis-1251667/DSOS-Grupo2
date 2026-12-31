@@ -52,7 +52,10 @@ $estados = ['ativos' => 'Ativos', 'desativados' => 'Desativados', 'todos' => 'To
 </form>
 
 <?php if ($podeGerir): ?>
-    <p><a href="index.php?p=medicamentos/novo" class="botao">Novo medicamento</a></p>
+    <p>
+        <a href="index.php?p=medicamentos/novo" class="botao">Novo medicamento</a>
+        <a href="index.php?p=medicamentos/importar" class="botao botao-secundario">Importar CSV</a>
+    </p>
 <?php endif; ?>
 
 <?php if (count($medicamentos) === 0): ?>

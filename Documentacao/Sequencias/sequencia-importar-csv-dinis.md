@@ -13,48 +13,67 @@ Editável em `sequencia-importar-csv-dinis.drawio`. Corresponde ao caso de uso U
 |---|---|---|
 | Administrador do lar | Ator | Escolhe o ficheiro e vê o relatório. |
 | ImportarCsvController | Controller | Recebe o ficheiro e mostra a página. |
-| ImportacaoCsvBLL | BLL | Verifica o ficheiro, percorre as linhas e monta o relatório. |
-| MedicamentoBLL | BLL | Valida cada medicamento com as mesmas regras do registo manual. |
+| ImportacaoCsvBLL | BLL | Verifica e lê o ficheiro, percorre as linhas e monta o relatório. |
+| MedicamentoBLL | BLL | Valida cada medicamento com as mesmas regras do registo manual, procura repetidos e grava. |
 | IMedicamentoDAL | DAL | Procura e grava medicamentos na base de dados. |
-| IImportacaoDAL | DAL | Grava o registo da importação. |
+| IImportacaoDAL | DAL | Grava o registo da importação e controla a transação. |
 
-**Pré-condição:** sessão iniciada como administrador do lar (ou administrador geral). O formulário envia o ficheiro por POST para `index.php?p=importar-medicamentos`.
+**Pré-condição:** sessão iniciada como administrador do lar (ou administrador geral). O formulário envia o ficheiro por POST para `index.php?p=medicamentos/importar`.
 
 ## Mensagens
 
 1. O administrador envia o ficheiro ao ImportarCsvController: `importar(ficheiro)`.
-2. O controlador passa o ficheiro e o id do utilizador à ImportacaoCsvBLL: `importar(ficheiro, idUtilizador)`.
-3. A ImportacaoCsvBLL verifica o ficheiro: `verificarFicheiro(ficheiro)`.
+2. O controlador passa o ficheiro à ImportacaoCsvBLL: `importar(ficheiro)`. O utilizador da sessão já foi indicado quando a BLL foi criada.
+3. A ImportacaoCsvBLL verifica o ficheiro e lê as linhas: `lerLinhas(ficheiro)`.
 
 **Se o ficheiro for inválido** (não é CSV, passa de 2 MB, não está em UTF-8 ou o cabeçalho está errado):
 
 4. A ImportacaoCsvBLL devolve `ValidacaoException(motivo)` ao controlador.
 5. O controlador mostra a página de importação com a mensagem de erro. Nada é gravado.
 
-**Senão, para cada linha do ficheiro:**
+**Senão:**
 
-6. A ImportacaoCsvBLL pede à MedicamentoBLL para validar a linha: `validar(medicamento)`.
-7. A MedicamentoBLL devolve a lista de erros, vazia se a linha for válida.
-8. A ImportacaoCsvBLL pergunta à IMedicamentoDAL se o medicamento já existe: `existe(nome, marca, dose, via, forma)`.
-9. A IMedicamentoDAL devolve verdadeiro ou falso.
+6. A ImportacaoCsvBLL inicia uma transação: `iniciarTransacao()`.
+7. Regista a importação na IImportacaoDAL: `registar(importacao)`.
+8. A IImportacaoDAL devolve o id da importação.
 
-Depois, conforme o caso:
+**Para cada linha do ficheiro:**
 
-10. Se a linha tem erros, junta-a ao relatório com o número da linha e o motivo.
-11. Se o medicamento já existe, junta-a ao relatório como repetida.
-12. Senão, grava o medicamento: `inserir(medicamento)`.
+9. A ImportacaoCsvBLL pede à MedicamentoBLL para registar o medicamento: `registar(dados, idImportacao)`.
+
+Se a linha tem campos errados:
+
+10. A MedicamentoBLL devolve `CamposInvalidosException(erros)`.
+11. A ImportacaoCsvBLL junta a linha ao relatório com o motivo: `juntarErro(linha, motivo)`.
+
+Senão, a MedicamentoBLL procura um medicamento igual:
+
+12. Pergunta à IMedicamentoDAL: `procurarIgual(medicamento)`.
+13. A IMedicamentoDAL devolve o medicamento igual, ou null se não existir.
+
+Se já existe um igual:
+
+14. A MedicamentoBLL devolve `MedicamentoRepetidoException`.
+15. A ImportacaoCsvBLL junta a linha ao relatório como repetida: `juntarRepetida(linha, motivo)`.
+
+Senão:
+
+16. A MedicamentoBLL grava o medicamento: `inserir(medicamento)`.
+17. A MedicamentoBLL devolve o id do medicamento.
 
 **No fim:**
 
-13. A ImportacaoCsvBLL regista a importação na IImportacaoDAL: `registar(importacao)`.
-14. A ImportacaoCsvBLL devolve o relatório ao controlador.
-15. O controlador mostra a página com o relatório da importação.
+18. A ImportacaoCsvBLL grava os totais: `atualizarTotais(importacao)`.
+19. Confirma a transação: `confirmar()`.
+20. Devolve o relatório ao controlador.
+21. O controlador mostra a página com o relatório da importação.
 
 ## Regras
 
 1. Se o ficheiro for inválido, nada é gravado.
 2. Cada linha é validada com as mesmas regras do registo manual (MedicamentoBLL).
 3. As linhas válidas são gravadas mesmo que outras tenham erros.
-4. A importação guarda quem a fez, quando, o nome do ficheiro e os totais.
-5. O controlador só fala com a BLL e só a DAL fala com a base de dados.
+4. A importação guarda quem a fez, quando, o nome do ficheiro e os totais. Cada medicamento guarda a importação que o criou.
+5. Se a base de dados falhar a meio, `cancelar()` desfaz tudo.
+6. O controlador só fala com a BLL e só a DAL fala com a base de dados.
 
