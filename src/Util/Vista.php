@@ -19,8 +19,15 @@ final class Vista
         extract($dados, EXTR_SKIP);
         ob_start();
         require $ficheiro;
-        $conteudo = ob_get_clean();
+        $conteudo = self::juntarToken(ob_get_clean());
         require RAIZ . '/views/layout.php';
+    }
+
+    /** Põe o token da sessão em todos os formulários POST, para os ecrãs não terem de o fazer. */
+    private static function juntarToken(string $html): string
+    {
+        $campo = '<input type="hidden" name="token" value="' . self::e(Sessao::token()) . '">';
+        return preg_replace('/<form\b[^>]*\bmethod="post"[^>]*>/i', '$0' . $campo, $html);
     }
 
     /** Escapa texto para HTML. Usar sempre que se mostra um valor: <?= Vista::e($nome) ?> */

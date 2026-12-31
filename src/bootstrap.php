@@ -6,6 +6,9 @@ declare(strict_types=1);
 
 define('RAIZ', dirname(__DIR__));
 
+// No XAMPP o PHP vem com a hora de Berlim, uma hora à frente da base de dados.
+date_default_timezone_set('Europe/Lisbon');
+
 // Carrega as classes App\... a partir de src/ (ex.: App\DAL\ConexaoBD -> src/DAL/ConexaoBD.php).
 spl_autoload_register(function (string $classe): void {
     $prefixo = 'App\\';

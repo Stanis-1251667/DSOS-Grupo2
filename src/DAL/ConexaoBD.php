@@ -43,10 +43,4 @@ final class ConexaoBD
         }
         return self::$pdo;
     }
-
-    public static function testarLigacao(): bool
-    {
-        self::get()->query('SELECT 1');
-        return true;
-    }
 }
