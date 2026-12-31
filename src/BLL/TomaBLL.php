@@ -1,0 +1,188 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\BLL;
+
+use App\DAL\Interfaces\ITomaDAL;
+use App\DAL\TomaDAL;
+use App\Exception\CamposInvalidosException;
+use App\Exception\DataAccessException;
+use App\Exception\ValidacaoException;
+use App\Model\Enums\EstadoToma;
+use App\Model\Enums\MotivoNaoAdministrada;
+use App\Model\TomaPlano;
+use DateTimeImmutable;
+
+/**
+ * Regras das tomas. O técnico só trata das dos utentes do seu lar.
+ */
+final class TomaBLL
+{
+    private const MYSQL_VALOR_REPETIDO = 1062;
+
+    private ITomaDAL $dal;
+    private int $idLar;
+    private int $idUtilizador;
+
+    /** @param array $utilizador o utilizador da sessão */
+    public function __construct(array $utilizador, ?ITomaDAL $dal = null)
+    {
+        $this->idLar = (int) $utilizador['id_lar'];
+        $this->idUtilizador = (int) $utilizador['id_utilizador'];
+        $this->dal = $dal ?? new TomaDAL();
+    }
+
+    /** Dia pedido no endereço (AAAA-MM-DD). Se não vier ou não for válido, é o de hoje. */
+    public function lerDia(mixed $dia): string
+    {
+        if (!is_string($dia) || !preg_match('/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/D', $dia)) {
+            return date('Y-m-d');
+        }
+        // O PHP passa 2027-02-30 para 2 de março; se a data mudou, não existia.
+        $valido = DateTimeImmutable::createFromFormat('!Y-m-d', $dia)->format('Y-m-d') === $dia;
+        return $valido ? $dia : date('Y-m-d');
+    }
+
+    /** @return TomaPlano[] tomas do lar no dia, por ordem da hora */
+    public function planoDoDia(string $dia): array
+    {
+        $tomas = [...$this->dal->listarRegistadas($this->idLar, $dia), ...$this->dal->listarPendentes($this->idLar, $dia)];
+        usort($tomas, fn(TomaPlano $a, TomaPlano $b) =>
+            [$a->dataHoraPrevista, $a->nomeUtente, $a->nomeMedicamento]
+            <=> [$b->dataHoraPrevista, $b->nomeUtente, $b->nomeMedicamento]);
+        return $tomas;
+    }
+
+    /** Fica só com as tomas do utente e do estado escolhidos. 0 e '' não filtram. */
+    public function filtrar(array $tomas, int $idUtente, string $estado): array
+    {
+        return array_filter($tomas, fn(TomaPlano $toma) =>
+            ($idUtente === 0 || $toma->idUtente === $idUtente) && $this->temEstado($toma, $estado));
+    }
+
+    /** Totais do dia. As SOS contam à parte, porque não estavam previstas. */
+    public function resumir(array $tomas): array
+    {
+        $previstas = array_filter($tomas, fn(TomaPlano $toma) => !$toma->sos);
+
+        return [
+            'Tomas previstas' => count($previstas),
+            'Administradas' => count($this->filtrar($previstas, 0, 'administrada')),
+            'Não administradas' => count($this->filtrar($previstas, 0, 'nao-administrada')),
+            'Em atraso' => count($this->filtrar($previstas, 0, 'atraso')),
+            'SOS' => count($tomas) - count($previstas),
+        ];
+    }
+
+    /**
+     * Toma que ainda se pode registar. Só o é se estiver pendente no plano desse dia, por isso ficam de fora
+     * as já registadas, as de outro lar e as de terapêuticas suspensas, terminadas ou fora do prazo.
+     */
+    public function obterPendente(int $idTerapeutica, string $prevista): TomaPlano
+    {
+        $dia = substr($prevista, 0, 10);
+        if ($this->lerDia($dia) !== $dia) {
+            throw new ValidacaoException('Toma não encontrada.');
+        }
+        if (!$this->podeRegistar($dia)) {
+            throw new ValidacaoException('Esta toma ainda não é para hoje.');
+        }
+        foreach ($this->dal->listarPendentes($this->idLar, $dia) as $toma) {
+            if ($toma->idTerapeutica === $idTerapeutica && $toma->dataHoraPrevista === $prevista) {
+                return $toma;
+            }
+        }
+        throw new ValidacaoException('Esta toma já foi registada ou já não está no plano.');
+    }
+
+    /** As tomas dos dias seguintes veem-se no plano, mas ainda não se registam. */
+    public function podeRegistar(string $dia): bool
+    {
+        return $dia <= date('Y-m-d');
+    }
+
+    public function administrar(TomaPlano $toma, array $dados): void
+    {
+        $erros = [];
+        $real = $this->lerDataHora($this->texto($dados, 'data_hora_real'));
+        if ($real === null) {
+            $erros['data_hora_real'] = 'Indique a data e a hora em que foi dada.';
+        } elseif ($real > date('Y-m-d H:i:s')) {
+            $erros['data_hora_real'] = 'A hora não pode ser no futuro.';
+        } elseif (substr($real, 0, 10) < substr($toma->dataHoraPrevista, 0, 10)) {
+            $erros['data_hora_real'] = 'A data não pode ser anterior ao dia da toma.';
+        }
+        $toma->dataHoraReal = $real;
+        $toma->estado = EstadoToma::ADMINISTRADA;
+
+        $this->gravar($toma, $dados, $erros);
+    }
+
+    public function naoAdministrar(TomaPlano $toma, array $dados): void
+    {
+        $erros = [];
+        $motivo = MotivoNaoAdministrada::tryFrom($this->texto($dados, 'motivo'));
+        if ($motivo === null) {
+            $erros['motivo'] = 'Escolha o motivo.';
+        } elseif ($motivo === MotivoNaoAdministrada::OUTRO && $this->texto($dados, 'observacoes') === '') {
+            $erros['observacoes'] = 'Explique o motivo nas observações.';
+        }
+        $toma->motivo = $motivo?->value;
+        $toma->dataHoraReal = date('Y-m-d H:i:s');
+        $toma->estado = EstadoToma::NAO_ADMINISTRADA;
+
+        $this->gravar($toma, $dados, $erros);
+    }
+
+    private function gravar(TomaPlano $toma, array $dados, array $erros): void
+    {
+        $observacoes = $this->texto($dados, 'observacoes');
+        if (mb_strlen($observacoes) > 500) {
+            $erros['observacoes'] = 'As observações têm de ter até 500 caracteres.';
+        }
+        $toma->observacoes = $observacoes === '' ? null : $observacoes;
+
+        if ($erros !== []) {
+            throw new CamposInvalidosException($erros);
+        }
+        try {
+            $toma->idToma = $this->dal->inserir($toma, $this->idUtilizador);
+        } catch (DataAccessException $e) {
+            // Dois técnicos registaram a mesma toma ao mesmo tempo: a base de dados recusa a segunda.
+            if ($e->getCode() === self::MYSQL_VALOR_REPETIDO) {
+                throw new ValidacaoException('Esta toma já foi registada por outro técnico.');
+            }
+            throw $e;
+        }
+    }
+
+    /** Passa o valor de um campo datetime-local para o formato da base de dados; null se não for válido. */
+    private function lerDataHora(string $texto): ?string
+    {
+        if (!preg_match('/^(20[0-9]{2}-[0-9]{2}-[0-9]{2})T([01][0-9]|2[0-3]):([0-5][0-9])$/D', $texto, $partes)) {
+            return null;
+        }
+        return $this->lerDia($partes[1]) === $partes[1] ? "$partes[1] $partes[2]:$partes[3]:00" : null;
+    }
+
+    /** Valor de um campo do formulário, sem espaços nas pontas; '' se não vier ou não for texto. */
+    private function texto(array $dados, string $campo): string
+    {
+        $valor = $dados[$campo] ?? '';
+        return is_string($valor) && mb_check_encoding($valor, 'UTF-8') ? trim($valor) : '';
+    }
+
+    private function temEstado(TomaPlano $toma, string $estado): bool
+    {
+        return match ($estado) {
+            'pendente' => $toma->pendente(),
+            'atraso' => $toma->emAtraso(),
+            'administrada' => $toma->estado === EstadoToma::ADMINISTRADA,
+            'nao-administrada' => $toma->estado === EstadoToma::NAO_ADMINISTRADA,
+            'validada' => $toma->validada,
+            'sos' => $toma->sos,
+            default => true,
+        };
+    }
+}
