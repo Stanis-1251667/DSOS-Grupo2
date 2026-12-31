@@ -29,8 +29,8 @@ final class RegistarUtenteController
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             try {
-                $bll->registar($_POST);
-                header('Location: index.php?p=utentes&feito=registado');
+                $idUtente = $bll->registar($_POST);
+                header('Location: index.php?p=utentes/ficha&id=' . $idUtente . '&feito=registado');
                 return;
             } catch (CamposInvalidosException $e) {
                 $valores = array_filter($_POST, 'is_string');
@@ -79,7 +79,7 @@ final class RegistarUtenteController
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             try {
                 $bll->editar($utente, $_POST);
-                header('Location: index.php?p=utentes&feito=editado');
+                header('Location: index.php?p=utentes/ficha&id=' . $utente->idUtente . '&feito=editado');
                 return;
             } catch (CamposInvalidosException $e) {
                 $valores = array_filter($_POST, 'is_string');

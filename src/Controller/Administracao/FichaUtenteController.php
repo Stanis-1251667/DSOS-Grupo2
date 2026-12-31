@@ -1,0 +1,50 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Controller\Administracao;
+
+use App\BLL\UtenteBLL;
+use App\Exception\AcessoRecusadoException;
+use App\Util\Sessao;
+use App\Util\Vista;
+
+/**
+ * Ficha de um utente, com todos os seus dados.
+ */
+final class FichaUtenteController
+{
+    public function mostrar(): void
+    {
+        try {
+            $bll = new UtenteBLL(Sessao::utilizador());
+        } catch (AcessoRecusadoException $e) {
+            http_response_code(403);
+            echo Vista::e($e->getMessage());
+            return;
+        }
+
+        // Um utente de outro lar é tratado como se não existisse.
+        $utente = $bll->obter((int) ($_GET['id'] ?? 0));
+        if ($utente === null) {
+            http_response_code(404);
+            echo 'Utente não encontrado.';
+            return;
+        }
+
+        $mensagem = '';
+        $feito = $_GET['feito'] ?? '';
+        if ($feito === 'registado') {
+            $mensagem = 'Utente registado.';
+        } elseif ($feito === 'editado') {
+            $mensagem = 'Alterações guardadas.';
+        }
+
+        Vista::mostrar('administracao/ficha-utente-view', [
+            'titulo'    => $utente->nome,
+            'utente'    => $utente,
+            'podeGerir' => $bll->podeGerir(),
+            'mensagem'  => $mensagem,
+        ]);
+    }
+}
