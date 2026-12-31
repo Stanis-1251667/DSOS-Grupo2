@@ -1,0 +1,26 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\DAL\Interfaces;
+
+use App\Model\Utente;
+
+interface IUtenteDAL
+{
+    /** Utentes ativos de um lar, ou de todos os lares se $idLar for null. */
+    public function listarAtivos(?int $idLar): array;
+
+    public function procurarPorId(int $idUtente): ?Utente;
+
+    public function procurarPorNumero(string $numeroUtente): ?Utente;
+
+    /** Grava um utente novo e devolve o id. */
+    public function inserir(Utente $utente): int;
+
+    /** Atualiza os dados do utente. Não muda o lar. */
+    public function atualizar(Utente $utente): void;
+
+    /** Lares ativos, no formato id => nome. */
+    public function listarLaresAtivos(): array;
+}
