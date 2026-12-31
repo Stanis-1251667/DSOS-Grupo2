@@ -16,6 +16,9 @@ interface IImportacaoDAL
     /** Desfaz tudo o que foi gravado desde iniciarTransacao(). */
     public function cancelar(): void;
 
+    /** Todas as importações, da mais recente para a mais antiga. */
+    public function listar(): array;
+
     /** Grava uma importação nova e devolve o id. */
     public function registar(Importacao $importacao): int;
 
