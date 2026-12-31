@@ -11,7 +11,12 @@ $bloqueado = $terapeuticas > 0;
 <p class="subtitulo">Os campos com * são obrigatórios.</p>
 
 <?php if ($aviso !== ''): ?>
-    <div class="mensagem mensagem-erro">&#10007; <?= Vista::e($aviso) ?></div>
+    <div class="mensagem mensagem-erro">
+        &#10007; <?= Vista::e($aviso) ?>
+        <?php if ($idReativar !== null): ?>
+            <a href="index.php?p=medicamentos/reativar&amp;id=<?= $idReativar ?>">Reativar este medicamento</a>
+        <?php endif; ?>
+    </div>
 <?php endif; ?>
 <?php if ($terapeuticas > 0): ?>
     <div class="mensagem mensagem-aviso">&#9888; Este medicamento está em <?= $terapeuticas ?> <?= $terapeuticas === 1 ? 'terapêutica' : 'terapêuticas' ?>. O nome, a dose, a via de toma e a forma não podem ser mudados. Para os mudar, registe um medicamento novo.</div>

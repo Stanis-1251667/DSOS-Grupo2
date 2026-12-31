@@ -9,6 +9,7 @@ use App\DAL\MedicamentoDAL;
 use App\Exception\AcessoRecusadoException;
 use App\Exception\CamposInvalidosException;
 use App\Exception\DataAccessException;
+use App\Exception\MedicamentoRepetidoException;
 use App\Exception\ValidacaoException;
 use App\Model\Enums\Forma;
 use App\Model\Enums\ViaToma;
@@ -53,7 +54,27 @@ final class MedicamentoBLL
     /** Medicamentos ativos, que são os que se podem escolher ao criar uma terapêutica. */
     public function listar(): array
     {
-        return $this->dal->listarAtivos();
+        return $this->dal->pesquisar('', null, null, true);
+    }
+
+    /**
+     * Medicamentos que passam nos filtros do ecrã: pesquisa, via, forma e estado.
+     * Se o estado não vier, são só os ativos.
+     */
+    public function pesquisar(array $filtros): array
+    {
+        $ativo = match ($this->texto($filtros, 'estado')) {
+            'todos' => null,
+            'desativados' => false,
+            default => true,
+        };
+
+        return $this->dal->pesquisar(
+            $this->texto($filtros, 'pesquisa'),
+            ViaToma::tryFrom($this->texto($filtros, 'via')),
+            Forma::tryFrom($this->texto($filtros, 'forma')),
+            $ativo
+        );
     }
 
     public function obter(int $idMedicamento): ?Medicamento
@@ -64,6 +85,18 @@ final class MedicamentoBLL
     public function contarTerapeuticas(Medicamento $medicamento): int
     {
         return $this->dal->contarTerapeuticas($medicamento->idMedicamento);
+    }
+
+    public function contarTerapeuticasAtivas(Medicamento $medicamento): int
+    {
+        return $this->dal->contarTerapeuticasAtivas($medicamento->idMedicamento);
+    }
+
+    /** Desativa ou reativa. As terapêuticas que já usam o medicamento não mudam (RF2.10). */
+    public function mudarEstado(Medicamento $medicamento, bool $ativo): void
+    {
+        $this->exigirGestao();
+        $this->dal->mudarEstado($medicamento->idMedicamento, $ativo);
     }
 
     /** Regista um medicamento com os dados do formulário e devolve o id. */
@@ -185,8 +218,7 @@ final class MedicamentoBLL
 
         $igual = $this->dal->procurarIgual($medicamento);
         if ($igual !== null) {
-            $estado = $igual->ativo ? '' : ' (desativado)';
-            throw new ValidacaoException('Já existe o medicamento ' . $igual->descricao() . $estado . '. Não foi gravado.');
+            throw new MedicamentoRepetidoException($igual);
         }
 
         try {
