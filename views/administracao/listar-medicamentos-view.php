@@ -64,23 +64,25 @@ $estados = ['ativos' => 'Ativos', 'desativados' => 'Desativados', 'todos' => 'To
 <?php else: ?>
     <table>
         <tr>
-            <th>Nome</th>
-            <th>Princípio ativo</th>
+            <th>Nome e princípio ativo</th>
             <th>Marca</th>
             <th>Dose</th>
-            <th>Via de toma</th>
-            <th>Forma</th>
+            <th>Via de toma e forma</th>
             <th>Estado</th>
             <?php if ($podeGerir): ?><th></th><?php endif; ?>
         </tr>
         <?php foreach ($medicamentos as $medicamento): ?>
             <tr>
-                <td><?= Vista::e($medicamento->nome) ?></td>
-                <td><?= Vista::e($medicamento->principioAtivo) ?></td>
+                <td>
+                    <?= Vista::e($medicamento->nome) ?>
+                    <div class="texto-2"><?= Vista::e($medicamento->principioAtivo) ?></div>
+                </td>
                 <td><?= Vista::e($medicamento->marca) ?></td>
                 <td><?= Vista::e($medicamento->dose) ?></td>
-                <td><?= Vista::e($medicamento->viaToma->texto()) ?></td>
-                <td><?= Vista::e($medicamento->forma->texto()) ?></td>
+                <td>
+                    <?= Vista::e($medicamento->viaToma->texto()) ?>
+                    <div class="texto-2"><?= Vista::e($medicamento->forma->texto()) ?></div>
+                </td>
                 <?php if ($medicamento->ativo): ?>
                     <td><span class="estado estado-administrada">&#10003; Ativo</span></td>
                 <?php else: ?>
