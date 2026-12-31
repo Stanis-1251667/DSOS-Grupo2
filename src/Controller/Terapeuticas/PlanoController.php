@@ -22,6 +22,10 @@ final class PlanoController
         $idUtente = (int) ($filtros['utente'] ?? 0);
         $estado = $filtros['estado'] ?? '';
         $tomas = $bll->planoDoDia($dia);
+        $visiveis = $bll->filtrar($tomas, $idUtente, $estado);
+        if ($bll->podeRegistar($dia)) {
+            $bll->marcarSemStock($visiveis);
+        }
 
         Vista::mostrar('terapeuticas/plano-do-dia-view', [
             'titulo'   => 'Plano do dia',
@@ -30,7 +34,7 @@ final class PlanoController
             'idUtente' => $idUtente,
             'estado'   => $estado,
             'resumo'   => $bll->resumir($tomas),
-            'tomas'    => $bll->filtrar($tomas, $idUtente, $estado),
+            'tomas'    => $visiveis,
             'vazio'    => $tomas === [],
             'registar' => $bll->podeRegistar($dia),
             'feito'    => $filtros['feito'] ?? '',
