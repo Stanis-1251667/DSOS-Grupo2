@@ -80,8 +80,11 @@ final class ImportacaoCsvBLL
 
         $linhas = [];
         foreach (preg_split('/\r\n|\r|\n/', $texto) as $indice => $linha) {
+            if (trim($linha) === '') {
+                continue;
+            }
             $valores = array_map('trim', str_getcsv($linha, ';', '"', ''));
-            // Ignora as linhas vazias e as que só têm separadores.
+            // Ignora também as linhas que só têm separadores.
             if (implode('', $valores) !== '') {
                 $linhas[$indice + 1] = $valores;
             }
