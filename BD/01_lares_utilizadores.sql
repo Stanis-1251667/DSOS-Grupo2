@@ -52,4 +52,5 @@ INSERT INTO utilizador (nome, nome_utilizador, password_hash, perfil, mudar_pass
 SELECT 'Administrador geral', 'admin',
        '$2y$10$cshpbFkWaDEF1OJZsGCeTugP31BNixMoDD51EYg3YenxNX7DA2Oz6',
        'ADMIN_GERAL', TRUE
+FROM DUAL -- o MySQL 5.7 do MAMP não aceita WHERE sem FROM
 WHERE NOT EXISTS (SELECT 1 FROM utilizador WHERE nome_utilizador = 'admin');

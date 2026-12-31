@@ -4,23 +4,21 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
-use App\DAL\ConexaoBD;
-use App\Util\Vista;
+use App\Model\Enums\Perfil;
+use App\Util\Sessao;
 
 /**
- * Página inicial. Mostra se a ligação à base de dados está a funcionar.
+ * Página inicial: leva cada perfil para a sua primeira página.
  */
 final class InicioController
 {
     public function mostrar(): void
     {
-        try {
-            ConexaoBD::testarLigacao();
-            $estadoBd = ['ok' => true, 'msg' => 'Ligação à base de dados OK.'];
-        } catch (\Throwable $e) {
-            $estadoBd = ['ok' => false, 'msg' => $e->getMessage()];
-        }
-
-        Vista::mostrar('inicio-view', ['titulo' => 'Início', 'estadoBd' => $estadoBd]);
+        $pagina = match (Perfil::from(Sessao::utilizador()['perfil'])) {
+            Perfil::ADMIN_GERAL => 'lares',
+            Perfil::ADMIN_LAR   => 'contas',
+            Perfil::TECNICO     => 'plano',
+        };
+        header('Location: index.php?p=' . $pagina);
     }
 }
