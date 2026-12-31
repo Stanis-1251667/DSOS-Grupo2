@@ -10,7 +10,7 @@ use App\Util\Sessao;
 use App\Util\Vista;
 
 /**
- * Ficha de um utente, com todos os seus dados.
+ * Ficha de um utente, com todos os seus dados e as terapêuticas ativas.
  */
 final class FichaUtenteController
 {
@@ -49,6 +49,7 @@ final class FichaUtenteController
         Vista::mostrar('administracao/ficha-utente-view', [
             'titulo'       => $utente->nome,
             'utente'       => $utente,
+            'terapeuticas' => $bll->terapeuticasAtivas($utente),
             'podeGerir'    => $bll->podeGerir(),
             'podeMudarLar' => $bll->podeMudarLar(),
             'mensagem'     => $mensagem,

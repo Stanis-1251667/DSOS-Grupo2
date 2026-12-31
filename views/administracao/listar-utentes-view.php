@@ -37,9 +37,8 @@ $pesquisou = ($filtros['pesquisa'] ?? '') !== '' || ($filtros['estado'] ?? '') !
 <?php else: ?>
     <table>
         <tr>
-            <th>Nome</th>
+            <th><?= $mostrarLar ? 'Nome e lar' : 'Nome' ?></th>
             <th>Número de utente</th>
-            <?php if ($mostrarLar): ?><th>Lar</th><?php endif; ?>
             <th>Quarto</th>
             <th>Idade</th>
             <th>Data de entrada</th>
@@ -48,9 +47,11 @@ $pesquisou = ($filtros['pesquisa'] ?? '') !== '' || ($filtros['estado'] ?? '') !
         </tr>
         <?php foreach ($utentes as $utente): ?>
             <tr>
-                <td><?= Vista::e($utente->nome) ?></td>
+                <td>
+                    <?= Vista::e($utente->nome) ?>
+                    <?php if ($mostrarLar): ?><div class="texto-2"><?= Vista::e($utente->nomeLar) ?></div><?php endif; ?>
+                </td>
                 <td><?= Vista::e($utente->numeroUtente) ?></td>
-                <?php if ($mostrarLar): ?><td><?= Vista::e($utente->nomeLar) ?></td><?php endif; ?>
                 <td><?= Vista::e($utente->quarto ?? '–') ?></td>
                 <td><?= $utente->idade() ?></td>
                 <td><?= Vista::e(date('d/m/Y', strtotime($utente->dataEntrada))) ?></td>
