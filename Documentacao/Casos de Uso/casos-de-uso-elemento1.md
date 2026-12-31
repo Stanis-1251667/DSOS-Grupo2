@@ -32,14 +32,14 @@ O Administrador geral é uma especialização do Administrador do lar: faz os UC
 |---|---|
 | **Ator** | Utilizador (Administrador geral, Administrador do lar ou Técnico) |
 | **Pré-condição** | Nenhuma sessão iniciada. |
-| **Pós-condição** | Sessão iniciada com o id, o nome, o perfil e o lar do utilizador; é aberto o Início do seu perfil. |
+| **Pós-condição** | Sessão iniciada com o id, o nome, o perfil e o lar do utilizador; é aberta a primeira página do seu perfil. |
 
 **Fluxo principal**
 1. O utilizador abre a aplicação e o sistema mostra o ecrã de login.
 2. O utilizador escreve o nome de utilizador e a palavra-passe e confirma.
 3. O sistema procura a conta pelo nome de utilizador e verifica a palavra-passe (`password_verify`).
 4. O sistema verifica que a conta está ativa e, se não for o administrador geral, que o lar está ativo.
-5. O sistema guarda a data do login, inicia a sessão e mostra o Início com o menu do perfil.
+5. O sistema guarda a data do login, inicia a sessão e abre a primeira página do perfil: o plano do dia (Técnico), as contas (Administrador do lar) ou os lares (Administrador geral).
 
 **Fluxos alternativos**
 - **3a. Nome de utilizador ou palavra-passe errados:** o sistema mostra "Nome de utilizador ou palavra-passe incorretos." sem dizer qual dos dois está errado, e volta ao passo 2.
