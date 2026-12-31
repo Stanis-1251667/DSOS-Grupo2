@@ -2,7 +2,9 @@
 // Páginas da aplicação: index.php?p=<rota>  ->  [Controlador, método]
 // Ao criar um ecrã novo, junta aqui a rota (ex.: 'stock/ver' => [App\Controller\Stock\VerStockController::class, 'mostrar']).
 
+use App\Controller\Administracao\ListarMedicamentosController;
 use App\Controller\Administracao\ListarUtentesController;
+use App\Controller\Administracao\RegistarMedicamentoController;
 use App\Controller\Administracao\RegistarUtenteController;
 use App\Controller\InicioController;
 use App\Controller\Stock\EncomendaController;
@@ -49,4 +51,7 @@ return [
     'utentes' => [ListarUtentesController::class, 'mostrar'],
     'utentes/novo' => [RegistarUtenteController::class, 'novo'],
     'utentes/editar' => [RegistarUtenteController::class, 'editar'],
+    'medicamentos' => [ListarMedicamentosController::class, 'mostrar'],
+    'medicamentos/novo' => [RegistarMedicamentoController::class, 'novo'],
+    'medicamentos/editar' => [RegistarMedicamentoController::class, 'editar'],
 ];
