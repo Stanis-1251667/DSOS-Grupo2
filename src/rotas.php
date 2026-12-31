@@ -32,6 +32,7 @@ return [
     'plano' => [App\Controller\Terapeuticas\PlanoController::class, 'mostrar'],
     'plano/administrar' => [App\Controller\Terapeuticas\RegistarTomaController::class, 'administrar'],
     'plano/nao-administrada' => [App\Controller\Terapeuticas\RegistarTomaController::class, 'naoAdministrar'],
+    'plano/validar' => [App\Controller\Terapeuticas\ValidarTomaController::class, 'validar'],
     'terapeuticas/nova' => [App\Controller\Terapeuticas\TerapeuticaController::class, 'nova'],
     'terapeuticas' => [App\Controller\Terapeuticas\TerapeuticaController::class, 'listar'],
     'terapeuticas/editar' => [App\Controller\Terapeuticas\TerapeuticaController::class, 'editar'],

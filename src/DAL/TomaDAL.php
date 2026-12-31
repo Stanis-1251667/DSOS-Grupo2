@@ -12,41 +12,44 @@ use App\Model\Enums\ViaToma;
 use App\Model\TomaPlano;
 use PDOException;
 use PDOStatement;
+use Throwable;
 
 /**
  * Lê e grava as tomas na base de dados.
  */
 final class TomaDAL implements ITomaDAL
 {
+    private const SELECT_REGISTADAS =
+        'SELECT toma.*, terapeutica.observacoes AS indicacoes, terapeutica.id_medicamento, utente.id_utente,
+                utente.nome AS nome_utente, utente.ativo AS utente_ativo, medicamento.nome AS nome_medicamento,
+                medicamento.dose, medicamento.via_toma, medicamento.forma, utilizador.nome AS nome_tecnico
+           FROM toma
+           JOIN terapeutica ON terapeutica.id_terapeutica = toma.id_terapeutica
+           JOIN utente ON utente.id_utente = terapeutica.id_utente
+           JOIN medicamento ON medicamento.id_medicamento = terapeutica.id_medicamento
+           JOIN utilizador ON utilizador.id_utilizador = toma.id_utilizador_registo
+          WHERE utente.id_lar = ?';
+
     public function listarRegistadas(int $idLar, string $dia): array
     {
         $comando = $this->executar(
-            'SELECT toma.*, terapeutica.observacoes AS indicacoes, utente.id_utente, utente.nome AS nome_utente, medicamento.nome AS nome_medicamento,
-                    medicamento.dose, medicamento.via_toma, medicamento.forma, utilizador.nome AS nome_tecnico
-               FROM toma
-               JOIN terapeutica ON terapeutica.id_terapeutica = toma.id_terapeutica
-               JOIN utente ON utente.id_utente = terapeutica.id_utente
-               JOIN medicamento ON medicamento.id_medicamento = terapeutica.id_medicamento
-               JOIN utilizador ON utilizador.id_utilizador = toma.id_utilizador_registo
-              WHERE utente.id_lar = ?
-                AND toma.data_hora_prevista >= ? AND toma.data_hora_prevista < DATE_ADD(?, INTERVAL 1 DAY)',
+            self::SELECT_REGISTADAS
+            . ' AND toma.data_hora_prevista >= ? AND toma.data_hora_prevista < DATE_ADD(?, INTERVAL 1 DAY)',
             [$idLar, $dia, $dia]
         );
 
         $tomas = [];
         foreach ($comando->fetchAll() as $linha) {
-            $toma = $this->criarToma($linha);
-            $toma->idToma = $linha['id_toma'];
-            $toma->estado = EstadoToma::from($linha['estado']);
-            $toma->sos = (bool) $linha['sos'];
-            $toma->motivo = $linha['motivo'];
-            $toma->observacoes = $linha['observacoes'];
-            $toma->dataHoraReal = $linha['data_hora_real'];
-            $toma->nomeTecnico = $linha['nome_tecnico'];
-            $toma->validada = (bool) $linha['validada'];
-            $tomas[] = $toma;
+            $tomas[] = $this->criarRegistada($linha);
         }
         return $tomas;
+    }
+
+    public function obterRegistada(int $idToma, int $idLar): ?TomaPlano
+    {
+        $linha = $this->executar(self::SELECT_REGISTADAS . ' AND toma.id_toma = ?', [$idLar, $idToma])->fetch();
+
+        return $linha ? $this->criarRegistada($linha) : null;
     }
 
     public function listarPendentes(int $idLar, string $dia): array
@@ -55,7 +58,8 @@ final class TomaDAL implements ITomaDAL
         $comando = $this->executar(
             "SELECT terapeutica.id_terapeutica, terapeutica.quantidade, terapeutica.observacoes AS indicacoes,
                     TIMESTAMP(?, horario_toma.hora) AS data_hora_prevista,
-                    utente.id_utente, utente.nome AS nome_utente, medicamento.nome AS nome_medicamento,
+                    utente.id_utente, utente.nome AS nome_utente, terapeutica.id_medicamento,
+                    medicamento.nome AS nome_medicamento,
                     medicamento.dose, medicamento.via_toma, medicamento.forma
                FROM terapeutica
                JOIN horario_toma ON horario_toma.id_terapeutica = terapeutica.id_terapeutica
@@ -100,6 +104,46 @@ final class TomaDAL implements ITomaDAL
         return (int) ConexaoBD::get()->lastInsertId();
     }
 
+    public function validar(int $idToma, int $idUtilizador, callable $descontar): bool
+    {
+        $pdo = ConexaoBD::get();
+        $pdo->beginTransaction();
+        try {
+            // Marca primeiro: se outro técnico já a validou, não muda nenhuma linha e não se desconta.
+            $comando = $this->executar(
+                'UPDATE toma
+                    SET validada = TRUE, id_utilizador_validacao = ?, data_hora_validacao = NOW()
+                  WHERE id_toma = ? AND validada = FALSE',
+                [$idUtilizador, $idToma]
+            );
+            if ($comando->rowCount() === 0) {
+                $pdo->rollBack();
+                return false;
+            }
+            $descontar();
+            $pdo->commit();
+            return true;
+        } catch (Throwable $e) {
+            $pdo->rollBack();
+            throw $e;
+        }
+    }
+
+    private function criarRegistada(array $linha): TomaPlano
+    {
+        $toma = $this->criarToma($linha);
+        $toma->idToma = $linha['id_toma'];
+        $toma->utenteAtivo = (bool) $linha['utente_ativo'];
+        $toma->estado = EstadoToma::from($linha['estado']);
+        $toma->sos = (bool) $linha['sos'];
+        $toma->motivo = $linha['motivo'];
+        $toma->observacoes = $linha['observacoes'];
+        $toma->dataHoraReal = $linha['data_hora_real'];
+        $toma->nomeTecnico = $linha['nome_tecnico'];
+        $toma->validada = (bool) $linha['validada'];
+        return $toma;
+    }
+
     private function criarToma(array $linha): TomaPlano
     {
         $toma = new TomaPlano();
@@ -107,6 +151,7 @@ final class TomaDAL implements ITomaDAL
         $toma->dataHoraPrevista = $linha['data_hora_prevista'];
         $toma->idUtente = $linha['id_utente'];
         $toma->nomeUtente = $linha['nome_utente'];
+        $toma->idMedicamento = $linha['id_medicamento'];
         $toma->nomeMedicamento = $linha['nome_medicamento'];
         $toma->dose = $linha['dose'];
         $toma->viaToma = ViaToma::from($linha['via_toma']);
