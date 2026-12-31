@@ -4,12 +4,16 @@ declare(strict_types=1);
 
 namespace App\BLL;
 
+use App\DAL\Interfaces\ITerapeuticaDAL;
 use App\DAL\Interfaces\IUtenteDAL;
+use App\DAL\TerapeuticaDAL;
 use App\DAL\UtenteDAL;
 use App\Exception\AcessoRecusadoException;
 use App\Exception\CamposInvalidosException;
 use App\Exception\DataAccessException;
 use App\Exception\ValidacaoException;
+use App\Model\Enums\EstadoTerapeutica;
+use App\Model\Terapeutica;
 use App\Model\Utente;
 
 /**
@@ -22,12 +26,13 @@ final class UtenteBLL
     private const MYSQL_VALOR_REPETIDO = 1062;
 
     private IUtenteDAL $dal;
+    private ITerapeuticaDAL $terapeuticaDal;
     private bool $adminGeral;
     private bool $podeGerir; // falso no técnico, que só consulta
     private ?int $idLar; // lar do utilizador; null no administrador geral
 
     /** @param array|null $utilizador o utilizador da sessão */
-    public function __construct(?array $utilizador, ?IUtenteDAL $dal = null)
+    public function __construct(?array $utilizador, ?IUtenteDAL $dal = null, ?ITerapeuticaDAL $terapeuticaDal = null)
     {
         $perfil = $utilizador['perfil'] ?? '';
         if ($perfil !== 'ADMIN_GERAL' && $perfil !== 'ADMIN_LAR' && $perfil !== 'TECNICO') {
@@ -38,6 +43,7 @@ final class UtenteBLL
         $this->podeGerir = $perfil !== 'TECNICO';
         $this->idLar = $this->adminGeral ? null : (int) $utilizador['id_lar'];
         $this->dal = $dal ?? new UtenteDAL();
+        $this->terapeuticaDal = $terapeuticaDal ?? new TerapeuticaDAL();
     }
 
     public function podeGerir(): bool
@@ -98,6 +104,18 @@ final class UtenteBLL
             return null;
         }
         return $utente;
+    }
+
+    /** @return Terapeutica[] as que estão ativas, para mostrar na ficha (RF2.04) */
+    public function terapeuticasAtivas(Utente $utente): array
+    {
+        $ativas = [];
+        foreach ($this->terapeuticaDal->listarDoUtente($utente->idUtente, $utente->idLar) as $terapeutica) {
+            if ($terapeutica->estado === EstadoTerapeutica::ATIVA) {
+                $ativas[] = $terapeutica;
+            }
+        }
+        return $ativas;
     }
 
     /** Só o administrador geral escolhe o lar; para o administrador do lar a lista vem vazia. */
