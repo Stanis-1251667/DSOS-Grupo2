@@ -42,6 +42,11 @@ use App\Util\Vista; ?>
     <div class="acoes">
         <?php if ($podeGerir): ?>
             <a href="index.php?p=utentes/editar&amp;id=<?= $utente->idUtente ?>" class="botao">Editar</a>
+            <?php if ($utente->ativo): ?>
+                <a href="index.php?p=utentes/desativar&amp;id=<?= $utente->idUtente ?>" class="botao botao-secundario">Desativar</a>
+            <?php else: ?>
+                <a href="index.php?p=utentes/reativar&amp;id=<?= $utente->idUtente ?>" class="botao botao-secundario">Reativar</a>
+            <?php endif; ?>
         <?php endif; ?>
         <?php if ($podeMudarLar && $utente->ativo): ?>
             <a href="index.php?p=utentes/mudar-lar&amp;id=<?= $utente->idUtente ?>" class="botao botao-secundario">Mudar de lar</a>

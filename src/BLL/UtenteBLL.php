@@ -134,6 +134,28 @@ final class UtenteBLL
         $this->gravar($utente);
     }
 
+    /** Desativa ou reativa. Nada se apaga: as terapêuticas, as tomas e o stock mantêm-se. */
+    public function mudarEstado(Utente $utente, bool $ativo): void
+    {
+        $this->exigirGestao();
+        if (!$ativo) {
+            $this->verificarDesativar($utente);
+        }
+        $this->dal->mudarEstado($utente->idUtente, $ativo);
+    }
+
+    /** Lança ValidacaoException se o utente tiver terapêuticas ativas (RF2.05). */
+    public function verificarDesativar(Utente $utente): void
+    {
+        $total = $this->dal->contarTerapeuticasAtivas($utente->idUtente);
+        if ($total === 1) {
+            throw new ValidacaoException("Não é possível desativar $utente->nome porque tem 1 terapêutica ativa. Termine-a primeiro.");
+        }
+        if ($total > 1) {
+            throw new ValidacaoException("Não é possível desativar $utente->nome porque tem $total terapêuticas ativas. Termine-as primeiro.");
+        }
+    }
+
     /** Lares ativos para onde o utente pode mudar, ou seja, todos menos o dele. */
     public function outrosLares(Utente $utente): array
     {
