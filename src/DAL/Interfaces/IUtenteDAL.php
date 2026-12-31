@@ -24,6 +24,8 @@ interface IUtenteDAL
     /** Atualiza os dados do utente. Não muda o lar. */
     public function atualizar(Utente $utente): void;
 
+    public function mudarLar(int $idUtente, int $idLar): void;
+
     /** Lares ativos, no formato id => nome. */
     public function listarLaresAtivos(): array;
 }

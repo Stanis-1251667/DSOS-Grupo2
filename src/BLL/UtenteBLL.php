@@ -9,6 +9,7 @@ use App\DAL\UtenteDAL;
 use App\Exception\AcessoRecusadoException;
 use App\Exception\CamposInvalidosException;
 use App\Exception\DataAccessException;
+use App\Exception\ValidacaoException;
 use App\Model\Utente;
 
 /**
@@ -49,6 +50,19 @@ final class UtenteBLL
     {
         if (!$this->podeGerir) {
             throw new AcessoRecusadoException('Não tem permissão para gerir utentes.');
+        }
+    }
+
+    public function podeMudarLar(): bool
+    {
+        return $this->adminGeral;
+    }
+
+    /** Lança AcessoRecusadoException se o utilizador não for o administrador geral (RF2.19). */
+    public function exigirMudarLar(): void
+    {
+        if (!$this->adminGeral) {
+            throw new AcessoRecusadoException('Só o administrador geral pode mudar um utente de lar.');
         }
     }
 
@@ -118,6 +132,28 @@ final class UtenteBLL
         $this->exigirGestao();
         $this->preencherEValidar($utente, $dados, []);
         $this->gravar($utente);
+    }
+
+    /** Lares ativos para onde o utente pode mudar, ou seja, todos menos o dele. */
+    public function outrosLares(Utente $utente): array
+    {
+        $lares = $this->laresParaEscolher();
+        unset($lares[$utente->idLar]);
+        return $lares;
+    }
+
+    /** Só muda o lar. As terapêuticas, as tomas e o stock estão ligados ao utente, por isso vão com ele. */
+    public function mudarLar(Utente $utente, array $dados): void
+    {
+        $this->exigirMudarLar();
+        if (!$utente->ativo) {
+            throw new ValidacaoException('Um utente desativado não pode mudar de lar.');
+        }
+        $idLar = (int) $this->texto($dados, 'id_lar');
+        if (!isset($this->outrosLares($utente)[$idLar])) {
+            throw new ValidacaoException('Escolha o lar novo.');
+        }
+        $this->dal->mudarLar($utente->idUtente, $idLar);
     }
 
     /** Passa os dados do formulário para o utente. Se algum campo estiver errado, lança CamposInvalidosException. */

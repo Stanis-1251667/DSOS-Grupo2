@@ -43,6 +43,9 @@ use App\Util\Vista; ?>
         <?php if ($podeGerir): ?>
             <a href="index.php?p=utentes/editar&amp;id=<?= $utente->idUtente ?>" class="botao">Editar</a>
         <?php endif; ?>
+        <?php if ($podeMudarLar && $utente->ativo): ?>
+            <a href="index.php?p=utentes/mudar-lar&amp;id=<?= $utente->idUtente ?>" class="botao botao-secundario">Mudar de lar</a>
+        <?php endif; ?>
         <a href="index.php?p=utentes" class="botao botao-secundario">Voltar à lista</a>
     </div>
 </div>
